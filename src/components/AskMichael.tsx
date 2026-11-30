@@ -1,70 +1,26 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { EMAIL } from '../data/site'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { MAX_CHARS, SUGGESTIONS } from '../agent/constants'
+import { useAgent } from '../agent/context'
 import SectionHeading from './SectionHeading'
 import TornDivider from './TornDivider'
 
-interface Msg {
-  role: 'user' | 'assistant'
-  content: string
-}
-
-const SUGGESTIONS = [
-  'What has Michael built with Slackbot and MCP?',
-  'How does Michael keep AI answers grounded?',
-  'What does Michael do on a customer engagement?',
-  'How do I contact Michael?',
-]
-
-const MAX_CHARS = 500
-
+/** The full, explained version of the agent. The floating dock (AgentDock) shares its conversation. */
 export default function AskMichael() {
-  const [messages, setMessages] = useState<Msg[]>([])
+  const { messages, loading, error, ask, clear } = useAgent()
   const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const endRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
 
-  async function ask(text: string) {
-    const question = text.trim().slice(0, MAX_CHARS)
-    if (!question || loading) return
-    const next: Msg[] = [...messages, { role: 'user', content: question }]
-    setMessages(next)
-    setInput('')
-    setError('')
-    setLoading(true)
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 45_000)
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next }),
-        signal: ctrl.signal,
-      })
-      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string }
-      if (res.ok && data.reply) {
-        setMessages([...next, { role: 'assistant', content: data.reply }])
-      } else if (res.status === 503 || data.error === 'not_configured') {
-        setError(`The agent is not switched on yet. Email me instead: ${EMAIL}`)
-      } else if (res.status === 429) {
-        setError(`That is a lot of questions at once. Give it a few minutes, or email me: ${EMAIL}`)
-      } else if (res.status === 400) {
-        setError('That conversation got too long. Clear it and ask again.')
-      } else {
-        setError(`Something went wrong. Try again, or email me: ${EMAIL}`)
-      }
-    } catch {
-      setError(`Something went wrong. Try again, or email me: ${EMAIL}`)
-    } finally {
-      clearTimeout(timer)
-      setLoading(false)
-      setTimeout(() => endRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
-    }
-  }
+  // Scroll the message list itself, never the page: the dock shares this conversation and may be where it was asked.
+  useEffect(() => {
+    const el = listRef.current
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [messages.length, loading])
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
-    void ask(input)
+    const q = input
+    setInput('')
+    void ask(q)
   }
 
   return (
@@ -93,7 +49,7 @@ export default function AskMichael() {
               ))}
             </div>
           ) : (
-            <div className="max-h-[28rem] space-y-3 overflow-y-auto pr-1" aria-live="polite">
+            <div ref={listRef} className="max-h-[28rem] space-y-3 overflow-y-auto pr-1" aria-live="polite">
               {messages.map((m, i) => (
                 <div
                   key={i}
@@ -107,7 +63,6 @@ export default function AskMichael() {
                 </div>
               ))}
               {loading && <p className="px-3 font-mono text-xs text-[var(--color-ink-soft)] dark:text-[#8a8a8a]">Thinking…</p>}
-              <div ref={endRef} />
             </div>
           )}
 
@@ -139,10 +94,7 @@ export default function AskMichael() {
             {messages.length > 0 && (
               <button
                 type="button"
-                onClick={() => {
-                  setMessages([])
-                  setError('')
-                }}
+                onClick={clear}
                 className="px-2 py-2 text-xs font-bold uppercase tracking-wide underline decoration-2 underline-offset-4 hover:text-[var(--color-hot)] dark:text-[#ececec]"
               >
                 Clear
@@ -155,7 +107,7 @@ export default function AskMichael() {
           <a href="/brief.md" className="font-bold underline underline-offset-2 hover:text-[var(--color-hot)]">
             Read exactly what it knows
           </a>
-          .
+          . The same conversation is available from the bar at the bottom of every page.
         </p>
       </div>
     </section>
