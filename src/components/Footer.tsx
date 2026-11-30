@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="pt-4">
       <TornDivider />
-      <div className="mx-auto max-w-4xl px-6 pt-8 pb-14">
+      <div className="mx-auto max-w-4xl px-6 pt-8 pb-32">
         <h2 className="font-display text-2xl">Let's talk</h2>
         <p className="mb-6 mt-1.5 text-sm text-[var(--color-ink-soft)] dark:text-[#c9c9c9]">
           Happy to walk through any of this in more detail.
