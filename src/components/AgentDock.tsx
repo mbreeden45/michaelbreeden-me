@@ -56,11 +56,12 @@ export default function AgentDock() {
   // Phone chat sheet: lock page scroll, track the visible viewport (keyboard), focus the input.
   useEffect(() => {
     if (!modalOpen) return;
-    const html = document.documentElement;
-    const prevHtml = html.style.overflow;
-    const prevBody = document.body.style.overflow;
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    const scrollY = window.scrollY;
+    const b = document.body.style;
+    const prev = { position: b.position, top: b.top, width: b.width };
+    b.position = "fixed";
+    b.top = `-${scrollY}px`;
+    b.width = "100%";
     const v = window.visualViewport;
     const sync = () => v && setVv({ h: v.height, top: v.offsetTop });
     sync();
@@ -68,8 +69,10 @@ export default function AgentDock() {
     v?.addEventListener("scroll", sync);
     sheetInputRef.current?.focus({ preventScroll: true });
     return () => {
-      html.style.overflow = prevHtml;
-      document.body.style.overflow = prevBody;
+      b.position = prev.position;
+      b.top = prev.top;
+      b.width = prev.width;
+      window.scrollTo({ top: scrollY, behavior: "instant" });
       v?.removeEventListener("resize", sync);
       v?.removeEventListener("scroll", sync);
     };
@@ -359,65 +362,69 @@ export default function AgentDock() {
             role="dialog"
             aria-modal="true"
             aria-label="Chat with the agent"
-            className="fixed left-0 z-50 flex w-full flex-col bg-[var(--color-paper)] text-[var(--color-ink)] dark:bg-[#141414] dark:text-[#ececec]"
-            style={{ top: vv?.top ?? 0, height: vv?.h ?? "100dvh" }}
+            className="fixed inset-0 z-50 overflow-hidden bg-[var(--color-paper)] text-[var(--color-ink)] dark:bg-[#141414] dark:text-[#ececec]"
           >
-            <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--color-ink)] px-3 py-2 dark:border-[#3a3a3a]">
-              <div className="min-w-0">
-                <p className="font-display text-sm tracking-wide">
-                  ASK THE AGENT
-                </p>
-                <p className="truncate font-mono text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] dark:text-[#8a8a8a]">
-                  AI · answers from a written brief · can be wrong
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-4">
-                {messages.length > 0 && (
+            <div
+              className="absolute left-0 flex w-full flex-col"
+              style={{ top: vv?.top ?? 0, height: vv?.h ?? "100dvh" }}
+            >
+              <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--color-ink)] px-3 py-2 dark:border-[#3a3a3a]">
+                <div className="min-w-0">
+                  <p className="font-display text-sm tracking-wide">
+                    ASK THE AGENT
+                  </p>
+                  <p className="truncate font-mono text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] dark:text-[#8a8a8a]">
+                    AI · answers from a written brief · can be wrong
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-4">
+                  {messages.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={clear}
+                      className="font-mono text-[11px] font-bold uppercase underline underline-offset-2"
+                    >
+                      Clear
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={clear}
-                    className="font-mono text-[11px] font-bold uppercase underline underline-offset-2"
+                    onClick={() => setOpen(false)}
+                    aria-label="Close chat"
+                    className="flex h-9 w-9 items-center justify-center border-2 border-[var(--color-ink)] text-xl leading-none dark:border-[#ececec]"
                   >
-                    Clear
+                    ×
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close chat"
-                  className="flex h-9 w-9 items-center justify-center border-2 border-[var(--color-ink)] text-xl leading-none dark:border-[#ececec]"
-                >
-                  ×
-                </button>
+                </div>
               </div>
-            </div>
-            {conversation}
-            <form
-              onSubmit={onSubmit}
-              className="flex items-stretch border-t-2 border-[var(--color-ink)] bg-[var(--color-paper)] pb-[env(safe-area-inset-bottom)] dark:border-[#3a3a3a] dark:bg-[#1a1a1a]"
-            >
-              <label className="sr-only" htmlFor="sheet-input">
-                Ask the agent about Michael&apos;s work
-              </label>
-              <input
-                id="sheet-input"
-                ref={sheetInputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value.slice(0, MAX_CHARS))}
-                placeholder="Ask anything. Dodgers welcome"
-                autoComplete="off"
-                enterKeyHint="send"
-                className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-base outline-none placeholder:text-[var(--color-ink-soft)]/70 dark:placeholder:text-[#8a8a8a]"
-              />
-              <button
-                type="submit"
-                disabled={loading || !input.trim()}
-                aria-label="Send"
-                className="shrink-0 bg-[var(--color-hot)] px-5 text-xl font-bold text-[var(--color-paper)] disabled:opacity-40"
+              {conversation}
+              <form
+                onSubmit={onSubmit}
+                className="flex items-stretch border-t-2 border-[var(--color-ink)] bg-[var(--color-paper)] pb-[env(safe-area-inset-bottom)] dark:border-[#3a3a3a] dark:bg-[#1a1a1a]"
               >
-                →
-              </button>
-            </form>
+                <label className="sr-only" htmlFor="sheet-input">
+                  Ask the agent about Michael&apos;s work
+                </label>
+                <input
+                  id="sheet-input"
+                  ref={sheetInputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value.slice(0, MAX_CHARS))}
+                  placeholder="Ask anything. Dodgers welcome"
+                  autoComplete="off"
+                  enterKeyHint="send"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-base outline-none placeholder:text-[var(--color-ink-soft)]/70 dark:placeholder:text-[#8a8a8a]"
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !input.trim()}
+                  aria-label="Send"
+                  className="shrink-0 bg-[var(--color-hot)] px-5 text-xl font-bold text-[var(--color-paper)] disabled:opacity-40"
+                >
+                  →
+                </button>
+              </form>
+            </div>
           </div>,
           document.body,
         )}
