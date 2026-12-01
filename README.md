@@ -23,6 +23,18 @@ npm run build
 
 The build also pre-renders the page into `dist/index.html` (`src/entry-server.tsx` + `scripts/prerender.mjs`) so crawlers and link previews see real content without running JavaScript. Outputs a static site to `dist/`, ready to deploy to any static host (Hostinger, Vercel, Netlify, GitHub Pages, etc.).
 
+## Search API
+
+`api/search.ts` is a public, keyless search over the site's content, built for a Slack enterprise search connector. The build writes `dist/search-index.json` from the same data files as the pages (`src/data/search.ts`), so it can only return what the site already publishes. Ranking is keyword-based with prefix and one-typo tolerance (Slack rewrites queries before a connector sees them). Results use Slack's result fields: `external_ref`, `title`, `description` (300 chars max), `link`, `date_updated`, `content`.
+
+```
+GET  /api/search?q=mcp+slackbot&type=project,faq&limit=10
+POST /api/search   {"query": "mcp slackbot", "filters": {"type": ["project"]}, "limit": 10}
+GET  /api/search?filters        # the "type" multi_select filter definition
+```
+
+Limits: 50 results, 200-char queries, 120 requests/min per client. Test with `npm run build && npm run test:search`.
+
 ## Site agent
 
 `api/chat.ts` is a Vercel Function that answers questions about the work using Gemini, grounded only in `/brief.md`. The brief is generated at build time from the same data files that render the site (`src/data/brief.ts`), so the agent and the pages cannot disagree. It has an origin check, per-client rate limit, daily cap, input limits, a banned-name filter on replies, and model fallback on 5xx (never on 429), mirroring the Gluten-Free Beer Index sommelier.
