@@ -4,8 +4,54 @@ import handler from '../api/mcp.ts'
 
 const indexText = readFileSync('dist/search-index.json', 'utf8')
 const realFetch = globalThis.fetch
-globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
-  String(input).endsWith('/search-index.json') ? new Response(indexText, { status: 200 }) : realFetch(input, init)) as typeof fetch
+
+// In-memory stand-in for the kb_* Supabase functions (demo-hr).
+process.env.KB_SUPABASE_URL = 'https://kb.test'
+process.env.KB_SUPABASE_KEY = 'anon'
+process.env.KB_SECRET = 's3cret'
+process.env.SLACK_BOT_TOKEN = 'xoxb-test'
+const db = { comments: [] as any[], suggestions: [] as any[], overrides: [] as any[] } // eslint-disable-line @typescript-eslint/no-explicit-any
+let seq = 0
+const now = () => new Date().toISOString()
+function fakeRpc(fn: string, a: Record<string, any>): [number, unknown] { // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (fn !== 'kb_state' && a.p_secret !== 's3cret') return [400, { message: 'not allowed' }]
+  if (fn === 'kb_state') return [200, db]
+  if (fn === 'kb_add_comment') {
+    const c = { id: ++seq, doc_id: a.p_doc_id, body: a.p_body, author_id: a.p_author_id, author_team: a.p_author_team, author_name: a.p_author_name, created_at: now() }
+    db.comments.push(c)
+    return [200, c]
+  }
+  if (fn === 'kb_suggest_edit') {
+    const x = { id: ++seq, doc_id: a.p_doc_id, proposed_content: a.p_content, proposed_description: a.p_description, reason: a.p_reason, status: 'pending', author_id: a.p_author_id, author_team: a.p_author_team, author_name: a.p_author_name, created_at: now() }
+    db.suggestions.unshift(x)
+    return [200, x]
+  }
+  if (fn === 'kb_review') {
+    const x = db.suggestions.find((y) => y.id === a.p_id && y.status === 'pending')
+    if (!x) return [400, { message: `no pending suggestion with id ${a.p_id}` }]
+    Object.assign(x, { status: a.p_decision, reviewed_by_id: a.p_reviewer_id, reviewed_by_name: a.p_reviewer_name, review_note: a.p_note, reviewed_at: now() })
+    if (a.p_decision === 'approved') {
+      db.overrides = db.overrides.filter((o) => o.doc_id !== x.doc_id)
+      db.overrides.push({ doc_id: x.doc_id, content: x.proposed_content, description: x.proposed_description, suggestion_id: x.id, updated_by_id: a.p_reviewer_id, updated_by_name: a.p_reviewer_name, updated_at: now() })
+    }
+    return [200, x]
+  }
+  return [404, { message: 'no such function' }]
+}
+const usersInfoCalls: string[] = []
+globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = String(input)
+  if (url.endsWith('/search-index.json')) return new Response(indexText, { status: 200 })
+  if (url.startsWith('https://kb.test/rest/v1/rpc/')) {
+    const [status, body] = fakeRpc(url.split('/').pop()!, JSON.parse(String(init?.body ?? '{}')))
+    return new Response(JSON.stringify(body), { status })
+  }
+  if (url.startsWith('https://slack.com/api/users.info')) {
+    usersInfoCalls.push(url)
+    return new Response(JSON.stringify({ ok: true, user: { profile: { display_name: 'Michael B', real_name: 'Michael Breeden' } } }))
+  }
+  return realFetch(input, init)
+}) as typeof fetch
 
 let failed = 0
 const check = (name: string, ok: boolean, extra = '') => {
@@ -33,7 +79,7 @@ check('notification -> 202 with no body', r.status === 202)
 r = await rpc('tools/list')
 const names = r.body.result.tools.map((t: { name: string }) => t.name)
 check('tools/list has the three tools', ['search_handbook', 'search_portfolio', 'get_document'].every((x) => names.includes(x)), names.join(','))
-check('all tools are read-only', r.body.result.tools.every((t: { annotations: { readOnlyHint: boolean } }) => t.annotations.readOnlyHint))
+check('search and read tools are read-only', r.body.result.tools.filter((t: { name: string }) => ['search_handbook', 'search_portfolio', 'get_document', 'list_suggestions'].includes(t.name)).every((t: { annotations: { readOnlyHint: boolean } }) => t.annotations.readOnlyHint))
 check('no internal fields leak', r.body.result.tools.every((t: object) => !('types' in t)))
 r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'how many PTO days do I get' } })
 check('handbook: PTO question answered with 10 days', /Paid Time Off/.test(r.body.result.content[0].text) && /10 days/.test(r.body.result.content[0].text))
@@ -52,6 +98,49 @@ r = await rpc('bogus/method')
 check('unknown method -> -32601', r.body.error?.code === -32601)
 r = await rpc('ping')
 check('ping', JSON.stringify(r.body.result) === '{}')
+// ---- comments and suggested edits (demo-hr) ----
+const slackMeta = { _meta: { slack: { user_id: 'U0TESTUSER', team_id: 'T0TESTTEAM', enterprise_id: 'E0TEST' } } }
+r = await rpc('tools/list')
+const tl = r.body.result.tools
+check('write tools are listed and not read-only', ['add_comment', 'suggest_edit', 'review_suggestion'].every((n) => tl.find((t: { name: string; annotations: { readOnlyHint: boolean } }) => t.name === n)?.annotations.readOnlyHint === false))
+r = await rpc('tools/call', { name: 'add_comment', arguments: { doc_id: 'hr-paid-time-off-pto-policy', comment: 'Does PTO accrue during parental leave?' }, ...slackMeta })
+check('add_comment uses the Slack display name and profile link', /Michael B \(https:\/\/app\.slack\.com\/team\/U0TESTUSER\)/.test(r.body.result.content[0].text), r.body.result.content[0].text.slice(0, 90))
+check('users.info was called for the Slack user', usersInfoCalls.some((u) => u.includes('U0TESTUSER')))
+r = await rpc('tools/call', { name: 'add_comment', arguments: { doc_id: 'hr-company-holidays-2027', comment: 'Is Veterans Day off?', author_name: 'Pat Example' } })
+check('without Slack identity, author_name is used', /Pat Example/.test(r.body.result.content[0].text) && db.comments[1].author_id === null)
+r = await rpc('tools/call', { name: 'add_comment', arguments: { doc_id: 'project-slackbot-codex-plugin-mcp', comment: 'spam' } })
+check('comments refused on portfolio content', r.body.result.isError === true && db.comments.length === 2)
+r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'parental leave accrue PTO' } })
+check('comments are searchable', /Does PTO accrue during parental leave/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'suggest_edit', arguments: { doc_id: 'hr-paid-time-off-pto-policy', new_content: 'Full-time employees receive 15 days of PTO per year.\nUp to 5 days roll over.', new_summary: 'Full-time employees get 15 days of PTO per year.', reason: 'Policy changed for 2027' }, ...slackMeta })
+check('suggest_edit creates pending #', /Suggested edit #\d+ .* waiting for review/.test(r.body.result.content[0].text))
+const sid = r.body.result.structuredContent.suggestion.id
+r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'how many PTO days' } })
+check('pending edit does not change the article', /10 days/.test(r.body.result.content[0].text) && !/15 days of PTO/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'get_document', arguments: { id: 'hr-paid-time-off-pto-policy' } })
+check('get_document lists pending edits', new RegExp(`Pending suggested edits: #${sid}`).test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'list_suggestions', arguments: {} })
+check('list_suggestions shows it', new RegExp(`#${sid} \\[pending\\]`).test(r.body.result.content[0].text))
+process.env.KB_APPROVERS = 'U0SOMEONEELSE'
+r = await rpc('tools/call', { name: 'review_suggestion', arguments: { suggestion_id: sid, decision: 'approve' }, ...slackMeta })
+check('non-approver cannot approve when KB_APPROVERS is set', r.body.result.isError === true)
+process.env.KB_APPROVERS = 'U0TESTUSER'
+r = await rpc('tools/call', { name: 'review_suggestion', arguments: { suggestion_id: sid, decision: 'approve', note: 'Thanks!' }, ...slackMeta })
+check('approver approves', /Approved #/.test(r.body.result.content[0].text))
+delete process.env.KB_APPROVERS
+r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'how many PTO days' } })
+check('approved edit is live in search', /15 days of PTO/.test(r.body.result.content[0].text) && /approved|Updated/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'review_suggestion', arguments: { suggestion_id: sid, decision: 'approve' }, ...slackMeta })
+check('cannot approve twice', r.body.result.isError === true && /no pending suggestion/.test(r.body.result.content[0].text))
+const saved = process.env.KB_SECRET
+process.env.KB_SECRET = 'wrong'
+r = await rpc('tools/call', { name: 'add_comment', arguments: { doc_id: 'hr-parental-leave', comment: 'x' } })
+check('wrong server secret -> friendly error, no write', r.body.result.isError === true && db.comments.length === 2)
+process.env.KB_SECRET = saved
+const kbHandler = (await import('../api/kb.ts')).default
+const kb = (await (await kbHandler.fetch(new Request('http://localhost:3000/api/kb'))).json()) as { comments: { author: { name: string; profile: string | null } }[] }
+check('/api/kb shows authors with profile links', kb.comments[0].author.profile === 'https://app.slack.com/team/U0TESTUSER' && kb.comments[1].author.profile === null)
+
 const g = await handler.fetch(new Request('http://localhost:3000/api/mcp'))
 check('GET -> 405', g.status === 405)
 process.env.SLACK_SIGNING_SECRET = 'test-secret'

@@ -9,7 +9,7 @@
 //
 // Each result carries Slack's result fields (external_ref, title, description, link, date_updated, content).
 
-import { FILTERS, MAX_LIMIT, MAX_QUERY, getIndex, parseTypes, rank, rateLimited, type Prepared } from './_lib/search-core.js'
+import { FILTERS, MAX_LIMIT, MAX_QUERY, getDocs, parseTypes, rank, rateLimited, type Prepared } from './_lib/search-core.js'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -56,7 +56,7 @@ export default {
 
     let docs: Prepared[]
     try {
-      docs = await getIndex(request)
+      docs = await getDocs(request)
     } catch {
       return json({ error: 'index_unavailable' }, 503)
     }

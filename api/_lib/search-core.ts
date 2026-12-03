@@ -1,4 +1,6 @@
 // Shared search core for /api/search and /api/mcp (files under api/_lib are not deployed as functions).
+import { byline, kbState, type KbState } from './kb-store.js'
+
 // Reads /search-index.json, which the build generates from the same data files that render the pages.
 
 export interface SearchDoc {
@@ -64,7 +66,13 @@ export async function getIndex(request: Request): Promise<Prepared[]> {
   const res = await fetch(indexUrl(request), { signal: AbortSignal.timeout(5000) })
   const data: unknown = res.ok ? await res.json() : null
   if (!Array.isArray(data) || data.length === 0) throw new Error(`search index unavailable (${res.status})`)
-  const docs = (data as SearchDoc[]).map((doc) => ({
+  const docs = (data as SearchDoc[]).map(prepare)
+  index = { docs, at: Date.now() }
+  return docs
+}
+
+function prepare(doc: SearchDoc): Prepared {
+  return {
     doc,
     fields: [
       { text: norm(doc.title), tokens: tokenize(doc.title), weight: 4 },
@@ -72,9 +80,36 @@ export async function getIndex(request: Request): Promise<Prepared[]> {
       { text: norm(doc.description), tokens: tokenize(doc.description), weight: 2 },
       { text: norm(doc.content), tokens: tokenize(doc.content), weight: 1 },
     ],
-  }))
-  index = { docs, at: Date.now() }
-  return docs
+  }
+}
+
+// demo-hr: the built index plus approved edits and comments from the database. If the database is
+// unreachable, search still works on the built content.
+export async function getDocs(request: Request): Promise<Prepared[]> {
+  const docs = await getIndex(request)
+  let state: KbState
+  try {
+    state = await kbState()
+  } catch {
+    return docs
+  }
+  if (state.overrides.length === 0 && state.comments.length === 0) return docs
+  return docs.map((p) => {
+    const o = state.overrides.find((x) => x.doc_id === p.doc.id)
+    const comments = state.comments.filter((c) => c.doc_id === p.doc.id)
+    if (!o && comments.length === 0) return p
+    const content = [
+      o ? o.content : p.doc.content,
+      ...(o ? [`(Updated ${o.updated_at.slice(0, 10)} by ${byline(o.updated_by_name, o.updated_by_id)})`] : []),
+      ...(comments.length ? ['Comments:', ...comments.map((c) => `- ${byline(c.author_name, c.author_id)}: ${c.body}`)] : []),
+    ].join('\n')
+    return prepare({
+      ...p.doc,
+      description: o?.description ?? p.doc.description,
+      content,
+      date_updated: o ? o.updated_at.slice(0, 10) : p.doc.date_updated,
+    })
+  })
 }
 
 // ---------- matching ----------
