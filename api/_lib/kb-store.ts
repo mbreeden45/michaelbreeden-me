@@ -64,7 +64,7 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
     let message = `database error (${res.status})`
     try {
       const m = (JSON.parse(text) as { message?: string }).message
-      if (m && /no pending suggestion|rate limit|too many pending|decision must/.test(m)) message = m
+      if (m && /no pending suggestion|no comment with id|rate limit|too many pending|decision must/.test(m)) message = m
     } catch {
       /* keep the generic message */
     }
@@ -128,6 +128,12 @@ export async function kbReview(id: number, decision: 'approved' | 'rejected', no
     p_reviewer_id: a.id,
     p_reviewer_name: a.name,
   })
+  invalidate()
+  return r
+}
+
+export async function kbDeleteComment(id: number) {
+  const r = await rpc<KbComment>('kb_delete_comment', { p_secret: process.env.KB_SECRET ?? '', p_id: id })
   invalidate()
   return r
 }

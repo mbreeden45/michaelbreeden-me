@@ -36,6 +36,11 @@ function fakeRpc(fn: string, a: Record<string, any>): [number, unknown] { // esl
     }
     return [200, x]
   }
+  if (fn === 'kb_delete_comment') {
+    const i = db.comments.findIndex((c) => c.id === a.p_id)
+    if (i < 0) return [400, { message: `no comment with id ${a.p_id}` }]
+    return [200, db.comments.splice(i, 1)[0]]
+  }
   return [404, { message: 'no such function' }]
 }
 const usersInfoCalls: string[] = []
@@ -145,6 +150,48 @@ process.env.KB_SECRET = saved
 const kbHandler = (await import('../api/kb.ts')).default
 const kb = (await (await kbHandler.fetch(new Request('http://localhost:3000/api/kb'))).json()) as { comments: { author: { name: string; profile: string | null } }[] }
 check('/api/kb shows authors with profile links', kb.comments[0].author.profile === 'https://app.slack.com/team/U0TESTUSER' && kb.comments[1].author.profile === null)
+
+// ---- web page backend (/api/kb POST) ----
+process.env.KB_ADMIN_KEY = 'admin-key-for-tests-123456'
+const kbPost = async (body: unknown, headers: Record<string, string> = {}) => {
+  const res = await kbHandler.fetch(
+    new Request('http://localhost:3000/api/kb', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://localhost:3000', 'x-forwarded-for': '6.6.6.6', ...headers },
+      body: JSON.stringify(body),
+    }),
+  )
+  return { status: res.status, body: (await res.json()) as Record<string, unknown> }
+}
+const admin = { 'x-kb-admin': 'admin-key-for-tests-123456' }
+let k = await kbPost({ action: 'comment', doc_id: 'hr-parental-leave', body: 'Web comment', name: 'Jordan' })
+check('anyone can comment from the page', k.status === 200 && db.comments.some((c) => c.body === 'Web comment' && c.author_name === 'Jordan' && c.author_team === 'TWEB'))
+const webId = db.comments.find((c) => c.body === 'Web comment').id
+k = await kbPost({ action: 'comment', doc_id: 'project-slackbot-codex-plugin-mcp', body: 'nope' })
+check('page comments refused on portfolio ids', k.status === 400)
+k = await (async () => {
+  const res = await kbHandler.fetch(new Request('http://localhost:3000/api/kb', { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/json' }, body: JSON.stringify({ action: 'comment', doc_id: 'hr-parental-leave', body: 'x' }) }))
+  return { status: res.status, body: {} }
+})()
+check('cross-site posts refused', k.status === 403)
+k = await kbPost({ action: 'delete_comment', id: webId })
+check('delete without admin key refused', k.status === 401 && db.comments.some((c) => c.id === webId))
+k = await kbPost({ action: 'delete_comment', id: webId }, { 'x-kb-admin': 'admin-key-for-tests-12345X' })
+check('delete with wrong admin key refused', k.status === 401)
+k = await kbPost({ action: 'whoami' }, admin)
+check('whoami recognises the admin key', k.body.admin === true)
+k = await kbPost({ action: 'delete_comment', id: webId }, admin)
+check('admin deletes a comment', k.status === 200 && !db.comments.some((c) => c.id === webId))
+k = await kbPost({ action: 'delete_comment', id: webId }, admin)
+check('deleting twice -> friendly error', k.status === 400 && /no comment/.test(String(k.body.error)))
+const sug2 = fakeRpc('kb_suggest_edit', { p_secret: 's3cret', p_doc_id: 'hr-benefits-overview', p_content: 'New benefits text', p_description: null, p_reason: 'r', p_author_id: null, p_author_team: null, p_author_name: 'X' })[1] as { id: number }
+k = await kbPost({ action: 'review', id: sug2.id, decision: 'approve' })
+check('review without admin key refused', k.status === 401)
+k = await kbPost({ action: 'review', id: sug2.id, decision: 'reject' }, admin)
+check('admin rejects a suggestion', k.status === 200 && db.suggestions.find((x) => x.id === sug2.id).status === 'rejected')
+let limited = 0
+for (let i = 0; i < 12; i++) if ((await kbPost({ action: 'comment', doc_id: 'hr-parental-leave', body: 'flood ' + i }, { 'x-forwarded-for': '5.5.5.5' })).status === 429) limited++
+check('web comments are rate limited', limited >= 1)
 
 const g = await handler.fetch(new Request('http://localhost:3000/api/mcp'))
 check('GET -> 405', g.status === 405)
