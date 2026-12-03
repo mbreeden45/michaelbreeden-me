@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 
 const ssrDir = resolve('dist-ssr')
-const { render, getRoutes, renderHead, sitemapXml, llmsTxt, briefMarkdown, searchIndexJson } = await import(
+const { render, getRoutes, renderHead, sitemapXml, llmsTxt, briefMarkdown, searchIndexJson, demoHrHtml } = await import(
   pathToFileURL(resolve(ssrDir, 'entry-server.js')).href
 )
 
@@ -38,5 +38,7 @@ writeFileSync(join('dist', 'sitemap.xml'), sitemapXml(lastmod))
 writeFileSync(join('dist', 'llms.txt'), llmsTxt(lastmod))
 writeFileSync(join('dist', 'brief.md'), briefMarkdown())
 writeFileSync(join('dist', 'search-index.json'), searchIndexJson(lastmod))
+mkdirSync(join('dist', 'demo', 'hr'), { recursive: true }) // demo-hr
+writeFileSync(join('dist', 'demo', 'hr', 'index.html'), demoHrHtml()) // demo-hr
 rmSync(ssrDir, { recursive: true, force: true })
 console.log('wrote sitemap.xml, llms.txt, brief.md and search-index.json')

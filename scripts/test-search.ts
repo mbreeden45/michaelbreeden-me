@@ -57,6 +57,22 @@ let last = 0
 for (let i = 0; i < 125; i++) last = (await get('?q=slack', '9.9.9.9')).status
 check('rate limit kicks in', last === 429)
 
+// demo-hr checks
+r = await get('?q=how%20much%20PTO%20do%20I%20get')
+check('PTO question -> PTO policy first', r.body.results[0]?.external_ref.id === 'hr-paid-time-off-pto-policy', r.body.results[0]?.title)
+check('PTO answer says 10 days', /10 days/.test(r.body.results[0]?.description ?? ''))
+r = await get('?q=what%20are%20the%20company%20holidays')
+check('holidays question -> holiday list first', r.body.results[0]?.external_ref.id === 'hr-company-holidays-2027', r.body.results[0]?.title)
+r = await get('?q=parental%20leave')
+check('parental leave found', r.body.results[0]?.external_ref.id === 'hr-parental-leave')
+r = await get('?q=slackbot%20mcp&limit=5')
+check('portfolio queries are not polluted by HR', r.body.results.every((x) => x.external_ref.type !== 'hr'))
+check('HR links point to the hidden demo page', (await get('?q=pto&type=hr')).body.results.every((x) => x.link.startsWith('https://www.michaelbreeden.me/demo/hr/#')))
+for (const f of ['dist/brief.md', 'dist/llms.txt', 'dist/sitemap.xml', 'dist/index.html']) {
+  check(`demo HR not in ${f}`, !/Northwind|demo\/hr/.test(readFileSync(f, 'utf8')))
+}
+check('demo page is noindex', /noindex/.test(readFileSync('dist/demo/hr/index.html', 'utf8')))
+
 const t0 = performance.now()
 for (let i = 0; i < 50; i++) await get('?q=slackbot+mcp+salesforce', `3.3.3.${i}`)
 check('fast: 50 searches', performance.now() - t0 < 1000, `${Math.round(performance.now() - t0)}ms`)
