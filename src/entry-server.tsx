@@ -50,7 +50,8 @@ export function demoHrHtml() {
     const id = sec.dataset.doc, live = sec.querySelector('.live')
     const o = s.overrides.find((x) => x.doc_id === id)
     if (o) {
-      if (o.description) sec.querySelector('.desc strong').textContent = o.description
+      const sum = o.description || o.content.replace(/\\n+/g, ' ')
+      sec.querySelector('.desc strong').textContent = sum.length > 300 ? sum.slice(0, 299) + '…' : sum
       const ul = sec.querySelector('ul.body'); ul.textContent = ''
       for (const line of o.content.split('\\n').filter(Boolean)) ul.append(el('li', '', line))
       const m = el('p', 'meta'); m.append('Updated ' + day(o.updated_at) + ' · approved by ', person(o.updated_by)); live.append(m)

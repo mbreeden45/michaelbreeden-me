@@ -132,6 +132,11 @@ r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'how 
 check('approved edit is live in search', /15 days of PTO/.test(r.body.result.content[0].text) && /approved|Updated/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'review_suggestion', arguments: { suggestion_id: sid, decision: 'approve' }, ...slackMeta })
 check('cannot approve twice', r.body.result.isError === true && /no pending suggestion/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'suggest_edit', arguments: { doc_id: 'hr-sick-leave-policy', new_content: 'All employees receive 7 paid sick days per year.', reason: 'test' }, ...slackMeta })
+await rpc('tools/call', { name: 'review_suggestion', arguments: { suggestion_id: r.body.result.structuredContent.suggestion.id, decision: 'approve' }, ...slackMeta })
+const searchHandler = (await import('../api/search.ts')).default
+const sh = (await (await searchHandler.fetch(new Request('http://localhost:3000/api/search?q=sick+days&type=hr', { headers: { 'x-forwarded-for': '8.8.8.8' } }))).json()) as { results: { description: string }[] }
+check('edit without new_summary: summary follows the new text', /7 paid sick days/.test(sh.results[0]?.description ?? ''), sh.results[0]?.description.slice(0, 60))
 const saved = process.env.KB_SECRET
 process.env.KB_SECRET = 'wrong'
 r = await rpc('tools/call', { name: 'add_comment', arguments: { doc_id: 'hr-parental-leave', comment: 'x' } })
