@@ -1,4 +1,5 @@
 import { aiAdvice, aiQa, aiQuote, personality } from './ai'
+import { demoHr } from './demo-hr' // demo-hr
 import { experience } from './experience'
 import { faq } from './faq'
 import { offers } from './offers'
@@ -17,7 +18,7 @@ export interface SearchDoc {
   keywords: string[]
 }
 
-export type SearchType = 'project' | 'side-project' | 'experience' | 'faq' | 'ai' | 'services' | 'about'
+export type SearchType = 'project' | 'side-project' | 'experience' | 'faq' | 'ai' | 'services' | 'about' | 'hr' // demo-hr
 
 export const SEARCH_TYPES: { value: SearchType; label: string }[] = [
   { value: 'project', label: 'Customer projects' },
@@ -27,6 +28,7 @@ export const SEARCH_TYPES: { value: SearchType; label: string }[] = [
   { value: 'ai', label: 'AI practice' },
   { value: 'services', label: 'Services' },
   { value: 'about', label: 'About Michael' },
+  { value: 'hr', label: 'HR (demo)' }, // demo-hr
 ]
 
 const slugify = (s: string) =>
@@ -154,6 +156,20 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
     date_updated: date,
     keywords: ['about', 'personality', 'Dodgers', 'baseball', 'hobbies'],
   })
+
+  // demo-hr: temporary fictional HR policies for a Slack enterprise search demo.
+  for (const h of demoHr) {
+    docs.push({
+      id: `hr-${h.slug}`,
+      type: 'hr',
+      title: h.title,
+      description: clip(h.description, 300),
+      content: h.content.join('\n'),
+      link: `${SITE_URL}/demo/hr/#${h.slug}`,
+      date_updated: date,
+      keywords: ['HR', 'policy', 'people team', 'benefits'],
+    })
+  }
 
   return docs
 }

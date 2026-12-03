@@ -28,6 +28,7 @@ const TYPES = [
   { value: 'ai', label: 'AI practice' },
   { value: 'services', label: 'Services' },
   { value: 'about', label: 'About Michael' },
+  { value: 'hr', label: 'HR (demo)' }, // demo-hr
 ]
 const FILTERS = [
   {
