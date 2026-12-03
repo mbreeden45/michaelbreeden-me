@@ -1,18 +1,30 @@
 // A remote MCP server (Streamable HTTP, stateless, JSON responses) so Slackbot (or any MCP client) can search
-// the site's knowledge base. Same index and ranking as /api/search; read-only tools only.
+// the site's knowledge base. Same index and ranking as /api/search. Search tools are read-only; the demo
+// handbook also takes comments and suggested edits (stored in Supabase, see api/_lib/kb-store.ts), and a
+// suggested edit only changes an article once someone approves it (KB_APPROVERS limits who, if set).
+//
+// Authors: Slack identity (_meta.slack.user_id, sent with Auth Type "Slack identity") when present, plus the
+// display name from users.info if SLACK_BOT_TOKEN is set; otherwise the author_name the client passes.
 //
 // Slack app setup: Features > MCP Servers > URL https://www.michaelbreeden.me/api/mcp, Auth Type "No auth"
 // (all content is already public). If SLACK_SIGNING_SECRET is set, requests must carry a valid Slack signature.
 
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import { MAX_QUERY, getIndex, rank, rateLimited, type Prepared, type SearchDoc } from './_lib/search-core.js'
+import { MAX_QUERY, getDocs, rank, rateLimited, type Prepared, type SearchDoc } from './_lib/search-core.js'
+import { byline, kbAddComment, kbConfigured, kbReview, kbState, kbSuggestEdit, slackProfileUrl, type Author } from './_lib/kb-store.js'
 
-const SERVER_INFO = { name: 'michaelbreeden-knowledge-base', title: 'Northwind KB (demo) + Michael Breeden portfolio', version: '1.0.0' }
+const SERVER_INFO = { name: 'michaelbreeden-knowledge-base', title: 'Northwind KB (demo) + Michael Breeden portfolio', version: '1.1.0' }
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const PORTFOLIO_TYPES = ['project', 'side-project', 'experience', 'faq', 'ai', 'services', 'about']
 const CONTENT_CHARS = 1500
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
+const authorName = {
+  type: 'string',
+  description: "The requesting user's display name, used only if Slack does not identify them.",
+}
+const docId = { type: 'string', description: 'Handbook article id from search_handbook, e.g. "hr-paid-time-off-pto-policy".' }
 
 const TOOLS = [
   // demo-hr: remove this tool with the demo HR content.
@@ -50,6 +62,68 @@ const TOOLS = [
     annotations: { title: 'Get document', ...readOnly },
     types: null,
   },
+  // demo-hr: comments and suggested edits on handbook articles.
+  {
+    name: 'add_comment',
+    title: 'Comment on a handbook article',
+    description:
+      "Add a comment to a Northwind handbook article, shown under the article with the commenter's name and Slack profile. Use when the user wants to comment, ask a question on, or flag something about an article. Get the article id from search_handbook first.",
+    inputSchema: {
+      type: 'object',
+      properties: { doc_id: docId, comment: { type: 'string', description: 'The comment text (max 1000 characters).' }, author_name: authorName },
+      required: ['doc_id', 'comment'],
+    },
+    annotations: { title: 'Add comment', ...write },
+    types: null,
+  },
+  {
+    name: 'suggest_edit',
+    title: 'Suggest an edit to a handbook article',
+    description:
+      'Propose a change to a Northwind handbook article. It goes to a review queue and only changes the article once approved. Pass the complete new article text (start from get_document and change only what the user asked), and a short reason.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        doc_id: docId,
+        new_content: { type: 'string', description: 'The full new article text, one point per line (max 6000 characters).' },
+        new_summary: { type: 'string', description: 'Optional new one-paragraph summary (max 300 characters).' },
+        reason: { type: 'string', description: 'Why the change is needed (max 500 characters).' },
+        author_name: authorName,
+      },
+      required: ['doc_id', 'new_content', 'reason'],
+    },
+    annotations: { title: 'Suggest edit', ...write },
+    types: null,
+  },
+  {
+    name: 'list_suggestions',
+    title: 'List suggested handbook edits',
+    description: 'List suggested edits to the Northwind handbook, newest first. Defaults to the pending ones awaiting review.',
+    inputSchema: {
+      type: 'object',
+      properties: { status: { type: 'string', enum: ['pending', 'approved', 'rejected', 'all'], description: 'Which suggestions to list. Default pending.' } },
+    },
+    annotations: { title: 'List suggestions', ...readOnly },
+    types: null,
+  },
+  {
+    name: 'review_suggestion',
+    title: 'Approve or reject a suggested edit',
+    description:
+      'Approve or reject a pending suggested edit by its number. Approving replaces the article text right away (search and the article page update within seconds). Only handbook reviewers may do this.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        suggestion_id: { type: 'integer', description: 'The suggestion number from list_suggestions.' },
+        decision: { type: 'string', enum: ['approve', 'reject'] },
+        note: { type: 'string', description: 'Optional note to the person who suggested it (max 500 characters).' },
+        author_name: authorName,
+      },
+      required: ['suggestion_id', 'decision'],
+    },
+    annotations: { title: 'Review suggestion', ...write },
+    types: null,
+  },
 ] as const
 
 type Rpc = { jsonrpc: '2.0'; id?: string | number | null; method?: string; params?: Record<string, unknown> }
@@ -75,13 +149,127 @@ function signatureValid(request: Request, raw: string): boolean {
 const formatDoc = (d: SearchDoc, full = false) =>
   [`## ${d.title}`, `id: ${d.id} · updated ${d.date_updated} · ${d.link}`, full ? d.content : d.content.slice(0, CONTENT_CHARS)].join('\n')
 
-async function callTool(name: string, args: Record<string, unknown>, docs: Prepared[]) {
+// ---------- who is asking ----------
+
+const nameCache = new Map<string, { name: string | null; at: number }>()
+async function slackDisplayName(userId: string): Promise<string | null> {
+  const token = process.env.SLACK_BOT_TOKEN
+  if (!token) return null
+  const hit = nameCache.get(userId)
+  if (hit && Date.now() - hit.at < 3_600_000) return hit.name
+  let name: string | null = null
+  try {
+    const res = await fetch(`https://slack.com/api/users.info?user=${encodeURIComponent(userId)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(3000),
+    })
+    const data = (await res.json()) as { ok: boolean; user?: { real_name?: string; profile?: { display_name?: string; real_name?: string } } }
+    if (data.ok) name = data.user?.profile?.display_name || data.user?.profile?.real_name || data.user?.real_name || null
+  } catch {
+    name = null
+  }
+  nameCache.set(userId, { name, at: Date.now() })
+  return name
+}
+
+const str = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null)
+const slackId = (v: unknown, re: RegExp) => (typeof v === 'string' && re.test(v) ? v : null)
+
+async function resolveAuthor(params: Record<string, unknown>, args: Record<string, unknown>): Promise<Author> {
+  const meta = (params._meta ?? {}) as Record<string, unknown>
+  const slack = (meta.slack ?? meta['com.slack'] ?? {}) as Record<string, unknown>
+  // Logged (keys only, no values) so the shape Slack sends can be checked in the Vercel logs.
+  if (Object.keys(meta).length) console.log('mcp _meta keys', Object.keys(meta), 'slack keys', Object.keys(slack))
+  const id = slackId(slack.user_id ?? slack.userId, /^[UW][A-Z0-9]{2,20}$/)
+  const team = slackId(slack.team_id ?? slack.teamId, /^[TE][A-Z0-9]{2,20}$/)
+  const fromSlack = str(slack.user_name ?? slack.display_name ?? slack.real_name, 80)
+  const name = (id ? await slackDisplayName(id) : null) || fromSlack || str(args.author_name, 80)
+  return { id, team, name }
+}
+
+function canReview(a: Author): boolean {
+  const approvers = (process.env.KB_APPROVERS ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+  return approvers.length === 0 || (!!a.id && approvers.includes(a.id))
+}
+
+const text = (t: string, extra: Record<string, unknown> = {}) => ({ content: [{ type: 'text', text: t }], ...extra })
+const err = (t: string) => ({ content: [{ type: 'text', text: t }], isError: true })
+
+async function callTool(name: string, args: Record<string, unknown>, docs: Prepared[], params: Record<string, unknown>) {
   const tool = TOOLS.find((t) => t.name === name)
   if (!tool) return null
   if (name === 'get_document') {
     const doc = docs.find((d) => d.doc.id === args.id)?.doc
-    if (!doc) return { content: [{ type: 'text', text: `No document with id "${String(args.id)}".` }], isError: true }
-    return { content: [{ type: 'text', text: formatDoc(doc, true) }], structuredContent: { document: doc } }
+    if (!doc) return err(`No document with id "${String(args.id)}".`)
+    let pending = ''
+    if (doc.type === 'hr') {
+      const state = await kbState().catch(() => null)
+      const open = state?.suggestions.filter((x) => x.doc_id === doc.id && x.status === 'pending') ?? []
+      if (open.length) pending = `\n\nPending suggested edits: ${open.map((x) => `#${x.id} by ${byline(x.author_name, x.author_id)} ("${x.reason ?? ''}")`).join('; ')}`
+    }
+    return text(formatDoc(doc, true) + pending, { structuredContent: { document: doc } })
+  }
+
+  if (['add_comment', 'suggest_edit', 'list_suggestions', 'review_suggestion'].includes(name)) {
+    if (!kbConfigured()) return err('Comments and suggested edits are not switched on for this knowledge base.')
+    const doc = typeof args.doc_id === 'string' ? docs.find((d) => d.doc.id === args.doc_id)?.doc : undefined
+    try {
+      if (name === 'add_comment') {
+        if (!doc || doc.type !== 'hr') return err('Comments are only open on handbook articles. Find the article id with search_handbook.')
+        const body = str(args.comment, 1000)
+        if (!body) return err('Provide the comment text.')
+        const a = await resolveAuthor(params, args)
+        const c = await kbAddComment(doc.id, body, a)
+        return text(`Comment added to "${doc.title}" by ${byline(a.name, a.id)}. It now shows on the article: ${doc.link}`, {
+          structuredContent: { comment: { ...c, author_profile: slackProfileUrl(a.id) }, link: doc.link },
+        })
+      }
+      if (name === 'suggest_edit') {
+        if (!doc || doc.type !== 'hr') return err('Edits can only be suggested on handbook articles. Find the article id with search_handbook.')
+        const content = str(args.new_content, 6000)
+        if (!content) return err('Provide the full new article text.')
+        const a = await resolveAuthor(params, args)
+        const sug = await kbSuggestEdit(doc.id, content, str(args.new_summary, 300), str(args.reason, 500), a)
+        return text(
+          `Suggested edit #${sug.id} to "${doc.title}" from ${byline(a.name, a.id)} is waiting for review. A reviewer can approve it with review_suggestion. Article: ${doc.link}`,
+          { structuredContent: { suggestion: { ...sug, author_profile: slackProfileUrl(a.id) }, link: doc.link } },
+        )
+      }
+      if (name === 'list_suggestions') {
+        const status = typeof args.status === 'string' ? args.status : 'pending'
+        const all = (await kbState(true)).suggestions
+        const list = status === 'all' ? all : all.filter((x) => x.status === status)
+        if (list.length === 0) return text(`No ${status === 'all' ? '' : `${status} `}suggested edits.`, { structuredContent: { suggestions: [] } })
+        const title = (id: string) => docs.find((d) => d.doc.id === id)?.doc.title ?? id
+        return text(
+          list
+            .slice(0, 20)
+            .map(
+              (x) =>
+                `#${x.id} [${x.status}] "${title(x.doc_id)}" by ${byline(x.author_name, x.author_id)} on ${x.created_at.slice(0, 10)}. Reason: ${x.reason ?? '(none)'}\nProposed text:\n${x.proposed_content.slice(0, 1200)}`,
+            )
+            .join('\n\n'),
+          { structuredContent: { suggestions: list.slice(0, 20) } },
+        )
+      }
+      // review_suggestion
+      const a = await resolveAuthor(params, args)
+      if (!canReview(a)) return err('Only handbook reviewers can approve or reject suggested edits.')
+      const sid = Number(args.suggestion_id)
+      if (!Number.isInteger(sid) || sid < 1) return err('Provide the suggestion number.')
+      const decision = args.decision === 'approve' ? 'approved' : args.decision === 'reject' ? 'rejected' : null
+      if (!decision) return err('Decision must be "approve" or "reject".')
+      const r = await kbReview(sid, decision, str(args.note, 500), a)
+      const d = docs.find((x) => x.doc.id === r.doc_id)?.doc
+      return text(
+        decision === 'approved'
+          ? `Approved #${r.id}. "${d?.title ?? r.doc_id}" now shows the new text (suggested by ${byline(r.author_name, r.author_id)}, approved by ${byline(a.name, a.id)}): ${d?.link ?? ''}`
+          : `Rejected #${r.id} for "${d?.title ?? r.doc_id}". The article is unchanged.`,
+        { structuredContent: { suggestion: r } },
+      )
+    } catch (e) {
+      return err(e instanceof Error ? `Could not save that: ${e.message}.` : 'Could not save that.')
+    }
   }
   const query = typeof args.query === 'string' ? args.query.slice(0, MAX_QUERY) : ''
   if (!query.trim()) return { content: [{ type: 'text', text: 'Provide a query.' }], isError: true }
@@ -106,7 +294,7 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          'Read-only knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used.',
+          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit.',
       })
     }
     case 'ping':
@@ -116,11 +304,11 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
     case 'tools/call': {
       let docs: Prepared[]
       try {
-        docs = await getIndex(request)
+        docs = await getDocs(request)
       } catch {
         return ok(id, { content: [{ type: 'text', text: 'The knowledge base is temporarily unavailable.' }], isError: true })
       }
-      const result = await callTool(String(params.name ?? ''), (params.arguments ?? {}) as Record<string, unknown>, docs)
+      const result = await callTool(String(params.name ?? ''), (params.arguments ?? {}) as Record<string, unknown>, docs, params)
       return result ? ok(id, result) : fail(id, -32602, `Unknown tool: ${String(params.name)}`)
     }
     case 'resources/list':

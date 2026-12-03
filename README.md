@@ -39,6 +39,8 @@ Limits: 50 results, 200-char queries, 120 requests/min per client. Test with `np
 
 `api/mcp.ts` is a remote MCP server (Streamable HTTP, stateless, JSON responses) over the same index as `/api/search`, for Slackbot or any MCP client. Tools, all read-only: `search_handbook` (the temporary demo HR content), `search_portfolio`, and `get_document`. Shared search code lives in `api/_lib/search-core.ts`.
 
+Demo handbook articles (`hr-*`) also take comments and suggested edits: `add_comment`, `suggest_edit`, `list_suggestions`, `review_suggestion`. They are stored in Supabase (`kb_comments`, `kb_suggestions`, `kb_overrides`), reachable only through `kb_*` SQL functions that also require `KB_SECRET`. Approved edits replace the article in search, MCP and the hidden `/demo/hr/` page (which reads `/api/kb`). Authors come from Slack (`_meta.slack.user_id` with Auth Type **Slack identity**), with the display name from `users.info` when `SLACK_BOT_TOKEN` (scope `users:read`) is set; otherwise the client's `author_name`. Optional `KB_APPROVERS` (comma-separated Slack user ids) limits who can approve. Clear the demo with `select kb_reset();` in the Supabase SQL editor.
+
 Slack app setup: **Features > MCP Servers**, URL `https://www.michaelbreeden.me/api/mcp`, Auth Type **No auth** (the content is public). Setting `SLACK_SIGNING_SECRET` in Vercel makes the server reject requests without a valid Slack signature. Test with `npm run build && npm run test:mcp`.
 
 ## Site agent
