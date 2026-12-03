@@ -71,6 +71,8 @@ export async function getIndex(request: Request): Promise<Prepared[]> {
   return docs
 }
 
+const clipText = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, n - 1).trimEnd()}…`)
+
 function prepare(doc: SearchDoc): Prepared {
   return {
     doc,
@@ -105,7 +107,8 @@ export async function getDocs(request: Request): Promise<Prepared[]> {
     ].join('\n')
     return prepare({
       ...p.doc,
-      description: o?.description ?? p.doc.description,
+      // An approved edit without a new summary gets one from its own text, so the two never disagree.
+      description: o ? o.description || clipText(o.content.replace(/\n+/g, ' '), 300) : p.doc.description,
       content,
       date_updated: o ? o.updated_at.slice(0, 10) : p.doc.date_updated,
     })
