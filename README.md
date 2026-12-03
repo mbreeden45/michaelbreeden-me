@@ -35,6 +35,12 @@ GET  /api/search?filters        # the "type" multi_select filter definition
 
 Limits: 50 results, 200-char queries, 120 requests/min per client. Test with `npm run build && npm run test:search`.
 
+## MCP server
+
+`api/mcp.ts` is a remote MCP server (Streamable HTTP, stateless, JSON responses) over the same index as `/api/search`, for Slackbot or any MCP client. Tools, all read-only: `search_handbook` (the temporary demo HR content), `search_portfolio`, and `get_document`. Shared search code lives in `api/_lib/search-core.ts`.
+
+Slack app setup: **Features > MCP Servers**, URL `https://www.michaelbreeden.me/api/mcp`, Auth Type **No auth** (the content is public). Setting `SLACK_SIGNING_SECRET` in Vercel makes the server reject requests without a valid Slack signature. Test with `npm run build && npm run test:mcp`.
+
 ## Site agent
 
 `api/chat.ts` is a Vercel Function that answers questions about the work using Gemini, grounded only in `/brief.md`. The brief is generated at build time from the same data files that render the site (`src/data/brief.ts`), so the agent and the pages cannot disagree. It has an origin check, per-client rate limit, daily cap, input limits, a banned-name filter on replies, and model fallback on 5xx (never on 429), mirroring the Gluten-Free Beer Index sommelier.
