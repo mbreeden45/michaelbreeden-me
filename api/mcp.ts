@@ -129,13 +129,13 @@ const TOOLS = [
     name: 'request_human_help',
     title: 'Send the question to a person in #help-hr',
     description:
-      "Send the user's question to the People Team in #help-hr through a Slack workflow, so a person can answer. Use when the user asks for a person, when the handbook does not answer the question, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline). Before calling, ask the user two things in plain words: whether to send it, and whether to include a short summary of their question in the channel post (the channel is public), or just flag that they need help. Map any yes-like reply to share_details yes and any no-like reply to no.",
+      "Send the user's question to the People Team in #help-hr through a Slack workflow, so a person can answer. Use when the user asks for a person, when the handbook does not answer the question, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline). Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
     inputSchema: {
       type: 'object',
       properties: {
         summary: { type: 'string', description: "One to three sentences summarising the user's question and situation, in the third person, without sensitive details (max 600 characters)." },
         doc_id: { type: 'string', description: 'The most relevant handbook article id from search_handbook, if any.' },
-        share_details: { type: 'string', enum: ['yes', 'no'], description: 'yes = include the summary in the public #help-hr post; no = only say the user needs help.' },
+        share_details: { type: 'string', enum: ['yes', 'no'], description: 'yes = post the summary in #help-hr and handle it in the channel thread; no = post only that help is needed, and an HR rep DMs the user.' },
         author_name: authorName,
       },
       required: ['summary', 'share_details'],
@@ -215,7 +215,7 @@ const text = (t: string, extra: Record<string, unknown> = {}) => ({ content: [{ 
 const err = (t: string) => ({ content: [{ type: 'text', text: t }], isError: true })
 
 const HELP_FOOTER =
-  '\n\n---\nNeed a person? Offer to send this to the People Team in #help-hr (request_human_help), or the user can comment on the article at its link.'
+  '\n\n---\nNeed a person? Offer to get help from the People Team (request_human_help), or the user can comment on the article at its link.'
 
 async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[], params: Record<string, unknown>) {
   const url = process.env.HELP_WORKFLOW_URL
@@ -230,7 +230,7 @@ async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[],
   const who = a.id ? '' : `${a.name || 'Someone in Slack'}: `
   const body = {
     ...(a.id ? { requester: a.id } : {}),
-    summary: share === 'yes' ? `${who}${summary}` : `${who}(Details not shared)`,
+    summary: share === 'yes' ? `${who}${summary}` : `${who}Prefers to resolve this privately. An HR rep, please DM them.`,
     article_title: doc?.title ?? 'a general HR question',
     article_link: doc?.link ?? 'https://www.michaelbreeden.me/demo/hr/',
     policy_id: policy,
@@ -246,7 +246,9 @@ async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[],
     return err(`Could not reach the People Team workflow. ${fallback}`)
   }
   return text(
-    `Sent to #help-hr${share === 'yes' ? ' with a summary of the question' : ' without details (the post only says they need help)'}. Tell the user to watch #help-hr: the People Team replies in that post's thread, usually within one business day.`,
+    share === 'yes'
+      ? 'Posted in #help-hr with a summary. Tell the user the People Team will reply in that post\'s thread in #help-hr, usually within one business day.'
+      : 'Posted in #help-hr without any details. Tell the user someone from HR will DM them, usually within one business day.',
     { structuredContent: { sent: true, share_details: share, article: doc?.link ?? null } },
   )
 }
@@ -352,7 +354,7 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to send it to #help-hr with request_human_help. Ask whether to send it and whether to include a summary in the public post before calling it.',
+          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to send it to #help-hr with request_human_help. Before calling it, ask: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\"',
       })
     }
     case 'ping':

@@ -136,7 +136,7 @@ let hc = helpCalls.at(-1)!
 check('yes: workflow gets all six fields', hc.requester === 'U0TESTUSER' && /newborn/.test(hc.summary) && hc.policy_id === 'HR-BEN-2027-OE' && hc.share_details === 'yes' && /benefits-open-enrollment-2027$/.test(hc.article_link) && /Open Enrollment/.test(hc.article_title))
 r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Private medical detail', doc_id: 'hr-parental-leave', share_details: 'no' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
 hc = helpCalls.at(-1)!
-check('no: summary withheld', hc.share_details === 'no' && !/medical/.test(hc.summary) && hc.policy_id === 'no policy ID')
+check('no: summary withheld, asks for a DM', hc.share_details === 'no' && !/medical/.test(hc.summary) && /DM them/.test(hc.summary) && hc.policy_id === 'no policy ID')
 r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'q', share_details: 'Yea do it' } })
 hc = helpCalls.at(-1)!
 check('loose yes normalised to "yes", no requester without Slack id', hc.share_details === 'yes' && !('requester' in hc))
