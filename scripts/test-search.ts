@@ -73,6 +73,10 @@ for (const f of ['dist/brief.md', 'dist/llms.txt', 'dist/sitemap.xml', 'dist/ind
 }
 check('demo page is noindex', /noindex/.test(readFileSync('dist/demo/hr/index.html', 'utf8')))
 
+r = await get('?q=HR-BEN-2027-OE')
+check('policy code finds the open enrollment article', r.body.results[0]?.external_ref.id === 'hr-benefits-open-enrollment-2027')
+check('open enrollment links to its anchor', r.body.results[0]?.link === 'https://www.michaelbreeden.me/demo/hr/#benefits-open-enrollment-2027')
+
 const t0 = performance.now()
 for (let i = 0; i < 50; i++) await get('?q=slackbot+mcp+salesforce', `3.3.3.${i}`)
 check('fast: 50 searches', performance.now() - t0 < 1000, `${Math.round(performance.now() - t0)}ms`)

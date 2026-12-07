@@ -16,7 +16,7 @@ import { byline, kbAddComment, kbConfigured, kbReview, kbState, kbSuggestEdit, s
 const SERVER_INFO = { name: 'michaelbreeden-knowledge-base', title: 'Northwind KB (demo) + Michael Breeden portfolio', version: '1.1.0' }
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const PORTFOLIO_TYPES = ['project', 'side-project', 'experience', 'faq', 'ai', 'services', 'about']
-const CONTENT_CHARS = 1500
+const CONTENT_CHARS = 3500
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
