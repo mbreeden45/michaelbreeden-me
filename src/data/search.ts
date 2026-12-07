@@ -164,10 +164,10 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
       type: 'hr',
       title: h.title,
       description: clip(h.description, 300),
-      content: h.content.join('\n'),
+      content: [h.policyId ? `Policy ID: ${h.policyId}` : '', ...h.content].filter(Boolean).join('\n'),
       link: `${SITE_URL}/demo/hr/#${h.slug}`,
       date_updated: date,
-      keywords: ['HR', 'policy', 'people team', 'benefits'],
+      keywords: ['HR', 'policy', 'people team', 'benefits', ...(h.policyId ? [h.policyId] : [])],
     })
   }
 

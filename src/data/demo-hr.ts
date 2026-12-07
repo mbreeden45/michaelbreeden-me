@@ -10,10 +10,51 @@ export interface HrDoc {
   slug: string
   title: string
   description: string
+  /** Policy code shown on the article and searchable, e.g. "HR-BEN-2027-OE". */
+  policyId?: string
+  /**
+   * One line per item. Lines starting "## " or "### " are section headings, lines starting "|" form a table
+   * (the first row is the header; a "|---|" separator row is optional), everything else is a bullet point.
+   * The same text goes to search and MCP, so headings and policy codes come through in cited snippets.
+   */
   content: string[]
 }
 
 export const demoHr: HrDoc[] = [
+  {
+    slug: 'benefits-open-enrollment-2027',
+    title: '2027 Benefits Open Enrollment & Late-Enrollment Exceptions',
+    policyId: 'HR-BEN-2027-OE',
+    description:
+      'Policy HR-BEN-2027-OE: 2027 Open Enrollment closes December 7, 2026 at 5:00 PM PT; elections take effect January 1, 2027. Medical, dental and vision roll over; FSAs do not. Missed the deadline without a QLE? Escalate to #help-hr within 5 business days.',
+    content: [
+      '## Overview & Key Dates (Policy ID: HR-BEN-2027-OE)',
+      'Enrollment Window: closes December 7, 2026 at 5:00 PM PT. Make all elections in Workday under Benefits > Open Enrollment.',
+      'Effective Date: all 2027 elections take effect January 1, 2027.',
+      'Auto-Rollover Rule: your existing 2026 medical, dental and vision elections carry over automatically if you take no action.',
+      'Exception: the Healthcare FSA ($3,500 annual limit) and Dependent Care FSA ($7,500 annual limit) do NOT roll over. You must actively re-elect them every year, or you will have no FSA in 2027.',
+      '## Eligible Dependents & Documentation',
+      'Eligible dependents: your legal spouse, your registered domestic partner, and your dependent children up to age 26.',
+      'Adding a new dependent requires uploading verification within 30 days of submitting the election: a marriage certificate, a domestic partnership registration, or a birth certificate.',
+      'Dependents without verification uploaded within 30 days are removed from coverage.',
+      '## Missed Deadline & Post-Enrollment Changes',
+      'The enrollment portal locks at 5:00 PM PT on December 7, 2026. After that, you cannot self-serve plan changes or add dependents until the next annual Open Enrollment, unless one of the two conditions below applies.',
+      '### Qualifying Life Event (QLE)',
+      'Qualifying events: marriage, divorce, birth or adoption, loss of other group coverage, or relocation outside the plan service area.',
+      'Submit the QLE in Workday with documentation within 30 calendar days of the event. Requests after 30 days are not accepted.',
+      '### Post-Deadline Administrative Exception',
+      'Applies when you missed the December 7 deadline without a QLE, for example you forgot to add a dependent or did not re-enroll in an FSA. Self-service is blocked.',
+      'You must escalate to #help-hr within 5 business days of the deadline (by December 14, 2026) to request a manual Benefits Exception Review.',
+      'Automated tools and bots cannot grant post-deadline exceptions. Only the Benefits team can approve one, and approval is not guaranteed.',
+      '## Quick Reference',
+      '| Scenario | Allowed? | Required Action & SLA |',
+      '|---|---|---|',
+      '| Active Window Change | Yes | Self-serve in Workday by Dec 7, 2026, 5:00 PM PT; effective Jan 1, 2027 |',
+      '| Qualifying Life Event | Yes | Submit in Workday with documentation within 30 calendar days of the event |',
+      '| Missed Deadline / Forgot Dependent | Only by exception | Escalate to #help-hr within 5 business days for a manual Benefits Exception Review; bots cannot approve |',
+      '| FSA Rollover | No | Re-elect Healthcare FSA ($3,500) and Dependent Care FSA ($7,500) every year during Open Enrollment |',
+    ],
+  },
   {
     slug: 'company-holidays-2027',
     title: 'Company Holidays 2027',

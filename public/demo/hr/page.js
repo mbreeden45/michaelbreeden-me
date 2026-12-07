@@ -36,6 +36,59 @@
     if (text != null) e.textContent = text
     return e
   }
+  // Same rules as renderHrBody() in src/entry-server.tsx.
+  const renderBody = (lines) => {
+    const out = []
+    let list = []
+    let rows = []
+    const flush = () => {
+      if (list.length) {
+        const ul = el('ul')
+        for (const l of list) ul.append(el('li', '', l))
+        out.push(ul)
+      }
+      if (rows.length) {
+        const wrap = el('div', 'tw')
+        const t = el('table')
+        const [head, ...rest] = rows
+        const thead = el('thead')
+        const hr = el('tr')
+        for (const c of head) hr.append(el('th', '', c))
+        thead.append(hr)
+        const tb = el('tbody')
+        for (const r of rest) {
+          const tr = el('tr')
+          for (const c of r) tr.append(el('td', '', c))
+          tb.append(tr)
+        }
+        t.append(thead, tb)
+        wrap.append(t)
+        out.push(wrap)
+      }
+      list = []
+      rows = []
+    }
+    for (const raw of lines) {
+      const line = raw.trim()
+      if (!line || /^Policy ID:/i.test(line)) continue
+      if (line.startsWith('|')) {
+        if (list.length) flush()
+        if (/^\|[\s:|-]+\|?$/.test(line)) continue
+        rows.push(line.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
+        continue
+      }
+      const h = line.match(/^(#{2,3})\s+(.*)$/)
+      if (h) {
+        flush()
+        out.push(el(h[1] === '##' ? 'h3' : 'h4', '', h[2]))
+        continue
+      }
+      if (rows.length) flush()
+      list.push(line.replace(/^[-*]\s+/, ''))
+    }
+    flush()
+    return out
+  }
   const day = (t) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
   const person = (p) => {
     if (p && p.profile && /^https:\/\/app\.slack\.com\/team\/[A-Z0-9]+$/.test(p.profile)) {
@@ -95,9 +148,9 @@
       if (o) {
         const sum = o.description || o.content.replace(/\n+/g, ' ')
         sec.querySelector('.desc strong').textContent = sum.length > 300 ? sum.slice(0, 299) + '…' : sum
-        const ul = sec.querySelector('ul.body')
-        ul.textContent = ''
-        for (const line of o.content.split('\n').filter(Boolean)) ul.append(el('li', '', line))
+        const body = sec.querySelector('.body')
+        body.textContent = ''
+        body.append(...renderBody(o.content.split('\n')))
         const meta = el('p', 'meta')
         meta.append('Updated ' + day(o.updated_at) + ' · approved by ', person(o.updated_by))
         live.append(meta)

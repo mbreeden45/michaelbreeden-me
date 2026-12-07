@@ -103,6 +103,21 @@ r = await rpc('bogus/method')
 check('unknown method -> -32601', r.body.error?.code === -32601)
 r = await rpc('ping')
 check('ping', JSON.stringify(r.body.result) === '{}')
+// ---- open enrollment article (demo-hr) ----
+for (const [q, why] of [
+  ['I missed the open enrollment deadline and forgot to add my dependent', 'missed deadline'],
+  ['HR-BEN-2027-OE', 'policy code'],
+  ['does my FSA roll over', 'FSA rollover'],
+  ['open enrollment deadline', 'deadline'],
+]) {
+  r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: q } })
+  check(`open enrollment article first for "${why}"`, r.body.result.structuredContent.results[0]?.id === 'hr-benefits-open-enrollment-2027', r.body.result.structuredContent.results[0]?.id)
+}
+r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'missed open enrollment deadline exception' } })
+const oe = r.body.result.content[0].text
+check('snippet carries policy id, #help-hr, 5 business days and the table', /HR-BEN-2027-OE/.test(oe) && /#help-hr within 5 business days/.test(oe) && /\| FSA Rollover \| No \|/.test(oe))
+check('snippet says bots cannot grant exceptions', /bots cannot grant post-deadline exceptions/i.test(oe))
+
 // ---- comments and suggested edits (demo-hr) ----
 const slackMeta = { _meta: { slack: { user_id: 'U0TESTUSER', team_id: 'T0TESTTEAM', enterprise_id: 'E0TEST' } } }
 r = await rpc('tools/list')
