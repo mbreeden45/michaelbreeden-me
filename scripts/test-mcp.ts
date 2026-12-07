@@ -44,12 +44,17 @@ function fakeRpc(fn: string, a: Record<string, any>): [number, unknown] { // esl
   return [404, { message: 'no such function' }]
 }
 const usersInfoCalls: string[] = []
+const helpCalls: Record<string, string>[] = []
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input)
   if (url.endsWith('/search-index.json')) return new Response(indexText, { status: 200 })
   if (url.startsWith('https://kb.test/rest/v1/rpc/')) {
     const [status, body] = fakeRpc(url.split('/').pop()!, JSON.parse(String(init?.body ?? '{}')))
     return new Response(JSON.stringify(body), { status })
+  }
+  if (url.startsWith('https://hooks.test/')) {
+    helpCalls.push(JSON.parse(String(init?.body)))
+    return new Response(JSON.stringify({ ok: true }))
   }
   if (url.startsWith('https://slack.com/api/users.info')) {
     usersInfoCalls.push(url)
@@ -117,6 +122,25 @@ r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'miss
 const oe = r.body.result.content[0].text
 check('snippet carries policy id, #help-hr, 5 business days and the table', /HR-BEN-2027-OE/.test(oe) && /#help-hr within 5 business days/.test(oe) && /\| FSA Rollover \| No \|/.test(oe))
 check('snippet says bots cannot grant exceptions', /bots cannot grant post-deadline exceptions/i.test(oe))
+
+// ---- human help (demo-hr) ----
+r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'pto' } })
+check('handbook answers offer a person', /Need a person\?/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'search_portfolio', arguments: { query: 'codex' } })
+check('portfolio answers do not', !/Need a person\?/.test(r.body.result.content[0].text))
+r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'x', share_details: 'yes' } })
+check('without HELP_WORKFLOW_URL -> friendly error', r.body.result.isError === true && /#help-hr/.test(r.body.result.content[0].text))
+process.env.HELP_WORKFLOW_URL = 'https://hooks.test/triggers/1'
+r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Missed the Dec 7 deadline and forgot to add a newborn.', doc_id: 'hr-benefits-open-enrollment-2027', share_details: 'yes' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
+let hc = helpCalls.at(-1)!
+check('yes: workflow gets all six fields', hc.requester === 'U0TESTUSER' && /newborn/.test(hc.summary) && hc.policy_id === 'HR-BEN-2027-OE' && hc.share_details === 'yes' && /benefits-open-enrollment-2027$/.test(hc.article_link) && /Open Enrollment/.test(hc.article_title))
+r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Private medical detail', doc_id: 'hr-parental-leave', share_details: 'no' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
+hc = helpCalls.at(-1)!
+check('no: summary withheld', hc.share_details === 'no' && !/medical/.test(hc.summary) && hc.policy_id === 'no policy ID')
+r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'q', share_details: 'Yea do it' } })
+hc = helpCalls.at(-1)!
+check('loose yes normalised to "yes", no requester without Slack id', hc.share_details === 'yes' && !('requester' in hc))
+delete process.env.HELP_WORKFLOW_URL
 
 // ---- comments and suggested edits (demo-hr) ----
 const slackMeta = { _meta: { slack: { user_id: 'U0TESTUSER', team_id: 'T0TESTTEAM', enterprise_id: 'E0TEST' } } }
