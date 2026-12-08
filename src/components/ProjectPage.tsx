@@ -57,7 +57,17 @@ export default function ProjectPage({ slug }: { slug: string }) {
         <h2 className="font-display text-xl">What I learned, and what is not claimed</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-ink-soft)] dark:text-[#c9c9c9]">
           {p.notes.map((n) => (
-            <li key={n}>{n}</li>
+            <li key={n}>
+              {n.split(/(https:\/\/\S+)/).map((part, i) =>
+                /^https:\/\//.test(part) ? (
+                  <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="underline">
+                    {part.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </a>
+                ) : (
+                  part
+                ),
+              )}
+            </li>
           ))}
         </ul>
       </section>
