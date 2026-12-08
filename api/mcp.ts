@@ -129,7 +129,7 @@ const TOOLS = [
     name: 'request_human_help',
     title: 'Open an HR case',
     description:
-      "Open an HR case so a person on the People Team handles the user's question. This is the only way to involve HR or the People Team. Use it whenever the user asks who they can talk to, wants a person, more help, HR, the People Team or the Benefits team, wants to escalate, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline or adding a dependent late). Do not draft or send messages to HR or to any channel yourself, and do not list email addresses; open the case with this tool instead. Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
+      'Open an HR case so a person on the People Team helps the user. Use when the user wants a person or HR, wants to escalate, or needs an exception (e.g. a missed enrollment deadline). First ask if they want to share details in #help-hr or keep it private in a DM. Do not message HR yourself.',
     inputSchema: {
       type: 'object',
       properties: {
