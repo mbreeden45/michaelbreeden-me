@@ -140,7 +140,7 @@ const TOOLS = [
       },
       required: ['summary', 'share_details'],
     },
-    annotations: { title: 'Ask a person', ...write, openWorldHint: true },
+    annotations: { title: 'Ask a person', ...write },
     types: null,
   },
 ] as const
