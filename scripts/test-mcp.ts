@@ -120,16 +120,16 @@ for (const [q, why] of [
 }
 r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'missed open enrollment deadline exception' } })
 const oe = r.body.result.content[0].text
-check('snippet carries policy id, #help-hr, 5 business days and the table', /HR-BEN-2027-OE/.test(oe) && /#help-hr within 5 business days/.test(oe) && /\| FSA Rollover \| No \|/.test(oe))
+check('snippet carries policy id, HR case, 5 business days and the table', /HR-BEN-2027-OE/.test(oe) && /HR case within 5 business days/.test(oe) && /\| FSA Rollover \| No \|/.test(oe))
 check('snippet says bots cannot grant exceptions', /bots cannot grant post-deadline exceptions/i.test(oe))
 
 // ---- human help (demo-hr) ----
 r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'pto' } })
-check('handbook answers offer a person', /To reach a person.*request_human_help/.test(r.body.result.content[0].text))
+check('handbook answers offer a person', /open an HR case with request_human_help/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'search_portfolio', arguments: { query: 'codex' } })
 check('portfolio answers do not', !/Need a person\?/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'x', share_details: 'yes' } })
-check('without HELP_WORKFLOW_URL -> friendly error', r.body.result.isError === true && /#help-hr/.test(r.body.result.content[0].text))
+check('without HELP_WORKFLOW_URL -> friendly error', r.body.result.isError === true && /try again/.test(r.body.result.content[0].text))
 process.env.HELP_WORKFLOW_URL = 'https://hooks.test/triggers/1'
 r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Missed the Dec 7 deadline and forgot to add a newborn.', doc_id: 'hr-benefits-open-enrollment-2027', share_details: 'yes' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
 let hc = helpCalls.at(-1)!

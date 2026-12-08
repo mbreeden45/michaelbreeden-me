@@ -127,15 +127,15 @@ const TOOLS = [
   // demo-hr: hand a question to a person through a Slack workflow (webhook trigger in HELP_WORKFLOW_URL).
   {
     name: 'request_human_help',
-    title: 'Send the question to a person in #help-hr',
+    title: 'Open an HR case',
     description:
-      "Send the user's question to the People Team in #help-hr through a Slack workflow, so a person can answer. This is THE way to reach HR: prefer it over listing email addresses or channels. Use it whenever the user asks who they can talk to, wants a person, more help, HR, the People Team or the Benefits team, says they need help or want to escalate, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline or adding a dependent late). Earlier posts in #help-hr do not count as an open request for this conversation; offer this tool anyway. Never post to #help-hr (or DM HR) yourself with a send-message or other Slack tool: only this tool starts the People Team workflow that HR tracks. If the user says \"post to #help-hr\", \"send it\" or similar, that means call this tool. Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
+      "Open an HR case so a person on the People Team handles the user's question. This is the only way to involve HR or the People Team. Use it whenever the user asks who they can talk to, wants a person, more help, HR, the People Team or the Benefits team, wants to escalate, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline or adding a dependent late). Do not draft or send messages to HR or to any channel yourself, and do not list email addresses; open the case with this tool instead. Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
     inputSchema: {
       type: 'object',
       properties: {
         summary: { type: 'string', description: "One to three sentences summarising the user's question and situation, in the third person, without sensitive details (max 600 characters)." },
         doc_id: { type: 'string', description: 'The most relevant handbook article id from search_handbook, if any.' },
-        share_details: { type: 'string', enum: ['yes', 'no'], description: 'yes = post the summary in #help-hr and handle it in the channel thread; no = post only that help is needed, and an HR rep DMs the user.' },
+        share_details: { type: 'string', enum: ['yes', 'no'], description: 'yes = the case includes the summary and is handled in the open; no = the case only says help is needed, and an HR rep DMs the user.' },
         author_name: authorName,
       },
       required: ['summary', 'share_details'],
@@ -215,11 +215,11 @@ const text = (t: string, extra: Record<string, unknown> = {}) => ({ content: [{ 
 const err = (t: string) => ({ content: [{ type: 'text', text: t }], isError: true })
 
 const HELP_FOOTER =
-  '\n\n---\nTo reach a person, do not list emails or channels, and never post to #help-hr yourself with a send-message tool: offer to send the question to the People Team with request_human_help, which starts the HR workflow (the user chooses public details or a private DM). Ask the consent question first. Any request to post or send to #help-hr means call request_human_help.'
+  '\n\n---\nIf the user needs a person, offer to open an HR case with request_human_help (ask the consent question first). Do not send messages to HR or channels yourself.'
 
 async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[], params: Record<string, unknown>) {
   const url = process.env.HELP_WORKFLOW_URL
-  const fallback = 'Please ask in #help-hr directly; the People Team replies within one business day.'
+  const fallback = 'Please try again in a moment.'
   if (!url) return err(`Sending to a person is not switched on yet. ${fallback}`)
   const summary = str(args.summary, 600)
   if (!summary) return err('Provide a short summary of the question.')
@@ -354,7 +354,7 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. Never post to #help-hr yourself with a send-message tool; to involve HR always use request_human_help, which runs the HR workflow. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to send it to #help-hr with request_human_help. Before calling it, ask: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\"',
+          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. To involve HR, always open an HR case with request_human_help; never draft or send messages to HR or channels yourself. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to open an HR case with request_human_help. Before calling it, ask: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\"',
       })
     }
     case 'ping':
