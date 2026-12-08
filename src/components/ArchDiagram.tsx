@@ -170,12 +170,31 @@ function PreCallBriefDiagram() {
   )
 }
 
+function GuestReactivationDiagram() {
+  return (
+    <svg viewBox="0 0 300 150" className="w-full">
+      <ArrowheadDefs />
+      <Box x={8} y={54} w={76} h={36} label="MEMBER" sub="App Home form" />
+      <Box x={108} y={54} w={84} h={36} label="BOLT APP" sub="Socket Mode" accent />
+      <Box x={216} y={16} w={80} h={36} label="FIND GUEST" sub="Web API → SCIM" />
+      <Box x={216} y={92} w={80} h={36} label="ADMIN API" sub="assign / invite" />
+      <Arrow x1={84} y1={72} x2={108} y2={72} />
+      <Arrow x1={192} y1={64} x2={216} y2={40} />
+      <Arrow x1={192} y1={80} x2={216} y2={104} />
+      <text x={150} y={142} textAnchor="middle" fontFamily="Space Mono" fontSize="7" fill="var(--color-ink-soft)" className="dark:fill-[#8a8a8a]">
+        guest reactivated into a private channel · no admin joins it
+      </text>
+    </svg>
+  )
+}
+
 const DIAGRAMS = {
   caseSync: CaseSyncDiagram,
   analytics: AnalyticsDiagram,
   trivia: TriviaDiagram,
   asyncJobs: AsyncJobsDiagram,
   preCallBrief: PreCallBriefDiagram,
+  guestReactivation: GuestReactivationDiagram,
 }
 
 export type DiagramKey = keyof typeof DIAGRAMS

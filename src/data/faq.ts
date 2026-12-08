@@ -13,7 +13,7 @@ export const faq: Faq[] = [
   },
   {
     q: 'What has Michael built with Slackbot and MCP?',
-    a: 'Five recent proofs of concept: a Slackbot-to-customer-plugin proof over MCP, a conversational analytics MCP server, a Slack–Salesforce case sync, a Slackbot + Tableau Next pre-call brief, and a live-event trivia app. Three of them went from first call to working demo the same day.',
+    a: 'Six recent proofs of concept: self-service guest reactivation for Enterprise Grid, a Slackbot-to-customer-plugin proof over MCP, a conversational analytics MCP server, a Slack–Salesforce case sync, a Slackbot + Tableau Next pre-call brief, and a live-event trivia app. Three of them went from first call to working demo the same day.',
   },
   {
     q: 'What AI tools and models does Michael use?',

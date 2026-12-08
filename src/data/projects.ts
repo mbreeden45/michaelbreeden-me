@@ -28,6 +28,37 @@ export interface PersonalProject {
 // Ordered by relevance to deployment / forward-deployed work.
 export const customerProjects: CustomerProject[] = [
   {
+    slug: 'enterprise-grid-guest-reactivation',
+    tag: 'Enterprise Grid / Identity · Proof of concept',
+    title: 'Self-Service Guest Reactivation for Enterprise Grid',
+    need: "At a Fortune 50 semiconductor company, bringing back a deactivated Single-Channel Guest and adding them to a private channel needed an Org Admin to reactivate the account and join the private channel themselves. That was slow, created admin tickets, and put admins in channels they shouldn't see.",
+    built:
+      'A Slack app where any member opens the Home tab, clicks Reactivate & Assign Guest, enters the guest\'s email and picks a channel. The app finds the guest, reactivates them as a Single-Channel Guest in that channel in one call, and confirms by DM, without an admin joining the channel.',
+    why: 'Turns an admin ticket into a self-service form, and keeps admins out of private channels they have no reason to see.',
+    timeLabel: 'Stage',
+    buildTime: 'Working proof of concept',
+    status: 'Handed off to the customer',
+    stack: ['Python', 'Slack Bolt for Python', 'Socket Mode', 'Slack Web API (admin.*)', 'SCIM v2', 'Slack CLI', 'Block Kit (App Home + modals)'],
+    diagram: 'guestReactivation',
+    howItWorks: [
+      'Find the guest: the app tries users.lookupByEmail first, then falls back to a SCIM directory search, because deactivated users usually cannot be found through the Web API. users.info confirms guest status.',
+      'Right workspace: admin.conversations.getTeams finds the workspace that owns the channel, so the guest lands in the right place no matter where the requester is.',
+      'One call to reactivate and place: admin.users.assign reactivates the guest as a Single-Channel Guest and puts them in the channel.',
+      'Already-active guests: admin.conversations.invite adds a user to a private channel without the caller being a member, which is what takes the admin out of the process.',
+      'The requester gets a confirmation DM.',
+      'Three credentials: a bot token for the UI, an app-level token for Socket Mode, and an Org Admin user token for the privileged calls, so members trigger the action without holding admin rights themselves.',
+      "Least privilege: every scope was checked against the customer's existing production app. The feature fits entirely within scopes that app already has, so it needs no new scope review.",
+      "Policy-driven UX: an active Single-Channel Guest is never moved to a different channel; the form tells the requester to work with an admin instead. Unknown emails point to the customer's own Invite external guest flow.",
+      'Errors written for people: users see a plain-language explanation, a pointer to an admin, and a short reference code. Raw API errors go only to the app logs.',
+    ],
+    notes: [
+      'Tested end to end on an Enterprise Grid org with a real deactivated Single-Channel Guest: the guest was reactivated, kept their guest status, and was added to a private channel without an admin joining it.',
+      'Edge cases found in live testing and fixed: org-wide installs send team: null in interaction payloads; SCIM does not always mark Single-Channel Guests as guests; inviting after admin.users.assign fails because the guest is already in their one channel; Python 3.9 compatibility.',
+      'Wrote an exec-level one-pager covering the architecture, scopes, and what is needed before production: authorization, audit attribution, token handling and hosting.',
+      "Handed off as a codebase the customer's team can build from. It is a proof of concept, not a production deployment, so no usage numbers are claimed.",
+    ],
+  },
+  {
     slug: 'slackbot-codex-plugin-mcp',
     tag: 'Agentic / MCP · Proof of concept',
     title: 'Slackbot ↔ Codex Plugin via MCP',
