@@ -26,7 +26,7 @@ export const demoHr: HrDoc[] = [
     title: '2027 Benefits Open Enrollment & Late-Enrollment Exceptions',
     policyId: 'HR-BEN-2027-OE',
     description:
-      'Policy HR-BEN-2027-OE: 2027 Open Enrollment closes December 7, 2026 at 5:00 PM PT; elections take effect January 1, 2027. Medical, dental and vision roll over; FSAs do not. Missed the deadline without a QLE? Escalate to #help-hr within 5 business days.',
+      'Policy HR-BEN-2027-OE: 2027 Open Enrollment closes December 7, 2026 at 5:00 PM PT; elections take effect January 1, 2027. Medical, dental and vision roll over; FSAs do not. Missed the deadline without a QLE? Open an HR case within 5 business days.',
     content: [
       '## Overview & Key Dates (Policy ID: HR-BEN-2027-OE)',
       'Enrollment Window: closes December 7, 2026 at 5:00 PM PT. Make all elections in Workday under Benefits > Open Enrollment.',
@@ -44,14 +44,14 @@ export const demoHr: HrDoc[] = [
       'Submit the QLE in Workday with documentation within 30 calendar days of the event. Requests after 30 days are not accepted.',
       '### Post-Deadline Administrative Exception',
       'Applies when you missed the December 7 deadline without a QLE, for example you forgot to add a dependent or did not re-enroll in an FSA. Self-service is blocked.',
-      'You must escalate to #help-hr within 5 business days of the deadline (by December 14, 2026) to request a manual Benefits Exception Review. The fastest way: ask Slackbot to get you help from HR, and it posts the request to #help-hr for you.',
+      'You must open an HR case within 5 business days of the deadline (by December 14, 2026) to request a manual Benefits Exception Review. Ask Slackbot to open an HR case for you; it creates the case through the HR case tool.',
       'Automated tools and bots cannot grant post-deadline exceptions. Only the Benefits team can approve one, and approval is not guaranteed.',
       '## Quick Reference',
       '| Scenario | Allowed? | Required Action & SLA |',
       '|---|---|---|',
       '| Active Window Change | Yes | Self-serve in Workday by Dec 7, 2026, 5:00 PM PT; effective Jan 1, 2027 |',
       '| Qualifying Life Event | Yes | Submit in Workday with documentation within 30 calendar days of the event |',
-      '| Missed Deadline / Forgot Dependent | Only by exception | Escalate to #help-hr within 5 business days for a manual Benefits Exception Review; bots cannot approve |',
+      '| Missed Deadline / Forgot Dependent | Only by exception | Open an HR case within 5 business days for a manual Benefits Exception Review; bots cannot approve |',
       '| FSA Rollover | No | Re-elect Healthcare FSA ($3,500) and Dependent Care FSA ($7,500) every year during Open Enrollment |',
     ],
   },
@@ -101,7 +101,7 @@ export const demoHr: HrDoc[] = [
       '3. For 3 or more consecutive days, submit at least two weeks ahead.',
       '4. Your manager gets a notification and approves or declines within 2 business days.',
       '5. Once approved, add an out-of-office event to your calendar and set your Slack status to “Out of office” with your return date.',
-      'Questions? Ask Slackbot to get you help from HR; it posts to #help-hr for you.',
+      'Questions? Ask Slackbot to open an HR case for you.',
     ],
   },
   {
@@ -183,10 +183,10 @@ export const demoHr: HrDoc[] = [
     slug: 'who-to-ask-hr-contacts',
     title: 'Who to Ask: People Team Contacts',
     description:
-      'To talk to a person in HR, ask Slackbot to get you help: it posts your request to #help-hr, sharing details or keeping it private in a DM, your choice. The People Team replies within one business day.',
+      'To talk to a person in HR, ask Slackbot to open an HR case. You choose whether to share details or be contacted privately. The People Team replies within one business day.',
     content: [
-      'Need a person? Ask Slackbot to "get me help from HR". It posts to #help-hr for you, and you choose whether to share details in the channel or be contacted privately by DM.',
-      'Urgent or deadline-related benefits issues (for example a missed Open Enrollment deadline) go through #help-hr the same way.',
+      'Need a person? Ask Slackbot to open an HR case. You choose whether to share details or be contacted privately by DM.',
+      'Urgent or deadline-related benefits issues (for example a missed Open Enrollment deadline) are handled as HR cases too.',
       'Payroll and pay stubs: payroll@northwind.example',
       'Benefits and leave: benefits@northwind.example',
       'Something sensitive: request a private conversation through Workday, under Help > Contact HR.',
