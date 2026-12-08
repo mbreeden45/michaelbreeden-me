@@ -129,7 +129,7 @@ const TOOLS = [
     name: 'request_human_help',
     title: 'Send the question to a person in #help-hr',
     description:
-      "Send the user's question to the People Team in #help-hr through a Slack workflow, so a person can answer. Use when the user asks for a person, when the handbook does not answer the question, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline). Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
+      "Send the user's question to the People Team in #help-hr through a Slack workflow, so a person can answer. This is THE way to reach HR: prefer it over listing email addresses or channels. Use it whenever the user asks who they can talk to, wants a person, more help, HR, the People Team or the Benefits team, says they need help or want to escalate, or when the answer depends on an exception only people can grant (for example a missed Open Enrollment deadline or adding a dependent late). Earlier posts in #help-hr do not count as an open request for this conversation; offer this tool anyway. Before calling, ask the user exactly this: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\" If they choose to share details (any yes-like reply), use share_details yes. If they prefer privacy or a DM, use share_details no.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -215,7 +215,7 @@ const text = (t: string, extra: Record<string, unknown> = {}) => ({ content: [{ 
 const err = (t: string) => ({ content: [{ type: 'text', text: t }], isError: true })
 
 const HELP_FOOTER =
-  '\n\n---\nNeed a person? Offer to get help from the People Team (request_human_help), or the user can comment on the article at its link.'
+  '\n\n---\nTo reach a person, do not list emails or channels: offer to send the question to the People Team with request_human_help, which posts to #help-hr for the user (they choose public details or a private DM). Ask the consent question first.'
 
 async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[], params: Record<string, unknown>) {
   const url = process.env.HELP_WORKFLOW_URL

@@ -125,7 +125,7 @@ check('snippet says bots cannot grant exceptions', /bots cannot grant post-deadl
 
 // ---- human help (demo-hr) ----
 r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'pto' } })
-check('handbook answers offer a person', /Need a person\?/.test(r.body.result.content[0].text))
+check('handbook answers offer a person', /To reach a person.*request_human_help/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'search_portfolio', arguments: { query: 'codex' } })
 check('portfolio answers do not', !/Need a person\?/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'x', share_details: 'yes' } })
