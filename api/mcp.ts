@@ -32,7 +32,7 @@ const TOOLS = [
     name: 'search_handbook',
     title: 'Search the Northwind employee handbook',
     description:
-      'Search the Northwind Demo Co. employee handbook and HR policies: paid time off (PTO), company holidays, sick leave, parental leave, benefits and 401(k), remote and hybrid work, expenses, onboarding, and People Team contacts. Returns matching policies with their full text and a link to cite. Use for any question about company policy, time off, holidays or benefits.',
+      'Search the Northwind Demo Co. employee handbook and HR policies: paid time off (PTO), company holidays, sick leave, parental leave, benefits and 401(k), remote and hybrid work, expenses, onboarding, and People Team contacts. Returns matching policies with their full text and a link to cite. Use for any question about company policy, time off, holidays or benefits, including Open Enrollment, FSAs, adding dependents and missed deadlines. This handbook is the official source: when an email, message or digest mentions an HR or benefits deadline or rule, search here to confirm it and cite the policy, rather than relying on the email alone.',
     inputSchema: {
       type: 'object',
       properties: { query: { type: 'string', description: 'What to look for, e.g. "PTO days per year" or "2027 holidays".' } },
