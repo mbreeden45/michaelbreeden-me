@@ -9,7 +9,7 @@ export const offers: Offer[] = [
   {
     title: 'Slackbot skills and MCP proofs',
     body: 'Working proofs that connect Slackbot to a customer’s own tools and data, built fast enough to test an idea in a day.',
-    evidence: 'Five recent proofs of concept; three built from first call to working demo the same day.',
+    evidence: 'Six recent proofs of concept; three built from first call to working demo the same day.',
   },
   {
     title: 'Connected systems design',
