@@ -162,14 +162,14 @@ export const customerProjects: CustomerProject[] = [
   {
     slug: 'live-event-trivia-slack-app',
     tag: 'Live Event Tech',
-    title: 'Live Event Engagement App',
-    need: "An internal team needed live trivia for a live event, with Slack involved. Building it as a Slack app was my idea, from a single 30-minute call.",
+    title: 'F1 Las Vegas Grand Prix Live Trivia App',
+    need: "A Salesforce team needed live trivia for its event at the F1 Las Vegas Grand Prix, hosted by Daniel Ricciardo, with Slack involved. Building it as a Slack app was my idea, from a single 30-minute call.",
     built:
       'A real-time trivia app built to survive failures during a live show: state saved on every change, fair scoring from one server clock, operator controls, 15 automated failure drills, and a documented paper fallback. About 6,900 lines of JavaScript.',
-    why: 'Turned a passing comment on one call into an app that ran a live event, with a written paper backup in case it could not.',
+    why: 'Turned a passing comment on one call into the app that ran trivia live at the F1 Las Vegas Grand Prix and decided the winner, with a written paper backup in case it could not.',
     timeLabel: 'Call to demo',
     buildTime: 'Same day',
-    status: 'Used at a live event',
+    status: 'Used live at the F1 Las Vegas Grand Prix',
     stack: ['Node.js', 'Slack Bolt', 'Block Kit', 'Redis'],
     diagram: 'trivia',
     howItWorks: [
@@ -182,7 +182,7 @@ export const customerProjects: CustomerProject[] = [
     ],
     notes: [
       'Three iterations with the team before the event, built from a single 30-minute call.',
-      'The contest was hosted live by a high-profile guest host, using the app.',
+      'Daniel Ricciardo hosted the contest live. People played on iPads using the app, and it determined the winner. The app is visible in the event video posted by Daniel Ricciardo and Salesforce: https://www.instagram.com/reel/DgK-0Fwok6i/',
       'The failure drills were automated and ran offline; real-device and venue-network behavior had its own UAT plan, and no uptime or performance results are claimed.',
       'No attendance or engagement numbers are claimed.',
     ],
