@@ -368,6 +368,7 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
       } catch {
         return ok(id, { content: [{ type: 'text', text: 'The knowledge base is temporarily unavailable.' }], isError: true })
       }
+      console.log('mcp tools/call', String(params.name ?? ''), JSON.stringify(params.arguments ?? {}).slice(0, 200))
       const result = await callTool(String(params.name ?? ''), (params.arguments ?? {}) as Record<string, unknown>, docs, params)
       return result ? ok(id, result) : fail(id, -32602, `Unknown tool: ${String(params.name)}`)
     }
