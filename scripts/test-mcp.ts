@@ -125,19 +125,19 @@ check('snippet says bots cannot grant exceptions', /bots cannot grant post-deadl
 
 // ---- human help (demo-hr) ----
 r = await rpc('tools/call', { name: 'search_handbook', arguments: { query: 'pto' } })
-check('handbook answers offer a person', /open an HR case with request_human_help/.test(r.body.result.content[0].text))
+check('handbook answers offer a person', /open an HR case with open_hr_case/.test(r.body.result.content[0].text))
 r = await rpc('tools/call', { name: 'search_portfolio', arguments: { query: 'codex' } })
 check('portfolio answers do not', !/Need a person\?/.test(r.body.result.content[0].text))
-r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'x', share_details: 'yes' } })
+r = await rpc('tools/call', { name: 'open_hr_case', arguments: { summary: 'x', share_details: 'yes' } })
 check('without HELP_WORKFLOW_URL -> friendly error', r.body.result.isError === true && /try again/.test(r.body.result.content[0].text))
 process.env.HELP_WORKFLOW_URL = 'https://hooks.test/triggers/1'
-r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Missed the Dec 7 deadline and forgot to add a newborn.', doc_id: 'hr-benefits-open-enrollment-2027', share_details: 'yes' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
+r = await rpc('tools/call', { name: 'open_hr_case', arguments: { summary: 'Missed the Dec 7 deadline and forgot to add a newborn.', doc_id: 'hr-benefits-open-enrollment-2027', share_details: 'yes' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
 let hc = helpCalls.at(-1)!
 check('yes: workflow gets all six fields', hc.requester === 'U0TESTUSER' && /newborn/.test(hc.summary) && hc.policy_id === 'HR-BEN-2027-OE' && hc.share_details === 'yes' && /benefits-open-enrollment-2027$/.test(hc.article_link) && /Open Enrollment/.test(hc.article_title))
-r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'Private medical detail', doc_id: 'hr-parental-leave', share_details: 'no' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
+r = await rpc('tools/call', { name: 'open_hr_case', arguments: { summary: 'Private medical detail', doc_id: 'hr-parental-leave', share_details: 'no' }, _meta: { slack: { user_id: 'U0TESTUSER' } } })
 hc = helpCalls.at(-1)!
 check('no: summary withheld, asks for a DM', hc.share_details === 'no' && !/medical/.test(hc.summary) && /DM them/.test(hc.summary) && hc.policy_id === 'no policy ID')
-r = await rpc('tools/call', { name: 'request_human_help', arguments: { summary: 'q', share_details: 'Yea do it' } })
+r = await rpc('tools/call', { name: 'open_hr_case', arguments: { summary: 'q', share_details: 'Yea do it' } })
 hc = helpCalls.at(-1)!
 check('loose yes normalised to "yes", no requester without Slack id', hc.share_details === 'yes' && !('requester' in hc))
 delete process.env.HELP_WORKFLOW_URL

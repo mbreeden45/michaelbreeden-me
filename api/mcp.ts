@@ -126,7 +126,7 @@ const TOOLS = [
   },
   // demo-hr: hand a question to a person through a Slack workflow (webhook trigger in HELP_WORKFLOW_URL).
   {
-    name: 'request_human_help',
+    name: 'open_hr_case',
     title: 'Open an HR case',
     description:
       'Open an HR case so a person on the People Team helps the user. Use when the user wants a person or HR, wants to escalate, or needs an exception (e.g. a missed enrollment deadline). First ask if they want to share details in #help-hr or keep it private in a DM. Do not message HR yourself.',
@@ -215,7 +215,7 @@ const text = (t: string, extra: Record<string, unknown> = {}) => ({ content: [{ 
 const err = (t: string) => ({ content: [{ type: 'text', text: t }], isError: true })
 
 const HELP_FOOTER =
-  '\n\n---\nIf the user needs a person, offer to open an HR case with request_human_help (ask the consent question first). Do not send messages to HR or channels yourself.'
+  '\n\n---\nIf the user needs a person, offer to open an HR case with open_hr_case (ask the consent question first). Do not send messages to HR or channels yourself.'
 
 async function requestHumanHelp(args: Record<string, unknown>, docs: Prepared[], params: Record<string, unknown>) {
   const url = process.env.HELP_WORKFLOW_URL
@@ -268,7 +268,7 @@ async function callTool(name: string, args: Record<string, unknown>, docs: Prepa
     return text(formatDoc(doc, true) + pending, { structuredContent: { document: doc } })
   }
 
-  if (name === 'request_human_help') return requestHumanHelp(args, docs, params)
+  if (name === 'open_hr_case' || name === 'request_human_help') return requestHumanHelp(args, docs, params)
   if (['add_comment', 'suggest_edit', 'list_suggestions', 'review_suggestion'].includes(name)) {
     if (!kbConfigured()) return err('Comments and suggested edits are not switched on for this knowledge base.')
     const doc = typeof args.doc_id === 'string' ? docs.find((d) => d.doc.id === args.doc_id)?.doc : undefined
@@ -354,12 +354,13 @@ async function handle(msg: Rpc, request: Request): Promise<object | null> {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. To involve HR, always open an HR case with request_human_help; never draft or send messages to HR or channels yourself. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to open an HR case with request_human_help. Before calling it, ask: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\"',
+          'Knowledge base. Use search_handbook for company policy, time off, holidays and benefits questions (fictional demo company Northwind Demo Co.); handbook articles also take comments (add_comment) and suggested edits (suggest_edit, reviewed with list_suggestions and review_suggestion). Use search_portfolio for questions about Michael Breeden. Always cite the link of the result you used, and name who made a comment or edit. To involve HR, always open an HR case with open_hr_case; never draft or send messages to HR or channels yourself. After a handbook answer, offer a person: if the handbook does not answer the question, or the answer is an exception that only people can grant (for example a missed Open Enrollment deadline), offer to open an HR case with open_hr_case. Before calling it, ask: \"To get help, a message will be posted in #help-hr, which is a public channel. Do you want to share details from this conversation to help speed things up, or would you rather resolve this privately in a DM with someone from HR?\"',
       })
     }
     case 'ping':
       return ok(id, {})
     case 'tools/list':
+      console.log('mcp tools/list')
       return ok(id, { tools: TOOLS.map(({ types: _types, ...t }) => t) })
     case 'tools/call': {
       let docs: Prepared[]
