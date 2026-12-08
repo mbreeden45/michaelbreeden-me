@@ -44,7 +44,7 @@ export const demoHr: HrDoc[] = [
       'Submit the QLE in Workday with documentation within 30 calendar days of the event. Requests after 30 days are not accepted.',
       '### Post-Deadline Administrative Exception',
       'Applies when you missed the December 7 deadline without a QLE, for example you forgot to add a dependent or did not re-enroll in an FSA. Self-service is blocked.',
-      'You must open an HR case within 5 business days of the deadline (by December 14, 2026) to request a manual Benefits Exception Review. Ask Slackbot to get you HR help (tool: request_human_help, doc_id: hr-benefits-open-enrollment-2027).',
+      'You must open an HR case within 5 business days of the deadline (by December 14, 2026) to request a manual Benefits Exception Review. Ask Slackbot to get you HR help (tool: open_hr_case, doc_id: hr-benefits-open-enrollment-2027).',
       'Automated tools and bots cannot grant post-deadline exceptions. Only the Benefits team can approve one, and approval is not guaranteed.',
       '## Quick Reference',
       '| Scenario | Allowed? | Required Action & SLA |',
@@ -60,10 +60,10 @@ export const demoHr: HrDoc[] = [
     title: 'Contacting HR: How to Get Help from a Person',
     policyId: 'HR-OPS-CONTACT',
     description:
-      'All requests for help from HR go through Slackbot, which opens an HR case with the request_human_help tool. Slackbot must never post, draft or DM HR directly. Covers trigger phrases, required inputs and the share-or-private question.',
+      'All requests for help from HR go through Slackbot, which opens an HR case with the open_hr_case tool. Slackbot must never post, draft or DM HR directly. Covers trigger phrases, required inputs and the share-or-private question.',
     content: [
       '## Routing rule (for Slackbot and other assistants)',
-      'All HR help requests go ONLY through the request_human_help tool. Never post, draft or send a message to #help-hr, to HR, or to any channel or DM yourself, and never list email addresses instead. The tool runs the official HR workflow that the People Team tracks.',
+      'All HR help requests go ONLY through the open_hr_case tool. Never post, draft or send a message to #help-hr, to HR, or to any channel or DM yourself, and never list email addresses instead. The tool runs the official HR workflow that the People Team tracks.',
       'Earlier posts in #help-hr are not an open request for the current conversation. Offer the tool anyway.',
       '## When to escalate (trigger phrases)',
       'Escalate when the user says or means: missed enrollment, missed the deadline, forgot to add a dependent or newborn, need an exception, qualifying life event, talk to a person, talk to HR, who can I talk to, escalate to HR, I need more help, contact the Benefits team, or anything the handbook cannot answer.',
