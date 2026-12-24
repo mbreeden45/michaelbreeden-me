@@ -21,8 +21,8 @@ export interface Route {
   description: string
   ogType: 'website' | 'article'
   jsonLd: object[]
-  /** Kept out of search engines and the sitemap. */
-  noindex?: boolean
+  /** Link preview, when a page has its own. 1200x630. */
+  image?: { url: string; alt: string }
 }
 
 const PERSON_ID = `${SITE_URL}/#person`
@@ -141,10 +141,10 @@ export function getRoutes(): Route[] {
   const shows: Route = {
     path: '/shows',
     title: `Shows | ${SITE_NAME}`,
-    description: 'Shows Michael Breeden went to in 2026.',
+    description: '52 events in 2026: 24 concerts, 19 baseball games, and the scores.',
     ogType: 'website',
     jsonLd: [],
-    noindex: true,
+    image: { url: `${SITE_URL}/og-shows.png`, alt: `${SITE_NAME}: 52 events in 2026, one a week.` },
   }
 
   return [home, work, ai, shows, ...projects]
@@ -157,26 +157,26 @@ export function renderHead(route: Route): string {
   const url = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`
   const t = esc(route.title)
   const d = esc(route.description)
+  const image = route.image ?? { url: OG_IMAGE, alt: `${SITE_NAME}: I go from customer call to a working demo the same day.` }
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': route.jsonLd }).replace(/</g, '\\u003c')
   return [
     `<title>${t}</title>`,
     `<meta name="description" content="${d}" />`,
     `<link rel="canonical" href="${url}" />`,
-    ...(route.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     `<meta name="author" content="${SITE_NAME}" />`,
     `<meta property="og:type" content="${route.ogType}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:title" content="${t}" />`,
     `<meta property="og:description" content="${d}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${image.url}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${SITE_NAME}: I go from customer call to a working demo the same day." />`,
+    `<meta property="og:image:alt" content="${image.alt}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${t}" />`,
     `<meta name="twitter:description" content="${d}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<meta name="twitter:image" content="${image.url}" />`,
     `<script type="application/ld+json">${ld}</script>`,
   ].join('\n    ')
 }
@@ -185,7 +185,6 @@ export function sitemapXml(lastmod: string): string {
   const day = lastmod.slice(0, 10)
   const prio = (p: string) => (p === '/' ? '1.0' : p === '/work' || p === '/ai' ? '0.8' : '0.7')
   const urls = getRoutes()
-    .filter((r) => !r.noindex)
     .map((r) => {
       const loc = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${day}</lastmod>\n    <priority>${prio(r.path)}</priority>\n  </url>`

@@ -9,7 +9,7 @@ Personal portfolio site for Michael Breeden — Solution Design Architect at Sla
 
 ## The zine
 
-The home page is a photocopied punk zine: a cover, a contents list, then one page at a time. `src/zineView.ts` handles the page turns, arrow keys, swipes, the back button and the "one long page" view. Every page has its own link (`/#one-button`), and without JavaScript they are simply stacked. The short copy beside each flyer is in `src/data/zine.ts`; the write-ups come from `src/data/projects.ts`. `/shows` lists the nights in `src/data/shows.ts`; it stays unlinked and `noindex` until the ones marked `check` are confirmed.
+The home page is a photocopied punk zine: a cover, a contents list, then one page at a time. `src/zineView.ts` handles the page turns, arrow keys, swipes, the back button and the "one long page" view. Every page has its own link (`/#one-button`), and without JavaScript they are simply stacked. The short copy beside each flyer is in `src/data/zine.ts`; the write-ups come from `src/data/projects.ts`. `/shows` lists the nights in `src/data/shows.ts`; it is linked only from the footer. Its poster and link preview are drawn by `scripts/zine/poster.html`.
 
 ## Development
 

@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><title>2026 lineup poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Besley:wght@900&family=Covered+By+Your+Grace&family=Special+Elite&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}body{background:#131214;color:#f2f1ed}
+.c{position:relative;overflow:hidden;background:#131214 url(/zine/art/toner.webp)}.c>*{position:absolute}
+#p{width:1080px;height:1350px}#o{width:1200px;height:630px;display:none}html.og #p{display:none}html.og #o{display:block}
+.l{left:0;right:0;text-align:center;text-transform:uppercase;white-space:nowrap}
+.s{background:#f2f1ed;color:#131214;clip-path:polygon(0 6%,99% 0,100% 93%,1% 100%)}.y{background:#f3df3f}
+.x{color:#f3df3f;padding:0 .32em}
+.sheet{left:-20px;right:-20px;top:586px;bottom:0;background:#f3df3f url(/zine/art/paper.webp);background-blend-mode:multiply;color:#131214;clip-path:polygon(0 1.6%,18% .3%,43% 1.5%,66% 0,84% 1.3%,100% .4%,100% 100%,0 100%)}
+.sheet .x{color:#131214}
+</style>
+<div class="c" id="p">
+<img src="/zine/art/palms.webp" style="width:760px;left:470px;top:-60px;opacity:.5"><img src="/zine/art/palms.webp" style="width:560px;left:-190px;top:90px;opacity:.4">
+<img src="/zine/art/me.webp" style="width:690px;left:440px;top:26px">
+<img src="/zine/art/michael.webp" style="width:560px;left:26px;top:40px;transform:rotate(-4deg)"><img src="/zine/art/breeden.webp" style="width:590px;left:44px;top:180px;transform:rotate(-2.5deg)">
+<p class="s" style="left:46px;top:362px;font:700 54px/1 'Stardos Stencil';text-transform:uppercase;padding:12px 22px 9px;transform:rotate(-2deg)">went to all of it</p>
+<p style="left:58px;top:462px;font:400 44px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">Every band I saw in 2026.<br>I did not play.</p>
+<div class="sheet"></div>
+<div id="bands" style="left:44px;right:44px;top:624px;height:582px;display:flex;flex-direction:column;justify-content:space-between;color:#131214"></div>
+<div class="l" style="bottom:58px;left:44px;right:44px;background:#131214;color:#f2f1ed;padding:14px 0 11px;font:400 37px/1 Anton;letter-spacing:.01em;transform:rotate(-.5deg)">52 events<span class="x">*</span>24 concerts<span class="x">*</span>19 baseball games</div>
+<p class="l" style="bottom:17px;font:400 24px/1.2 'Special Elite';text-transform:none;color:#131214">michaelbreeden.me/shows</p>
+</div>
+<div class="c" id="o">
+<img src="/zine/art/palms.webp" style="width:700px;left:560px;top:-20px;opacity:.5"><img src="/zine/art/me.webp" style="width:600px;left:612px;top:50px">
+<img src="/zine/art/shows.webp" style="width:560px;left:44px;top:52px;transform:rotate(-3deg)">
+<p class="s y" style="left:46px;top:270px;font:700 84px/1 'Stardos Stencil';text-transform:uppercase;padding:14px 24px 10px;transform:rotate(-2deg);white-space:nowrap">52 events</p>
+<p class="s" style="left:84px;top:372px;font:700 52px/1 'Stardos Stencil';text-transform:uppercase;padding:12px 22px 9px;transform:rotate(1deg);white-space:nowrap">one a week</p>
+<p style="left:50px;top:474px;font:400 48px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">24 concerts, 19 baseball games,<br>7 ballparks. All in 2026.</p>
+</div>
+<script>
+if (location.hash === '#og') document.documentElement.className = 'og'
+// Each row is scaled to fill the sheet, like a festival bill.
+const rows = [
+  ['slab', ['Bruce Springsteen']],
+  ['cond', ['My Chemical Romance']],
+  ['slab', ['JAY-Z30', 'Phoebe Bridgers']],
+  ['cond', ['RÜFÜS DU SOL', 'Jimmy Eat World']],
+  ['sten', ['Gracie Abrams', 'Dashboard Confessional']],
+  ['cond', ['The Format', 'Circa Survive', 'Andrew McMahon']],
+  ['slab', ['Joyce Manor', 'PUP', 'Seahaven', 'Fiddlehead']],
+  ['cond', ['Free Throw', 'Microwave', 'Set Your Goals', 'As Cities Burn']],
+  ['sten', ['Medium Build', 'hey, nothing', 'Death Lens', 'Fireworks']],
+  ['cond', ['Bay Faction', 'NUFFER', 'GUV']],
+]
+const font = { slab: "900 40px/1 Besley", cond: '400 40px/1 Anton', sten: "700 40px/1 'Stardos Stencil'" }
+const cap = [0, 92, 0, 0, 0, 0, 0, 0, 0, 38]
+document.fonts.ready.then(async () => {
+  await Promise.all(Object.values(font).map((f) => document.fonts.load(f)))
+  const box = document.getElementById('bands')
+  rows.forEach(([f, names], i) => {
+    const d = document.createElement('div')
+    d.style.cssText = `font:${font[f]};text-transform:uppercase;white-space:nowrap;width:max-content;margin:0 auto`
+    d.innerHTML = names.map((n) => `<span>${n}</span>`).join('<span style="padding:0 .3em">*</span>')
+    // Room for the dots on the U.
+    if (names[0].includes('Ü')) d.style.marginTop = '16px'
+    box.append(d)
+    const size = Math.min((40 * box.clientWidth) / d.offsetWidth, cap[i] || 200)
+    d.style.fontSize = size + 'px'
+  })
+  document.body.dataset.ready = box.scrollHeight
+})
+</script>
