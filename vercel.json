@@ -7,7 +7,17 @@
       "permanent": false
     },
     {
+      "source": "/zine/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/zine/shows",
+      "destination": "/shows",
+      "permanent": false
+    },
+    {
+      "source": "/zine/shows/",
       "destination": "/shows",
       "permanent": false
     }
