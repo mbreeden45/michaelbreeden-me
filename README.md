@@ -5,8 +5,11 @@ Personal portfolio site for Michael Breeden — Solution Design Architect at Sla
 ## Stack
 
 - [Vite](https://vite.dev/) + React + TypeScript
-- Tailwind CSS v4
-- Framer Motion for scroll/entrance animation
+- Plain CSS in `src/zine.css`, artwork in `public/zine/art` (drawn by `scripts/zine`)
+
+## The zine
+
+The home page is a photocopied punk zine: a cover, a contents list, then one page at a time. `src/zineView.ts` handles the page turns, arrow keys, swipes, the back button and the "one long page" view. Every page has its own link (`/#one-button`), and without JavaScript they are simply stacked. The short copy beside each flyer is in `src/data/zine.ts`; the write-ups come from `src/data/projects.ts`. `/shows` is an unlinked, `noindex` placeholder until there are real photos and stubs.
 
 ## Development
 

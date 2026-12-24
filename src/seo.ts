@@ -21,10 +21,12 @@ export interface Route {
   description: string
   ogType: 'website' | 'article'
   jsonLd: object[]
+  /** Kept out of search engines and the sitemap. */
+  noindex?: boolean
 }
 
 const PERSON_ID = `${SITE_URL}/#person`
-const OG_IMAGE = `${SITE_URL}/og-image.png`
+const OG_IMAGE = `${SITE_URL}/og-zine.png`
 
 const person = {
   '@type': 'Person',
@@ -80,7 +82,7 @@ export function getRoutes(): Route[] {
     path: '/work',
     title: `Work: Slackbot, MCP and Salesforce Integration Projects | ${SITE_NAME}`,
     description:
-      'Proofs of concept built from customer calls: Slackbot skills, MCP servers, Slack–Salesforce integrations and a Tableau Next brief. Customer details are redacted.',
+      'Working software built for enterprise teams: Slackbot skills, MCP servers, Slack and Salesforce integrations and a Tableau Next brief. Customer details are redacted.',
     ogType: 'website',
     jsonLd: [
       breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
@@ -136,7 +138,16 @@ export function getRoutes(): Route[] {
     ],
   }))
 
-  return [home, work, ai, ...projects]
+  const shows: Route = {
+    path: '/shows',
+    title: `Shows | ${SITE_NAME}`,
+    description: 'Concert photos and ticket stubs.',
+    ogType: 'website',
+    jsonLd: [],
+    noindex: true,
+  }
+
+  return [home, work, ai, shows, ...projects]
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -151,6 +162,7 @@ export function renderHead(route: Route): string {
     `<title>${t}</title>`,
     `<meta name="description" content="${d}" />`,
     `<link rel="canonical" href="${url}" />`,
+    ...(route.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     `<meta name="author" content="${SITE_NAME}" />`,
     `<meta property="og:type" content="${route.ogType}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
@@ -173,6 +185,7 @@ export function sitemapXml(lastmod: string): string {
   const day = lastmod.slice(0, 10)
   const prio = (p: string) => (p === '/' ? '1.0' : p === '/work' || p === '/ai' ? '0.8' : '0.7')
   const urls = getRoutes()
+    .filter((r) => !r.noindex)
     .map((r) => {
       const loc = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${day}</lastmod>\n    <priority>${prio(r.path)}</priority>\n  </url>`

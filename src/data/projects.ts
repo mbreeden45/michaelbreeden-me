@@ -12,8 +12,6 @@ export interface CustomerProject {
   status: string
   stack: string[]
   diagram: DiagramKey
-  /** Shown as a full card on the home page; the rest are listed compactly there. */
-  featured?: boolean
   /** A public link that shows the work in use. */
   watch?: { label: string; url: string }
   /** Step-by-step description for the project's own page. */
@@ -24,10 +22,12 @@ export interface CustomerProject {
 
 export interface PersonalProject {
   title: string
-  /** Screenshot of the live app, 1200x750, in public/builds. */
+  /** Photocopied screenshot of the live app, 900x563 (scripts/zine/art3.py). */
   image: string
   imageAlt: string
-  /** One line for the compact home page card. */
+  /** Shorter name for the cassette label, when the title does not fit. */
+  label?: string
+  /** One line for the home page. */
   short: string
   description: string
   stack: string[]
@@ -38,7 +38,6 @@ export interface PersonalProject {
 export const customerProjects: CustomerProject[] = [
   {
     slug: 'enterprise-grid-guest-reactivation',
-    featured: true,
     tag: 'Enterprise Grid / Identity · Shipped',
     title: 'One Button for Guest and Slack Connect Requests',
     need: "At a Fortune 50 semiconductor company, bringing back a deactivated guest and adding them to a private channel needed an Org Admin to reactivate the account and join the channel themselves. The first version fixed that. The scope then grew to every external request, guest or Slack Connect.",
@@ -69,7 +68,6 @@ export const customerProjects: CustomerProject[] = [
   },
   {
     slug: 'slackbot-codex-plugin-mcp',
-    featured: true,
     tag: 'Agentic / MCP · Proof of concept',
     title: 'Slackbot ↔ Codex Plugin via MCP',
     need: 'A major enterprise software company had built a Codex plugin and wanted it usable from Slack.',
@@ -171,7 +169,6 @@ export const customerProjects: CustomerProject[] = [
   },
   {
     slug: 'live-event-trivia-slack-app',
-    featured: true,
     watch: { label: 'See it in the event video', url: 'https://www.instagram.com/reel/DgK-0Fwok6i/' },
     tag: 'Live Event Tech',
     title: 'F1 Las Vegas Grand Prix Live Trivia App',
@@ -204,7 +201,7 @@ export const customerProjects: CustomerProject[] = [
 export const personalProjects: PersonalProject[] = [
   {
     title: 'Gluten-Free Beer Index',
-    image: '/builds/gf-beer.webp',
+    image: '/zine/art/x-gf-beer.webp',
     imageAlt: 'Gluten-Free Beer Index home page: filters, search and beer cards with test evidence',
     short: 'About 240 beers, sorted by real test results, with an AI sommelier grounded in the list.',
     description:
@@ -214,7 +211,7 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'MLB Ticket Generator',
-    image: '/builds/tickets.webp',
+    image: '/zine/art/x-tickets.webp',
     imageAlt: 'Ticket maker showing a Dodgers Opening Day ticket stub next to its customizer',
     short: 'Print-accurate ticket stubs from live MLB data.',
     description:
@@ -224,7 +221,7 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'Status Run Planner',
-    image: '/builds/mileage.webp',
+    image: '/zine/art/x-mileage.webp',
     imageAlt: 'Status Run Planner showing goal inputs and a route map',
     short: 'Plans the fastest or cheapest way to reach United elite status before a deadline.',
     description:
@@ -234,7 +231,8 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'Agentforce Certification Trainer',
-    image: '/builds/agentforce.webp',
+    label: 'Agentforce Trainer',
+    image: '/zine/art/x-agentforce.webp',
     imageAlt: 'Agentforce trainer home screen with a choice of study modes',
     short: 'Study app with 364 exam-style questions and progress tracking.',
     description:
@@ -258,7 +256,7 @@ export const stats: Stat[] = [
 ]
 
 export const statsNote =
-  "Numbers reflect my full Trailhead history and are updated by hand. My public Trailblazer profile shows a lower count — some Salesforce-internal badges aren't visible outside the company."
+  "Numbers reflect my full Trailhead history and are updated by hand. My public Trailblazer profile shows a lower count, because some Salesforce-internal badges aren't visible outside the company."
 
 export const badges: string[] = [
   'Salesforce Certified Administrator',
