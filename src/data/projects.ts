@@ -98,15 +98,15 @@ export const customerProjects: CustomerProject[] = [
   },
   {
     slug: 'slackbot-tableau-next-pre-call-brief',
-    tag: 'Agentic / MCP · Proof of concept',
+    tag: 'Agentic / MCP · Shipped',
     title: 'Slackbot + Tableau Next Pre-Call Brief',
     need: "A manufacturer's field sales reps wanted a customer brief before every meeting without hunting through dashboards and records: account performance, product mix, and open pipeline in one place.",
     built:
       'A Slackbot skill that confirms the account in Salesforce, matches contacts to that account to prevent duplicates, queries Tableau Next over MCP, and builds a standard canvas, plus a Workflow Builder form that hands Slackbot structured inputs. Tested on real Salesforce data; found exact-name matching, empty-result, and canvas-size limits and designed around each.',
-    why: 'Shows how a Slack-first brief can draw on Salesforce and Tableau Next in one pass, and which limits to plan for before a build.',
-    timeLabel: 'Stage',
-    buildTime: 'Proof of concept',
-    status: 'Discovery',
+    why: 'Reps get account performance, product mix and open pipeline in one place before a meeting, drawn from Salesforce and Tableau Next in one pass.',
+    timeLabel: 'Built for',
+    buildTime: 'Field sales reps',
+    status: 'Shipped to the customer',
     stack: ['Slackbot skill', 'Workflow Builder', 'Canvas', 'Tableau Next (MCP)', 'Salesforce'],
     diagram: 'preCallBrief',
     howItWorks: [
@@ -118,8 +118,8 @@ export const customerProjects: CustomerProject[] = [
     ],
     notes: [
       'Testing against real Salesforce data surfaced exact-name matching, empty-result and canvas-size limits; each was designed around.',
-      'Tableau dashboards did not yet embed in a canvas from a workflow, and the underlying data model was still being built.',
-      'It is a proof of concept in discovery: no production launch, adoption data or measured business result is claimed.',
+      'During the build, Tableau dashboards did not embed in a canvas from a workflow, and the underlying data model was still in progress.',
+      'Shipped to the customer. No adoption data or measured business result is claimed.',
     ],
   },
   {

@@ -23,7 +23,7 @@ export const experience: ExperienceEntry[] = [
         bullets: [
           "Solution Design Architect leading Salesforce's own internal migration off Chatter onto Slack as its primary collaboration platform — the largest and most complex Salesforce Channels rollout undertaken",
           'Built a Slack ↔ Salesforce case-management integration with bidirectional case/thread sync for one of the most valuable technology companies in the world; now leading it through enterprise security review toward production',
-          "Built a proof of concept connecting Slackbot to Tableau Next over MCP for a manufacturing customer's sales team, and wrote the build-approach document for handoff",
+          "Built and shipped a pre-call brief for a manufacturing customer's sales team, connecting Slackbot to Salesforce and Tableau Next over MCP, and wrote the build-approach document for handoff",
           'Designed an internal Slack analytics tool for a longstanding enterprise partner, then extended it into an MCP server so the same analysis runs conversationally through Slackbot',
           "Built the live-trivia Slack app used at a Salesforce event at the F1 Las Vegas Grand Prix, hosted by Daniel Ricciardo, which determined the winner: Redis-backed state that survives restarts, fair server-clock scoring, 15 automated failure drills, and a documented paper fallback",
         ],

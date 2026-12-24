@@ -9,10 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@900&family=Stardos+Stencil:wght@700&family=Special+Elite&family=Covered+By+Your+Grace&family=Permanent+Marker&family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/zine/zine.css">
+<script>try{var v=new URLSearchParams(location.search).get('view')||localStorage.getItem('zine-view')}catch(e){}if(v!=='scroll')document.documentElement.className='flip'</script>
 </head>
 <body>
-<main>
+<main id="zine">
 
+<div class="pg on" id="cover" data-t="Cover">
 <header class="cover"><div class="cv">
   <img class="abs palms" src="/zine/art/palms.webp" alt="" width="1200" height="1200">
   <p class="abs hand t1">Los Angeles, Calif.</p>
@@ -25,19 +27,29 @@
   <p class="abs hand with">with<br>Slackbot<br>MCP and<br>Salesforce</p>
   <p class="abs sten head"><span class="s">Customer call to</span> <span class="s k b">working demo</span> <span class="s c">the same day</span></p>
   <p class="abs lede">I build working Slackbot, MCP and Salesforce proofs for enterprise customers, then hand them off with the evidence. Three of my last six went from first call to demo in a day.</p>
-  <nav class="abs slab go" aria-label="Main"><a class="s" href="#flyers">See the work</a><a class="s b" href="mailto:michael@michaelbreeden.me">Get in touch</a><a class="s c" href="/Michael-Breeden-Resume.pdf">Résumé</a></nav>
+  <nav class="abs slab go" aria-label="Main"><a class="s" href="#contents">See what's inside</a><a class="s b" href="mailto:michael@michaelbreeden.me">Email me</a><a class="s c" href="/Michael-Breeden-Resume.pdf">Résumé</a></nav>
   <img class="crease p" src="/zine/art/crease-p.webp" alt=""><img class="crease l" src="/zine/art/crease-l.webp" alt="">
 </div></header>
-
-<section id="flyers">
-<div class="intro">
-  <h2><span class="vh">The work</span><img src="/zine/art/thework.webp" alt="" style="width:min(84vw,680px);transform:rotate(-1.5deg)" width="1400" height="250"></h2>
-  <p class="big">Working software I built for enterprise teams. Every flyer comes with the problem they had, what I delivered and why it mattered.</p>
-  <ul class="tally"><li><b>6</b>recent builds for enterprise teams</li><li><b>3</b>went from first call to working demo the same day</li><li><b>1</b>shipped into a customer's own environment</li><li><b>1</b>used live at the F1 Las Vegas Grand Prix</li></ul>
+<section class="toc" id="contents">
+  <h2><span class="vh">Contents</span><img src="/zine/art/contents.webp" alt="" style="width:min(84vw,560px);transform:rotate(-1.5deg)" width="1400" height="291"></h2>
+  <div class="quick"><p class="hand">Hiring? Start here.</p><p class="slab"><a class="s" href="#one-button">Best example</a> <a class="s b" href="#experience">Experience</a> <a class="s c" href="/Michael-Breeden-Resume.pdf">Résumé</a></p></div>
+  <ol>
+    <li><a href="#one-button"><b class="n">1</b><span class="w"><span class="slab tt">One button for outside access</span><span class="d">Guest or Slack Connect? The app works it out.</span></span><em class="y">Shipped</em></a></li>
+    <li><a href="#pre-call-brief"><b class="n">2</b><span class="w"><span class="sten tt">A brief before every meeting</span><span class="d">Slackbot pulls Salesforce and Tableau Next into one page.</span></span><em class="y">Shipped</em></a></li>
+    <li><a href="#f1-trivia"><b class="n">3</b><span class="w"><span class="cond tt">A quiz app built for a live show</span><span class="d">F1 Las Vegas Grand Prix, hosted by Daniel Ricciardo.</span></span><em class="y">Ran live</em></a></li>
+    <li><a href="#slackbot-codex"><b class="n">4</b><span class="w"><span class="slab tt">Their AI tool, usable from Slack</span><span class="d">Slackbot meets Codex over MCP, with no open ports.</span></span><em class="">Same-day demo</em></a></li>
+    <li><a href="#also-playing"><b class="n">5</b><span class="w"><span class="sten tt">Two more with customers now</span><span class="d">Analytics you just ask for. Support cases worked from Slack.</span></span><em class="">In progress</em></a></li>
+    <li><a href="#demo-tapes"><b class="n">6</b><span class="w"><span class="cond tt">Demo tapes</span><span class="d">Four apps I built on my own time.</span></span><em class="">All live</em></a></li>
+    <li><a href="#experience"><b class="n">7</b><span class="w"><span class="slab tt">Experience</span><span class="d">Slack, Shift4, Autodesk / PlanGrid, Bluebeam.</span></span><em class="">10+ years</em></a></li>
+    <li><a href="#community"><b class="n">8</b><span class="w"><span class="sten tt">Community and certifications</span><span class="d">The ALS community I co-founded, plus my certifications.</span></span></a></li>
+    <li><a href="#contact"><b class="n">9</b><span class="w"><span class="cond tt">Contact</span><span class="d">Bring a problem. Take a tab.</span></span></a></li>
+  </ol>
+</section>
 </div>
 
+<div class="pg" id="one-button" data-t="One Button">
 <article class="job-row">
-  <div class="f a1" style="--h:146cqw" aria-hidden="true"><i class="staple" style="left:14%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:12%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
+  <div class="f a2" style="--r:1.46" aria-hidden="true"><i class="staple" style="left:14%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:12%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
     <p class="abs hand" style="left:5cqw;top:5cqw;font-size:7cqw;transform:rotate(-2deg)">Someone from outside needs in?</p>
     <img class="abs" src="/zine/art/burst.webp" alt="" style="width:70cqw;left:36cqw;top:11cqw" loading="lazy">
     <img class="abs" src="/zine/art/one.webp" alt="" style="width:48cqw;left:3cqw;top:13cqw;transform:rotate(-5deg)" loading="lazy">
@@ -56,28 +68,30 @@
     <div class="st"><span>Shipped to the customer's environment</span><a class="btn" href="/work/enterprise-grid-guest-reactivation">Read the write-up</a></div>
   </div>
 </article>
+</div>
 
-<article class="job-row flip">
-  <div class="f inv a2" style="--h:134cqw" aria-hidden="true"><i class="staple" style="left:16%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:13%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
-    <img class="abs" src="/zine/art/record.webp" alt="" style="width:88cqw;left:26cqw;top:20cqw;transform:rotate(12deg)" loading="lazy">
-    <img class="abs" src="/zine/art/slackbot.webp" alt="" style="width:88cqw;left:3cqw;top:7cqw;transform:rotate(-3deg)" loading="lazy">
-    <p class="abs hand" style="left:11cqw;top:30cqw;font-size:10cqw;transform:rotate(-7deg)">meets</p>
-    <img class="abs" src="/zine/art/codex.webp" alt="" style="width:60cqw;left:5cqw;top:42cqw;transform:rotate(3deg)" loading="lazy">
-    <p class="abs sten s" style="left:4cqw;top:73cqw;font-size:7.4cqw;transform:rotate(-2deg)">Split 7-inch, over MCP</p>
-    <p class="abs cond" style="left:5cqw;bottom:12cqw;font-size:13.4cqw;line-height:1.08">No tunnel.<br>No open ports.</p>
+<div class="pg" id="pre-call-brief" data-t="Pre-call brief">
+<article class="job-row">
+  <div class="f pnk a1" style="--r:1.42" aria-hidden="true"><i class="gaf" style="left:-3%;top:-1%;transform:rotate(-38deg)"></i><i class="gaf" style="right:-4%;top:-.5%;transform:rotate(36deg)"></i><div class="sheet">
+    <p class="abs slab s k" style="left:13cqw;top:9cqw;font-size:5.6cqw;transform:rotate(-1.4deg)">Before you walk in</p>
+    <img class="abs" src="/zine/art/setlist.webp" alt="" style="width:94cqw;left:3cqw;top:19cqw;transform:rotate(-2.5deg)" loading="lazy">
+    <p class="abs mark" style="left:8cqw;top:50cqw;font-size:8.1cqw;line-height:1.36;white-space:nowrap;transform:rotate(-1.5deg)">1. Confirm account<br>2. Match contacts<br>3. Pull the numbers<br>4. Check pipeline<br>5. Write the brief</p>
+    <p class="abs sten" style="right:9cqw;bottom:10cqw;font-size:13cqw;line-height:.9;border:1.3cqw solid;padding:2.4cqw 2.6cqw 1.6cqw;transform:rotate(6deg)">Shipped</p>
   </div></div>
   <div class="facts">
-    <p class="for">for a major enterprise software company</p>
-    <h3>Their AI tool, usable from Slack</h3>
-    <dl><dt>The problem</dt><dd>They had built their own Codex plugin and wanted people to be able to use it from Slack.</dd>
-    <dt>What I delivered</dt><dd>A connection between Slackbot and the plugin, built on MCP. You ask in Slack, the plugin runs read-only from a short approved list of actions, and the answer comes back in Slack.</dd></dl>
-    <dl class="win"><dt>Why it matters</dt><dd>It proved Slackbot can use a customer's own tool without opening a way into anyone's machine.</dd></dl>
-    <div class="st"><span>First call to demo: same day. Now in an active sales cycle</span><a class="btn" href="/work/slackbot-codex-plugin-mcp">Read the write-up</a></div>
+    <p class="for">for a manufacturer's field sales team</p>
+    <h3>A customer brief before every meeting</h3>
+    <dl><dt>The problem</dt><dd>Reps had to hunt through dashboards and records before each meeting to find account performance, product mix and open pipeline.</dd>
+    <dt>What I delivered</dt><dd>A Slackbot skill that confirms the account in Salesforce, matches the contacts so nobody gets entered twice, pulls the numbers from Tableau Next and writes a standard brief in Slack.</dd></dl>
+    <dl class="win"><dt>Why it matters</dt><dd>What a rep needs before the meeting is in one place. I tested it on real Salesforce data, found the limits and designed around each one.</dd></dl>
+    <div class="st"><span>Shipped to the customer</span><a class="btn" href="/work/slackbot-tableau-next-pre-call-brief">Read the write-up</a></div>
   </div>
 </article>
+</div>
 
+<div class="pg" id="f1-trivia" data-t="F1 trivia">
 <article class="job-row">
-  <div class="f yel a3" style="--h:134cqw" aria-hidden="true"><i class="staple" style="left:12%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:15%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
+  <div class="f yel a3" style="--r:1.34" aria-hidden="true"><i class="staple" style="left:12%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:15%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
     <img class="abs" src="/zine/art/flag.webp" alt="" style="width:118cqw;left:-9cqw;top:38cqw;transform:rotate(-7deg)" loading="lazy">
     <p class="abs slab s k" style="left:4cqw;top:5cqw;font-size:6cqw;transform:rotate(-1.6deg)">Live at the F1</p>
     <p class="abs slab s k b" style="left:7cqw;top:12.8cqw;font-size:5.6cqw;white-space:nowrap;transform:rotate(1deg)">Las Vegas Grand Prix</p>
@@ -95,13 +109,31 @@
     <div class="st"><a href="https://www.instagram.com/reel/DgK-0Fwok6i/">See it in the event video</a><a class="btn" href="/work/live-event-trivia-slack-app">Read the write-up</a></div>
   </div>
 </article>
+</div>
 
-<section class="also"><h2>Also playing <span>3 more builds</span></h2><div class="cols">
-  <article><h3 class="cond">Sales briefs before every meeting</h3>
-    <p class="t4"><b>The problem</b>A manufacturer's field reps had to dig through dashboards and records before each customer visit.</p>
-    <p class="t4"><b>What I delivered</b>A Slackbot skill that confirms the account, pulls the numbers from Tableau Next and writes a standard brief.</p>
-    <p class="t4 w"><b>Why it matters</b>Performance, product mix and open deals in one place, with the limits found before anyone commits to a build.</p>
-    <p class="sts">in discovery. <a href="/work/slackbot-tableau-next-pre-call-brief">write-up</a></p></article>
+<div class="pg" id="slackbot-codex" data-t="Slackbot meets Codex">
+<article class="job-row">
+  <div class="f inv a2" style="--r:1.34" aria-hidden="true"><i class="staple" style="left:16%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:13%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
+    <img class="abs" src="/zine/art/record.webp" alt="" style="width:88cqw;left:26cqw;top:20cqw;transform:rotate(12deg)" loading="lazy">
+    <img class="abs" src="/zine/art/slackbot.webp" alt="" style="width:88cqw;left:3cqw;top:7cqw;transform:rotate(-3deg)" loading="lazy">
+    <p class="abs hand" style="left:11cqw;top:30cqw;font-size:10cqw;transform:rotate(-7deg)">meets</p>
+    <img class="abs" src="/zine/art/codex.webp" alt="" style="width:60cqw;left:5cqw;top:42cqw;transform:rotate(3deg)" loading="lazy">
+    <p class="abs sten s" style="left:4cqw;top:73cqw;font-size:6.7cqw;transform:rotate(-2deg)">Split 7-inch, over MCP</p>
+    <p class="abs cond" style="left:5cqw;bottom:12cqw;font-size:13.4cqw;line-height:1.08">No tunnel.<br>No open ports.</p>
+  </div></div>
+  <div class="facts">
+    <p class="for">for a major enterprise software company</p>
+    <h3>Their AI tool, usable from Slack</h3>
+    <dl><dt>The problem</dt><dd>They had built their own Codex plugin and wanted people to be able to use it from Slack.</dd>
+    <dt>What I delivered</dt><dd>A connection between Slackbot and the plugin, built on MCP. You ask in Slack, the plugin runs read-only from a short approved list of actions, and the answer comes back in Slack.</dd></dl>
+    <dl class="win"><dt>Why it matters</dt><dd>It proved Slackbot can use a customer's own tool without opening a way into anyone's machine.</dd></dl>
+    <div class="st"><span>First call to demo: same day. Now in an active sales cycle</span><a class="btn" href="/work/slackbot-codex-plugin-mcp">Read the write-up</a></div>
+  </div>
+</article>
+</div>
+
+<div class="pg" id="also-playing" data-t="Also playing">
+<section class="also"><h2>Also playing <span>2 more builds</span></h2><div class="cols two">
   <article><h3 class="slab" style="font-size:25px">Analytics you can just ask for</h3>
     <p class="t4"><b>The problem</b>People wanted channel numbers fast, but the company did not want to hand out analytics access to everyone.</p>
     <p class="t4"><b>What I delivered</b>A dashboard in Slack, then the same data through Slackbot, so you can ask in plain language.</p>
@@ -113,9 +145,10 @@
     <p class="t4 w"><b>Why it matters</b>Customers get help where they already work.</p>
     <p class="sts">in security and legal review. <a href="/work/slack-salesforce-case-sync">write-up</a></p></article>
 </div></section>
-</section>
+</div>
 
-<section class="sec" id="tapes">
+<div class="pg" id="demo-tapes" data-t="Demo tapes">
+<section class="sec">
   <h2><span class="vh">Demo tapes</span><img src="/zine/art/demo.webp" alt="" style="width:min(52vw,380px);transform:rotate(-4deg)" loading="lazy"><img src="/zine/art/tapes.webp" alt="" style="width:min(62vw,450px);margin:-10px 0 0 min(14vw,110px);transform:rotate(1.5deg)" loading="lazy"></h2>
   <p class="hand" style="font-size:27px;margin-top:20px">Apps I built on my own time. All live, all free to use.</p>
   <div class="tapes">
@@ -125,8 +158,10 @@
     <a class="tape" href="https://agentforce.michaelbreeden.me/"><div class="jc"><img src="/zine/art/x-agentforce.webp" alt="Photocopied screenshot of the Agentforce study app" width="900" height="563" loading="lazy"></div><div class="cs"><img src="/zine/art/cassette.webp" alt="" width="900" height="565" loading="lazy"><b>Agentforce Trainer</b></div><p class="d">A study app with 364 exam-style questions and progress tracking.</p></a>
   </div>
 </section>
+</div>
 
-<section class="sec" id="road"><div class="road">
+<div class="pg" id="experience" data-t="Experience">
+<section class="sec"><div class="road">
   <h2><span class="vh">On the road: experience</span><img src="/zine/art/ontheroad.webp" alt="" style="width:min(100%,620px);margin-bottom:20px" loading="lazy"></h2>
   <p class="hand" style="font-size:27px;margin:-6px 0 16px">10+ years of enterprise delivery</p>
   <div class="r"><p class="y">2020 to now</p><p class="v">Slack, Los Angeles</p><p>Solution Design Architect since 2024. Leading Salesforce's own move off Chatter onto Slack, the largest and most complex Salesforce Channels rollout undertaken. Before that, Learning Architect: 25,000+ people trained.</p></div>
@@ -135,19 +170,30 @@
   <div class="r" style="border-bottom:3px solid"><p class="y">2016 to 2017</p><p class="v">Bluebeam, Pasadena</p><p>Software training, onsite and virtual, across the U.S. and Canada.</p></div>
   <p class="slab" style="font-size:19px;margin-top:20px"><a href="/Michael-Breeden-Resume.pdf">Full résumé (PDF)</a></p>
 </div></section>
+</div>
 
+<div class="pg" id="community" data-t="Community and certs">
 <section class="sec duo">
   <div class="scene"><h2>ALStogether</h2><p>I co-founded this community for people living with ALS, their caregivers and supporters, and I run its Slack: setup, moderation, onboarding and help getting started.</p><p class="slab" style="font-size:18px;margin-top:14px"><a href="https://www.alstogether.org/">alstogether.org</a></p></div>
   <div class="pass"><h2>All access</h2><p class="hand" style="font-size:25px;margin:4px 0 12px">Michael Breeden</p><ul><li>Salesforce Certified Administrator</li><li>Salesforce Certified Slack Consultant</li><li>Salesforce Certified AI Associate</li><li>Claude Certified Associate: Foundations</li><li>Agentblazer Innovator, 2026</li></ul></div>
 </section>
+</div>
 
-<section class="sec" id="contact"><div class="tear">
+<div class="pg" id="contact" data-t="Contact">
+<section class="sec"><div class="tear">
   <div class="in"><h2><span class="vh">Need a demo?</span><img src="/zine/art/needademo.webp" alt="" style="width:100%;transform:rotate(-1deg)" loading="lazy"></h2>
   <p style="font-size:18px;margin-top:18px;max-width:46ch">Bring a problem. I will bring something that works. Email me, or take a tab.</p>
   <p class="slab" style="font-size:18px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 24px"><a href="mailto:michael@michaelbreeden.me">Email</a><a href="https://linkedin.com/in/michaelcbreeden">LinkedIn</a><a href="https://github.com/mbreeden45">GitHub</a></p></div>
   <div class="tabs" id="tabs"><a href="mailto:michael@michaelbreeden.me">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><span class="gone"></span><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><span class="gone"></span><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a></div>
 </div></section>
+</div>
+
 </main>
-<footer><p class="hand" style="font-size:24px;margin-bottom:18px"><a href="/zine/shows/">Off the clock: shows I have been to</a></p>Draft. Not linked from the site. <a href="/">Back to the current one</a></footer>
+<footer><p class="hand" style="font-size:24px;margin-bottom:18px"><a href="/zine/shows/">Off the clock: shows I have been to</a></p><p style="margin-bottom:18px"><button type="button" class="view">Read it as one long page</button></p>Draft. Not linked from the site. <a href="/">Back to the current one</a></footer>
+<nav class="bar" id="bar" aria-label="Zine pages" hidden>
+  <button type="button" id="prev" aria-label="Previous page">&#8592;</button><span id="where" aria-live="polite"></span><button type="button" id="next" aria-label="Next page">&#8594;</button>
+  <a href="#contents">Contents</a><a href="/Michael-Breeden-Resume.pdf">Résumé</a><a class="wide" href="#contact">Contact</a><button type="button" class="view wide">One long page</button>
+</nav>
+<script src="/zine/zine.js"></script>
 </body>
 </html>
