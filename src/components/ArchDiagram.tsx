@@ -170,19 +170,21 @@ function PreCallBriefDiagram() {
   )
 }
 
-function GuestReactivationDiagram() {
+function ExternalAccessDiagram() {
   return (
-    <svg viewBox="0 0 300 150" className="w-full">
+    <svg viewBox="0 0 300 160" className="w-full">
       <ArrowheadDefs />
-      <Box x={8} y={54} w={76} h={36} label="MEMBER" sub="App Home form" />
-      <Box x={108} y={54} w={84} h={36} label="BOLT APP" sub="Socket Mode" accent />
-      <Box x={216} y={16} w={80} h={36} label="FIND GUEST" sub="Web API → SCIM" />
-      <Box x={216} y={92} w={80} h={36} label="ADMIN API" sub="assign / invite" />
-      <Arrow x1={84} y1={72} x2={108} y2={72} />
-      <Arrow x1={192} y1={64} x2={216} y2={40} />
-      <Arrow x1={192} y1={80} x2={216} y2={104} />
-      <text x={150} y={142} textAnchor="middle" fontFamily="Space Mono" fontSize="7" fill="var(--color-ink-soft)" className="dark:fill-[#8a8a8a]">
-        guest reactivated into a private channel · no admin joins it
+      <Box x={2} y={54} w={74} h={36} label="ONE BUTTON" sub="enter an email" />
+      <Box x={96} y={54} w={80} h={36} label="CHECK EMAIL" sub="admin dashboard" accent />
+      <Box x={196} y={6} w={102} h={36} label="GUEST" sub="next step" />
+      <Box x={196} y={54} w={102} h={36} label="SLACK CONNECT" sub="next step" />
+      <Box x={196} y={102} w={102} h={36} label="NEW EMAIL" sub="asks which, why" />
+      <Arrow x1={76} y1={72} x2={96} y2={72} />
+      <Arrow x1={176} y1={62} x2={196} y2={30} />
+      <Arrow x1={176} y1={72} x2={196} y2={72} />
+      <Arrow x1={176} y1={82} x2={196} y2={114} />
+      <text x={150} y={154} textAnchor="middle" fontFamily="Space Mono" fontSize="7" fill="var(--color-ink-soft)" className="dark:fill-[#8a8a8a]">
+        every external request, one way in
       </text>
     </svg>
   )
@@ -194,7 +196,7 @@ const DIAGRAMS = {
   trivia: TriviaDiagram,
   asyncJobs: AsyncJobsDiagram,
   preCallBrief: PreCallBriefDiagram,
-  guestReactivation: GuestReactivationDiagram,
+  externalAccess: ExternalAccessDiagram,
 }
 
 export type DiagramKey = keyof typeof DIAGRAMS
