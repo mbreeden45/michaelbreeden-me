@@ -101,7 +101,7 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
     title: 'Certifications, credentials and skills',
     description: clip(badges.join('; '), 300),
     content: `Certifications and progress: ${badges.join('; ')}.\nSkills: ${skills.join(', ')}.`,
-    link: `${SITE_URL}/#credentials`,
+    link: `${SITE_URL}/#community`,
     date_updated: date,
     keywords: ['certifications', 'credentials', 'skills', 'Trailhead'],
   })
@@ -152,7 +152,7 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
     title: 'About Michael: personality, Dodgers and side interests',
     description: clip(about.slice(0, 3).join(' '), 300),
     content: [...about, `On AI: "${aiQuote}"`, `Advice: ${aiAdvice}`].join('\n'),
-    link: `${SITE_URL}/#beyond`,
+    link: `${SITE_URL}/#community`,
     date_updated: date,
     keywords: ['about', 'personality', 'Dodgers', 'baseball', 'hobbies'],
   })

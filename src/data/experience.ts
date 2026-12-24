@@ -21,7 +21,7 @@ export const experience: ExperienceEntry[] = [
         title: 'Solution Design Architect',
         dates: 'Feb 2024 – Present',
         bullets: [
-          "Solution Design Architect leading Salesforce's own internal migration off Chatter onto Slack as its primary collaboration platform — the largest and most complex Salesforce Channels rollout undertaken",
+          "Solution Design Architect leading Salesforce's own internal migration off Chatter onto Slack as its primary collaboration platform, the largest and most complex Salesforce Channels rollout undertaken",
           'Built a Slack ↔ Salesforce case-management integration with bidirectional case/thread sync for one of the most valuable technology companies in the world; now leading it through enterprise security review toward production',
           "Built and shipped a pre-call brief for a manufacturing customer's sales team, connecting Slackbot to Salesforce and Tableau Next over MCP, and wrote the build-approach document for handoff",
           'Designed an internal Slack analytics tool for a longstanding enterprise partner, then extended it into an MCP server so the same analysis runs conversationally through Slackbot',
@@ -34,7 +34,7 @@ export const experience: ExperienceEntry[] = [
         bullets: [
           'Highest-utilized Learning Architect at Slack; advised 11 of the top 100 global companies by market cap',
           'Delivered customized training to 25,000+ Slack users while leading the team in utilization for FY23 and FY24',
-          'Sole team member concurrently certified as Salesforce Administrator, Trailhead Double-Star Ranger, Slack Launch Consultant, and GovSlack Consultant — while completing an MBA',
+          'Sole team member concurrently certified as Salesforce Administrator, Trailhead Double-Star Ranger, Slack Launch Consultant, and GovSlack Consultant, while completing an MBA',
         ],
       },
       {

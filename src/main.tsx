@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { inject } from '@vercel/analytics'
-import './index.css'
+import { inject, track } from '@vercel/analytics'
+import './zine.css'
 import App from './App.tsx'
 
 const root = document.getElementById('root')!
@@ -23,3 +23,11 @@ if (root.hasChildNodes()) hydrateRoot(root, app)
 else createRoot(root).render(app)
 
 inject()
+
+// Count the clicks that matter: résumé, email and LinkedIn. No personal data, just which link.
+document.addEventListener('click', (e) => {
+  const href = (e.target as Element).closest?.('a')?.getAttribute('href') ?? ''
+  if (href.startsWith('mailto:')) track('email')
+  else if (href.endsWith('Resume.pdf')) track('resume')
+  else if (href.includes('linkedin.com')) track('linkedin')
+})

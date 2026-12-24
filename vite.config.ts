@@ -1,6 +1,5 @@
 import { execSync } from 'node:child_process'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 function lastCommitDate() {
@@ -13,7 +12,7 @@ function lastCommitDate() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   define: {
     __LAST_UPDATED__: JSON.stringify(lastCommitDate()),
   },

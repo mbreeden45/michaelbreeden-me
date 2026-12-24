@@ -6,25 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Michael Breeden</title>
     <!--seo-->
-    <meta name="theme-color" content="#f4f4f1" />
-
+    <meta name="theme-color" content="#131214" />
     <script>
-      // Apply the saved/system theme before first paint to avoid a light flash.
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
-          document.documentElement.classList.add('dark');
-      } catch (e) {}
+      // The home page flips one page at a time unless the visitor chose the long version.
+      if (location.pathname === '/') {
+        var v;
+        try { v = new URLSearchParams(location.search).get('view') || localStorage.getItem('zine-view'); } catch (e) {}
+        if (v !== 'scroll') document.documentElement.classList.add('flip');
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Besley:wght@900&family=Covered+By+Your+Grace&family=Permanent+Marker&family=Special+Elite&family=Stardos+Stencil:wght@700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // A link straight to one page (/#one-button) shows that page from the first paint.
+      (function () {
+        var el = location.hash && document.getElementById(location.hash.slice(1));
+        var pg = el && el.closest('.pg');
+        if (!pg) return;
+        document.querySelectorAll('.pg').forEach(function (p) { p.classList.toggle('on', p === pg); });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
