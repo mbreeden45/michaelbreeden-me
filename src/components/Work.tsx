@@ -15,7 +15,7 @@ export default function Work() {
         <SectionHeading
           index="01"
           title="Builder projects"
-          subtitle="Proofs of concept built for customers, half of them from first call to working demo the same day. Customer details are redacted."
+          subtitle="Built for customers, half of them from first call to working demo the same day. Customer details are redacted."
         />
         <div className="grid gap-6">
           {featured.map((p, i) => (
