@@ -43,6 +43,10 @@ export default function AgentDock() {
     () => false,
   );
   const [sectionVisible, setSectionVisible] = useState(false);
+  // The home page opens with the bar hidden so it never covers the hero buttons.
+  const [heroAhead, setHeroAhead] = useState(
+    () => typeof window !== "undefined" && window.location.pathname === "/",
+  );
   const [ph, setPh] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -95,6 +99,19 @@ export default function AgentDock() {
     return () => io.disconnect();
   }, [mounted]);
 
+  // On the home page, wait until the hero buttons have scrolled off the top.
+  useEffect(() => {
+    const el = document.getElementById("hero-actions");
+    if (!el) return;
+    // The huge bottom margin counts "still below the fold" as visible, so a jump straight past it also fires.
+    const io = new IntersectionObserver(
+      ([e]) => setHeroAhead(e.isIntersecting),
+      { rootMargin: "0px 0px 1000000px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [mounted]);
+
   // Rotating placeholder while idle.
   useEffect(() => {
     if (reduce) return;
@@ -117,7 +134,15 @@ export default function AgentDock() {
           t.isContentEditable);
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
-        inputRef.current?.focus();
+        if (sectionVisible) {
+          document.getElementById("ask-input")?.focus();
+          return;
+        }
+        setOpen(true);
+        // The bar may be hidden while the hero is on screen: focus it once it has rendered.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => inputRef.current?.focus()),
+        );
       }
     }
     function onPointer(e: PointerEvent) {
@@ -131,7 +156,7 @@ export default function AgentDock() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [setOpen]);
+  }, [setOpen, sectionVisible]);
 
   // Scroll the panel's own list to the newest message (never the page).
   useEffect(() => {
@@ -209,7 +234,7 @@ export default function AgentDock() {
   return (
     <>
       <AnimatePresence>
-        {!sectionVisible && (
+        {!sectionVisible && (open || !heroAhead) && (
           <motion.div
             ref={rootRef}
             initial={reduce ? false : { y: 90, opacity: 0 }}

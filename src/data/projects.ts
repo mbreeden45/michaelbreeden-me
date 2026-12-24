@@ -12,6 +12,10 @@ export interface CustomerProject {
   status: string
   stack: string[]
   diagram: DiagramKey
+  /** Shown as a full card on the home page; the rest are listed compactly there. */
+  featured?: boolean
+  /** A public link that shows the work in use. */
+  watch?: { label: string; url: string }
   /** Step-by-step description for the project's own page. */
   howItWorks: string[]
   /** What was learned, what is still open, and what is deliberately not claimed. */
@@ -20,6 +24,11 @@ export interface CustomerProject {
 
 export interface PersonalProject {
   title: string
+  /** Screenshot of the live app, 1200x750, in public/builds. */
+  image: string
+  imageAlt: string
+  /** One line for the compact home page card. */
+  short: string
   description: string
   stack: string[]
   demoUrl: string
@@ -29,6 +38,7 @@ export interface PersonalProject {
 export const customerProjects: CustomerProject[] = [
   {
     slug: 'enterprise-grid-guest-reactivation',
+    featured: true,
     tag: 'Enterprise Grid / Identity · Proof of concept',
     title: 'Self-Service Guest Reactivation for Enterprise Grid',
     need: "At a Fortune 50 semiconductor company, bringing back a deactivated Single-Channel Guest and adding them to a private channel needed an Org Admin to reactivate the account and join the private channel themselves. That was slow, created admin tickets, and put admins in channels they shouldn't see.",
@@ -60,6 +70,7 @@ export const customerProjects: CustomerProject[] = [
   },
   {
     slug: 'slackbot-codex-plugin-mcp',
+    featured: true,
     tag: 'Agentic / MCP · Proof of concept',
     title: 'Slackbot ↔ Codex Plugin via MCP',
     need: 'A major enterprise software company had built a Codex plugin and wanted it usable from Slack.',
@@ -161,6 +172,8 @@ export const customerProjects: CustomerProject[] = [
   },
   {
     slug: 'live-event-trivia-slack-app',
+    featured: true,
+    watch: { label: 'See it in the event video', url: 'https://www.instagram.com/reel/DgK-0Fwok6i/' },
     tag: 'Live Event Tech',
     title: 'F1 Las Vegas Grand Prix Live Trivia App',
     need: "A Salesforce team needed live trivia for its event at the F1 Las Vegas Grand Prix, hosted by Daniel Ricciardo, with Slack involved. Building it as a Slack app was my idea, from a single 30-minute call.",
@@ -192,6 +205,9 @@ export const customerProjects: CustomerProject[] = [
 export const personalProjects: PersonalProject[] = [
   {
     title: 'Gluten-Free Beer Index',
+    image: '/builds/gf-beer.webp',
+    imageAlt: 'Gluten-Free Beer Index home page: filters, search and beer cards with test evidence',
+    short: 'About 240 beers, sorted by real test results, with an AI sommelier grounded in the list.',
     description:
       "A directory of about 240 gluten-free and low-gluten beers with the home-kit test results found for each, since \"gluten-free\" beer means four different things. Includes a Gemini-powered sommelier chat grounded in the catalog: it only recommends listed beers, quotes the test evidence, and never calls a beer \"safe.\" Built in a day with Claude.",
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Gemini API'],
@@ -199,6 +215,9 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'MLB Ticket Generator',
+    image: '/builds/tickets.webp',
+    imageAlt: 'Ticket maker showing a Dodgers Opening Day ticket stub next to its customizer',
+    short: 'Print-accurate ticket stubs from live MLB data.',
     description:
       'Renders and exports customizable, print-accurate MLB ticket stubs from live MLB Stats API data. In real use by real people.',
     stack: ['React', 'TypeScript'],
@@ -206,6 +225,9 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'Status Run Planner',
+    image: '/builds/mileage.webp',
+    imageAlt: 'Status Run Planner showing goal inputs and a route map',
+    short: 'Plans the fastest or cheapest way to reach United elite status before a deadline.',
     description:
       "Plans the fastest or cheapest way to close a United MileagePlus status gap before a deadline. Starts from the goal, not a destination, and says so when a gap can't be closed. A deployed prototype built in three days, entirely from my phone with Claude.",
     stack: ['Next.js', 'React', 'TypeScript', 'MapLibre'],
@@ -213,6 +235,9 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     title: 'Agentforce Certification Trainer',
+    image: '/builds/agentforce.webp',
+    imageAlt: 'Agentforce trainer home screen with a choice of study modes',
+    short: 'Study app with 364 exam-style questions and progress tracking.',
     description:
       'Study app with 364 exam-style questions and progress tracking, built to learn Agentforce concepts hands-on instead of just reading about them.',
     stack: ['React', 'TypeScript'],
@@ -241,10 +266,11 @@ export const badges: string[] = [
   'Salesforce Certified Slack Consultant',
   'Salesforce Certified AI Associate (2025)',
   'Claude Certified Associate: Foundations (Anthropic, 2026)',
-  'In progress: Agentforce Specialist exam (EOY 2026)',
+  'In progress: Agentforce Specialist exam',
 ]
 
 export const skills: string[] = [
+  'Python',
   'JavaScript',
   'TypeScript',
   'Node.js',

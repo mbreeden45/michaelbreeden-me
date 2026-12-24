@@ -28,7 +28,7 @@ export default function AskMichael() {
       <TornDivider />
       <div className="mx-auto max-w-4xl px-6 pt-8 pb-16">
         <SectionHeading
-          index="08"
+          index="07"
           title="Ask the agent"
           subtitle="It answers only from a written brief, says so when it does not know, and never names customers. It is an AI and can be wrong."
         />
@@ -108,6 +108,14 @@ export default function AskMichael() {
             Read exactly what it knows
           </a>
           . The same conversation is available from the bar at the bottom of every page.
+        </p>
+        <p className="mt-6 text-sm">
+          <a
+            href="/ai"
+            className="font-bold uppercase tracking-wide underline decoration-2 underline-offset-4 hover:text-[var(--color-hot)]"
+          >
+            How I work with AI, and common questions →
+          </a>
         </p>
       </div>
     </section>

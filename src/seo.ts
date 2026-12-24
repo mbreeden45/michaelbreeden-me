@@ -33,10 +33,10 @@ const person = {
   alternateName: 'Michael C. Breeden',
   url: `${SITE_URL}/`,
   image: OG_IMAGE,
-  jobTitle: 'Solution Architect',
+  jobTitle: JOB_TITLE,
   worksFor: { '@type': 'Organization', name: EMPLOYER },
   homeLocation: { '@type': 'Place', name: LOCATION },
-  description: 'Solution Architect at Slack who builds integrations and MCP tools for enterprise customers.',
+  description: 'Solution Design Architect at Slack who builds integrations and MCP tools for enterprise customers.',
   knowsAbout: [
     'Slack',
     'Slackbot',
@@ -67,16 +67,12 @@ function breadcrumb(items: { name: string; path: string }[]) {
 export function getRoutes(): Route[] {
   const home: Route = {
     path: '/',
-    title: `${SITE_NAME} — Slack Solution Architect | MCP & Salesforce Integrations`,
+    title: `${SITE_NAME} | Slack Solution Design Architect, MCP & Salesforce Integrations`,
     description: TAGLINE,
     ogType: 'website',
     jsonLd: [
       person,
       { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, publisher: { '@id': PERSON_ID } },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
     ],
   }
 
@@ -105,6 +101,22 @@ export function getRoutes(): Route[] {
     ],
   }
 
+  const ai: Route = {
+    path: '/ai',
+    title: `How I Work with AI, and Common Questions | ${SITE_NAME}`,
+    description:
+      'The AI tools, models and habits Michael Breeden uses to build Slackbot skills and MCP servers, plus plain answers to common questions.',
+    ogType: 'website',
+    jsonLd: [
+      person,
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'AI', path: '/ai' }]),
+      {
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  }
+
   const projects: Route[] = customerProjects.map((p) => ({
     path: `/work/${p.slug}`,
     title: `${p.title} | ${SITE_NAME}`,
@@ -124,7 +136,7 @@ export function getRoutes(): Route[] {
     ],
   }))
 
-  return [home, work, ...projects]
+  return [home, work, ai, ...projects]
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -159,7 +171,7 @@ export function renderHead(route: Route): string {
 
 export function sitemapXml(lastmod: string): string {
   const day = lastmod.slice(0, 10)
-  const prio = (p: string) => (p === '/' ? '1.0' : p === '/work' ? '0.8' : '0.7')
+  const prio = (p: string) => (p === '/' ? '1.0' : p === '/work' || p === '/ai' ? '0.8' : '0.7')
   const urls = getRoutes()
     .map((r) => {
       const loc = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`

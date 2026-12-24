@@ -5,7 +5,7 @@ export interface Faq {
   a: string
 }
 
-// Rendered on the home page, emitted as FAQPage JSON-LD, listed in llms.txt and fed to the site agent.
+// Rendered on /ai, emitted as FAQPage JSON-LD, listed in llms.txt and fed to the site agent.
 export const faq: Faq[] = [
   {
     q: 'Who is Michael Breeden?',

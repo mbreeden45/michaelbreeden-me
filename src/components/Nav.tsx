@@ -2,10 +2,11 @@ import ThemeToggle from './ThemeToggle'
 
 const links = [
   { href: '/#work', label: 'Work' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#credentials', label: 'Credentials' },
-  { href: '/#ai', label: 'AI' },
-  { href: '/#ask', label: 'Ask' },
+  { href: '/#experience', label: 'Experience', notTiny: true },
+  // The rest are one scroll or tap away on phones, where only three labels fit without being cut off.
+  { href: '/#credentials', label: 'Credentials', wideOnly: true },
+  { href: '/ai', label: 'AI', wideOnly: true },
+  { href: '/#ask', label: 'Ask', wideOnly: true },
   { href: '/#contact', label: 'Contact' },
 ]
 
@@ -19,12 +20,12 @@ export default function Nav() {
         >
           M. BREEDEN
         </a>
-        <nav className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto sm:justify-center sm:gap-6">
+        <nav className="flex min-w-0 flex-1 items-center justify-center gap-3 sm:gap-6">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="shrink-0 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-[var(--color-ink)] underline decoration-2 decoration-transparent underline-offset-4 transition hover:decoration-[var(--color-hot)] dark:text-[#ececec]"
+              className={`${l.wideOnly ? 'hidden sm:inline' : l.notTiny ? 'hidden min-[370px]:inline' : ''} shrink-0 whitespace-nowrap text-xs font-bold uppercase sm:tracking-wider text-[var(--color-ink)] underline decoration-2 decoration-transparent underline-offset-4 transition hover:decoration-[var(--color-hot)] dark:text-[#ececec]`}
             >
               {l.label}
             </a>

@@ -8,4 +8,4 @@ export const EMPLOYER = 'Slack (Salesforce)'
 export const LOCATION = 'Los Angeles, CA'
 
 export const TAGLINE =
-  'Michael Breeden is a Slack Solution Architect (Salesforce) in Los Angeles, building Slack integrations and MCP tools for enterprise customers, from customer call to working demo fast.'
+  'Michael Breeden is a Solution Design Architect at Slack (Salesforce) in Los Angeles, building Slack integrations and MCP tools for enterprise customers, from customer call to working demo fast.'

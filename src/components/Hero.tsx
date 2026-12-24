@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion'
 import headshot from '../assets/headshot.webp'
-import { EMAIL } from '../data/site'
+import { EMAIL, JOB_TITLE } from '../data/site'
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-24">
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-10 px-6 sm:flex-row sm:items-stretch">
+      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-10 px-6 sm:flex-row sm:items-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -14,7 +14,7 @@ export default function Hero() {
         >
           <p className="mb-3 inline-flex items-center gap-1.5 -rotate-1 bg-[var(--color-ink)] px-2 py-1 text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] dark:bg-[#ececec] dark:text-[var(--color-ink)]">
             <span className="h-2 w-2 bg-[var(--color-hot)]" />
-            Solution Architect · Slack (Salesforce)
+            {JOB_TITLE} · Slack
           </p>
           <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl">
             I go from customer
@@ -36,13 +36,10 @@ export default function Hero() {
             the same day.
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--color-ink-soft)] dark:text-[#c9c9c9]">
-            Three of my six recent proofs of concept went from phone call to working demo
-            the same day; another started with four weeks of discovery, one is in discovery
-            now, and the newest was handed off to the customer to build from. Four sit in
-            active sales cycles or reviews. 10+ years of enterprise delivery behind it, and the most enjoyable
-            stretch of my career so far.
+            I build working Slackbot, MCP and Salesforce proofs for enterprise customers, then hand
+            them off with the evidence. Three of my last six went from first call to demo in a day.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div id="hero-actions" className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#work"
               className="border-2 border-[var(--color-ink)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[var(--color-paper)] shadow-[3px_3px_0_var(--color-hot)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--color-hot)] dark:border-[#ececec] dark:bg-[#ececec] dark:text-[var(--color-ink)]"
