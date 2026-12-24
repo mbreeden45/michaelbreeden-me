@@ -141,7 +141,7 @@ export function getRoutes(): Route[] {
   const shows: Route = {
     path: '/shows',
     title: `Shows | ${SITE_NAME}`,
-    description: 'Concert photos and ticket stubs.',
+    description: 'Shows Michael Breeden went to in 2026.',
     ogType: 'website',
     jsonLd: [],
     noindex: true,

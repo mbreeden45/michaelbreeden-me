@@ -1,16 +1,50 @@
-import type { CSSProperties } from 'react'
+import { comedy, games, music, year, type Night } from '../data/shows'
 import PageShell from './PageShell'
 
-/** /shows: unlinked and noindex until there are real photos and stubs. */
+const Sure = ({ n }: { n: Night }) => (n.check ? <em className="sure">sure?</em> : null)
+
+function Listings({ title, nights }: { title: string; nights: Night[] }) {
+  return (
+    <div className="nights">
+      <h2 className="slab">{title}</h2>
+      <ul>
+        {nights.map((n) => (
+          <li key={n.date}>
+            <span className="d">{n.date}</span>
+            <span>
+              <b>{n.name}</b> {n.venue} <Sure n={n} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** /shows: unlinked and noindex until the `check` nights are confirmed. */
 export default function Shows() {
   return (
     <PageShell>
-      <section className="sec" style={{ paddingTop: '64px' }} id="shows">
-  <h1><span className="vh">Shows</span><img src="/zine/art/shows.webp" alt="" style={{ width: 'min(84vw,700px)', transform: 'rotate(-2deg)' }} loading="lazy" /></h1>
-  <p className="hand" style={{ fontSize: '27px', marginTop: '20px' }}>Placeholder. My photos and ticket stubs go here.</p>
-  <div className="pics"><div className="ph" style={{ '--x': '34%' } as CSSProperties}><span>photo: band, venue, year</span></div><div className="ph" style={{ '--x': '62%' } as CSSProperties}><span>photo</span></div><div className="ph" style={{ '--x': '48%' } as CSSProperties}><span>photo</span></div></div>
-  <div className="stubs"><div className="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div><div className="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div><div className="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div></div>
-</section>
+      <section className="sec" id="shows" style={{ paddingTop: 64 }}>
+        <h1>
+          <span className="vh">Shows</span>
+          <img src="/zine/art/shows.webp" alt="" style={{ width: 'min(84vw,700px)', transform: 'rotate(-2deg)' }} />
+        </h1>
+        <p className="hand big">Where I was in {year}.</p>
+        <ul className="stubs">
+          {music.map((n) => (
+            <li className="stub" key={n.date}>
+              <b>{n.name}</b>
+              {n.venue} <Sure n={n} />
+              <i>{n.date}</i>
+            </li>
+          ))}
+        </ul>
+        <div className="also-nights">
+          <Listings title="Ball games" nights={games} />
+          <Listings title="Comedy" nights={comedy} />
+        </div>
+      </section>
     </PageShell>
   )
 }
