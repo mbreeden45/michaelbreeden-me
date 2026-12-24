@@ -8,9 +8,9 @@ export default function AiPractice() {
       <TornDivider />
       <div className="mx-auto max-w-4xl px-6 pt-8 pb-16">
         <SectionHeading
-          index="07"
+          index="01"
           title="How I work with AI"
-          subtitle="The tools, the models, and the habits, in plain terms. The agent below can go deeper on any of it."
+          subtitle="The tools, the models, and the habits, in plain terms. The agent in the bar below can go deeper on any of it."
         />
         <ul className="grid gap-5 sm:grid-cols-2">
           {aiCards.map((c) => (

@@ -81,12 +81,24 @@ export default function ProjectCard({ project, index }: { project: CustomerProje
         </div>
         <ArchDiagram name={project.diagram} />
       </div>
-      <a
-        href={`/work/${project.slug}`}
-        className="mt-4 inline-block text-sm font-bold uppercase tracking-wide underline decoration-2 underline-offset-4 hover:text-[var(--color-hot)]"
-      >
-        Read the full write-up →
-      </a>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold uppercase tracking-wide">
+        <a
+          href={`/work/${project.slug}`}
+          className="underline decoration-2 underline-offset-4 hover:text-[var(--color-hot)]"
+        >
+          Read the full write-up →
+        </a>
+        {project.watch && (
+          <a
+            href={project.watch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-2 underline-offset-4 hover:text-[var(--color-hot)]"
+          >
+            {project.watch.label} ↗
+          </a>
+        )}
+      </div>
     </motion.div>
   )
 }

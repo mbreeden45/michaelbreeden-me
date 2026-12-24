@@ -6,11 +6,10 @@ import Experience from './components/Experience'
 import BeyondWork from './components/BeyondWork'
 import Credentials from './components/Credentials'
 import Skills from './components/Skills'
-import AiPractice from './components/AiPractice'
+import AiPage from './components/AiPage'
 import { AgentProvider } from './agent/AgentContext'
 import AgentDock from './components/AgentDock'
 import AskMichael from './components/AskMichael'
-import Faq from './components/Faq'
 import Footer from './components/Footer'
 import WorkIndex from './components/WorkIndex'
 import ProjectPage from './components/ProjectPage'
@@ -28,9 +27,7 @@ function Home() {
         <BeyondWork />
         <Credentials />
         <Skills />
-        <AiPractice />
         <AskMichael />
-        <Faq />
       </main>
       <Footer />
     </>
@@ -42,6 +39,7 @@ function App({ path }: { path: string }) {
   let page = <Home />
   const m = path.match(/^\/work\/([^/]+)$/)
   if (path === '/work') page = <WorkIndex />
+  else if (path === '/ai') page = <AiPage />
   else if (m && customerProjects.some((p) => p.slug === m[1])) page = <ProjectPage slug={m[1]} />
   return (
     <AgentProvider>

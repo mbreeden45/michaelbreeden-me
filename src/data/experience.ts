@@ -15,7 +15,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'Slack',
     location: 'Los Angeles, CA',
-    dates: '5 yrs 10 mos',
+    dates: 'Dec 2020 – Present',
     roles: [
       {
         title: 'Solution Design Architect',

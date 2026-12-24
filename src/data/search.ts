@@ -113,7 +113,7 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
       title: f.q,
       description: clip(f.a, 300),
       content: f.a,
-      link: `${SITE_URL}/#faq`,
+      link: `${SITE_URL}/ai#faq`,
       date_updated: date,
       keywords: [],
     })
@@ -126,7 +126,7 @@ export function buildSearchIndex(lastmod: string): SearchDoc[] {
       title: f.q,
       description: clip(f.a, 300),
       content: f.a,
-      link: `${SITE_URL}/#ai`,
+      link: `${SITE_URL}/ai`,
       date_updated: date,
       keywords: ['AI'],
     })

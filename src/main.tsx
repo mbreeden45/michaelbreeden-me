@@ -6,6 +6,12 @@ import App from './App.tsx'
 
 const root = document.getElementById('root')!
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+// These sections moved from the home page to /ai; keep old links working.
+if (path === '/' && ['#ai', '#faq'].includes(window.location.hash)) {
+  window.location.replace(`/ai${window.location.hash}`)
+}
+
 const app = (
   <StrictMode>
     <App path={path} />

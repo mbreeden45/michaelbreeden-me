@@ -1,6 +1,6 @@
 # michaelbreeden.me
 
-Personal portfolio site for Michael Breeden — Solution Architect at Slack (Salesforce), building integrations and MCP tools for enterprise customers.
+Personal portfolio site for Michael Breeden — Solution Design Architect at Slack (Salesforce), building integrations and MCP tools for enterprise customers.
 
 ## Stack
 
@@ -22,6 +22,10 @@ npm run build
 ```
 
 The build also pre-renders the page into `dist/index.html` (`src/entry-server.tsx` + `scripts/prerender.mjs`) so crawlers and link previews see real content without running JavaScript. Outputs a static site to `dist/`, ready to deploy to any static host (Hostinger, Vercel, Netlify, GitHub Pages, etc.).
+
+## Résumé
+
+`public/Michael-Breeden-Resume.pdf` is printed from `resume/resume.html` (Letter, Carlito font). Edit the HTML, then print it to PDF with Chromium and check it still fits two pages.
 
 ## Search API
 

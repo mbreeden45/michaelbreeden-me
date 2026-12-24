@@ -125,7 +125,8 @@ await check('history is sent with Gemini roles (user/model)', async () => {
   assert.deepEqual(calls[0].body.contents.map((m) => m.role), ['user', 'model', 'user'])
 })
 await check('the brief never contains a banned customer or program name', () => {
-  const banned = /\b(nvidia|oracle|pfizer|assetmark|gaf|disney|directv|amazon|nwcd|f1|formula\s*1|ricciardo|grand\s*prix|las\s*vegas|org62|formation\s*lap)\b/i
+  // The F1 Las Vegas Grand Prix event itself is public and approved for the site; customers and program names are not.
+  const banned = /\b(nvidia|oracle|pfizer|assetmark|gaf|disney|directv|amazon|nwcd|org62|formation\s*lap)\b/i
   assert.ok(!banned.test(buildBrief()), `brief leaks: ${buildBrief().match(banned)?.[0]}`)
 })
 await check('thought parts are never returned', async () => {
