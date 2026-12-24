@@ -8,125 +8,7 @@
 <link rel="icon" type="image/jpeg" href="/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@900&family=Stardos+Stencil:wght@700&family=Special+Elite&family=Covered+By+Your+Grace&family=Permanent+Marker&family=Anton&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#131214;--paper:#f2f1ed;--yellow:#f3df3f;--pink:#f59db4;--type:"Special Elite","Courier New",monospace;--slab:"Besley",Georgia,serif;--sten:"Stardos Stencil",serif;--hand:"Covered By Your Grace","Permanent Marker",cursive;--mark:"Permanent Marker",cursive;--cond:"Anton",Impact,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--ink)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;color:var(--paper);background:var(--ink) url(/zine/art/toner.webp);font:17px/1.5 var(--type);overflow-x:hidden}
-img{display:block;max-width:none;height:auto}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.abs{position:absolute}
-/* pasted strips: each cut is a little crooked */
-.s{display:inline-block;background:var(--paper);color:var(--ink);padding:.18em .42em .14em;line-height:1.05;clip-path:polygon(0 6%,99% 0,100% 93%,1% 100%)}
-.s.b{clip-path:polygon(1% 0,100% 5%,98.5% 100%,0 95%)}.s.c{clip-path:polygon(0 0,98.6% 4%,100% 100%,.6% 94%)}
-.s.k{background:var(--ink);color:var(--paper)}
-.slab{font-family:var(--slab);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
-.sten{font-family:var(--sten);font-weight:700;text-transform:uppercase}
-.hand{font-family:var(--hand);line-height:1}
-.mark{font-family:var(--mark);line-height:1.05}
-.cond{font-family:var(--cond);text-transform:uppercase;line-height:1}
-/* cover */
-.cover{container-type:inline-size;position:relative;max-width:1280px;margin:0 auto}
-.cv{position:relative;height:229cqw;overflow:hidden}
-.cv .crease{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9;opacity:.8}
-.cv .l{display:none}
-.palms{left:-6cqw;top:26cqw;width:112cqw;opacity:.5}
-.mi{left:3cqw;top:13cqw;width:80cqw;transform:rotate(-4deg);z-index:4}
-.br{left:13cqw;top:31.5cqw;width:84cqw;transform:rotate(-2.5deg);z-index:5}
-.me{left:3cqw;top:50cqw;width:94cqw;z-index:3}
-.t1{left:4cqw;top:4.5cqw;font-size:6.4cqw;transform:rotate(-2deg)}
-.t2{right:4cqw;top:3.4cqw;font-size:5.2cqw;text-align:right;transform:rotate(3deg)}
-.job{left:1.5cqw;top:64cqw;width:29cqw;font-size:5.8cqw;transform:rotate(-5deg);z-index:6;padding:.4em .4em .3em}
-.with{right:2cqw;top:64cqw;width:27cqw;height:27cqw;border:.8cqw solid var(--paper);border-radius:47% 53% 44% 56%/55% 46% 54% 45%;display:grid;place-content:center;text-align:center;font-size:5.6cqw;transform:rotate(6deg);z-index:2}
-.head{left:0;top:117cqw;width:100%;z-index:7;font-size:8.5cqw;white-space:nowrap}
-.head span{display:block;width:max-content}
-.head span:nth-child(1){margin-left:4cqw;transform:rotate(-2deg)}.head span:nth-child(2){margin:-.6cqw 0 0 9cqw;transform:rotate(1.2deg)}.head span:nth-child(3){margin:.2cqw 0 0 3cqw;font-size:11.8cqw;transform:rotate(-2.4deg)}
-.lede{left:5cqw;top:164cqw;width:90cqw;font-size:max(16px,4.3cqw);line-height:1.45}
-.go{left:4cqw;top:200cqw;width:94cqw;display:flex;flex-wrap:wrap;gap:3cqw 2.4cqw;font-size:4.7cqw;z-index:10}
-.go a{text-decoration:none;padding:.5em .6em .42em}
-.go a:hover{background:var(--yellow);color:var(--ink)}
-@media(min-width:800px){
-.cv{height:70cqw}.cv .p{display:none}.cv .l{display:block}
-.palms{left:44cqw;top:0;width:60cqw}
-.t1{left:4cqw;top:2.4cqw;font-size:2.5cqw}.t2{right:4cqw;top:2.2cqw;font-size:2.4cqw}
-.mi{left:2.5cqw;top:6.4cqw;width:49cqw}.br{left:7cqw;top:18.6cqw;width:54cqw}
-.me{left:47cqw;top:15cqw;width:54cqw}
-.job{left:84.5cqw;top:22cqw;width:14cqw;font-size:2.5cqw;transform:rotate(5deg)}.with{right:auto;left:54.5cqw;top:33cqw;width:10.5cqw;height:10.5cqw;font-size:2cqw;border-width:.3cqw;z-index:4}
-.head{top:35cqw;left:1cqw;width:54cqw;font-size:3.8cqw}.head span:nth-child(1){margin-left:3cqw}.head span:nth-child(2){margin:-.3cqw 0 0 5cqw}.head span:nth-child(3){margin:0 0 0 2.4cqw;font-size:6.1cqw}
-.lede{left:4.4cqw;top:55cqw;width:44cqw;font-size:max(15px,1.42cqw)}
-.go{left:4cqw;top:64.6cqw;width:60cqw;font-size:1.75cqw;gap:1.1cqw}
-}
-/* flyers */
-.wall{max-width:1280px;margin:0 auto;padding:14vw 4vw 0;display:grid;gap:30px;justify-items:center}
-.f{container-type:inline-size;position:relative;width:100%;max-width:560px;color:var(--ink);filter:drop-shadow(0 8px 14px #000a);transition:transform .18s}
-.sheet{position:relative;height:var(--h,150cqw);overflow:hidden;background:#fff url(/zine/art/paper.webp);background-blend-mode:multiply}
-.f p.t{font-size:4.15cqw;line-height:1.38}
-.f .more{font-size:4.6cqw}
-.f:hover{transform:rotate(0) translateY(-4px)!important;z-index:5}
-.staple{position:absolute;width:26px;height:4px;background:#b9b9bb;border-radius:2px;box-shadow:0 2px 1px #0008,inset 0 1px #fff9;z-index:8}
-.a1{transform:rotate(-1.3deg)}.a2{transform:rotate(1.1deg)}.a3{transform:rotate(-.7deg)}.a4{transform:rotate(1.4deg)}
-@media(min-width:800px){.wall{grid-template-columns:1fr 1fr;padding-top:7vw;gap:0;row-gap:8px}.f:nth-child(odd){justify-self:end;margin-right:-6px}.f:nth-child(even){justify-self:start;margin-left:-6px;margin-top:64px}.a1{z-index:2}.a4{z-index:3}}
-.inv .sheet{background:var(--ink) url(/zine/art/toner.webp);background-blend-mode:normal;color:var(--paper)}
-.yel .sheet{background-color:var(--yellow)}
-/* listings */
-.cal .sheet{height:auto}.cal .hd{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:2.4cqw 4cqw}
-.cal li{padding:2.6cqw 4cqw 2.4cqw;border-bottom:.7cqw solid var(--ink)}
-.cal li a{text-decoration:none}.cal li a:hover{background:var(--ink);color:var(--paper)}
-/* generic section */
-.sec{max-width:1280px;margin:0 auto;padding:96px 5vw 0;position:relative}
-.tapes{display:grid;gap:46px 28px;margin-top:34px}
-@media(min-width:640px){.tapes{grid-template-columns:1fr 1fr}}
-.tape{display:block;text-decoration:none;position:relative;container-type:inline-size}
-.tape .jc{position:relative;width:88cqw;margin-left:12cqw;border:5px solid var(--paper);z-index:1}
-.tape .jc img{width:100%;display:block}
-.tape .cs{position:relative;width:62cqw;margin-top:-19cqw;z-index:2;transform:rotate(-5deg);transition:transform .2s;filter:drop-shadow(0 6px 8px #000b)}
-.tape:nth-child(even) .jc{margin-left:0}.tape:nth-child(even) .cs{margin-left:37cqw;transform:rotate(4deg)}
-.tape:hover .cs{transform:rotate(0) translateY(-6px)}
-.tape .cs img{width:100%}
-.tape .cs b{position:absolute;left:10.5%;right:9.5%;top:11.5%;font:400 5.5cqw/1.02 var(--hand);white-space:nowrap;color:var(--ink)}
-.tape .d{margin-top:10px;font-size:16px;line-height:1.4}
-/* road */
-.road{color:var(--ink);background:var(--paper) url(/zine/art/paper.webp);padding:30px 5vw 34px;transform:rotate(-.6deg);clip-path:polygon(0 .6%,34% 0,71% .8%,100% 0,99.4% 48%,100% 99.6%,62% 99%,30% 100%,.5% 99.2%)}
-.road .r{display:grid;grid-template-columns:1fr;gap:2px 22px;border-top:3px solid var(--ink);padding:13px 0 12px}
-.road .y{font:400 25px/1 var(--cond)}.road .v{font:900 23px/1.08 var(--slab);text-transform:uppercase}.road p{font-size:16px;line-height:1.42;max-width:64ch}
-@media(min-width:800px){.road{padding:44px 60px 48px}.road .r{grid-template-columns:210px 1fr}.road .y{font-size:34px}.road .v{font-size:31px}.road .r p:last-child{grid-column:2}}
-/* shows */
-.pics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px}
-.ph{grid-column:span 6;aspect-ratio:3/2;background:radial-gradient(circle at var(--x,40%) 30%,#e9e8e4 0,#8c8b89 13%,#3a393a 34%,#0d0c0e 72%);border:9px solid var(--paper);border-bottom-width:42px;position:relative;filter:contrast(1.15)}
-.ph span{position:absolute;left:4px;right:4px;bottom:-37px;color:var(--ink);font:400 23px/1.3 var(--hand);text-align:center}
-.ph:nth-child(1){transform:rotate(-1.6deg)}.ph:nth-child(2){transform:rotate(1.8deg)}.ph:nth-child(3){transform:rotate(-1deg)}
-.ph:nth-child(n+2){grid-column:span 3}
-@media(min-width:800px){.pics .ph{grid-column:span 2}}
-.stubs{display:grid;gap:14px;margin-top:34px}
-@media(min-width:800px){.stubs{grid-template-columns:repeat(3,1fr)}}
-.stub{color:var(--ink);background:var(--paper) url(/zine/art/paper.webp);padding:14px 62px 12px 18px;position:relative;font-size:15px;-webkit-mask:radial-gradient(circle 9px at calc(100% - 50px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 50px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at calc(100% - 50px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 50px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-.stub:nth-child(2){background-color:var(--yellow);background-blend-mode:multiply}.stub:nth-child(3){background-color:var(--pink);background-blend-mode:multiply}
-.stub b{display:block;font:900 23px/1.1 var(--slab);text-transform:uppercase}
-.stub i{position:absolute;right:0;top:0;bottom:0;width:50px;border-left:3px dotted var(--ink);writing-mode:vertical-rl;display:grid;place-content:center;font:400 17px/1 var(--cond);letter-spacing:.06em}
-/* scene + pass */
-.duo{display:grid;gap:92px}
-@media(min-width:800px){.duo{grid-template-columns:1.35fr 1fr;align-items:start;gap:64px}}
-.scene{color:var(--ink);background:var(--paper) url(/zine/art/paper.webp);padding:26px 26px 24px;transform:rotate(.7deg)}
-.scene h2{font:900 clamp(30px,5vw,46px)/1 var(--slab);margin-bottom:12px}
-.pass{width:min(330px,82vw);margin:0 auto;color:var(--ink);background:var(--pink) url(/zine/art/paper.webp);background-blend-mode:multiply;border-radius:14px;padding:44px 20px 20px;position:relative;transform:rotate(-3deg);box-shadow:0 0 0 7px #ffffff2e,0 12px 20px #000a}
-.pass:before{content:"";position:absolute;top:14px;left:50%;width:64px;height:13px;margin-left:-32px;border-radius:7px;background:var(--ink)}
-.pass:after{content:"";position:absolute;bottom:calc(100% - 20px);left:50%;width:24px;height:72px;margin-left:-12px;background:repeating-linear-gradient(135deg,#f2f1ed 0 7px,#131214 7px 14px);z-index:-1}
-.pass h2{font:400 60px/.92 var(--cond);text-transform:uppercase}
-.pass li{font-size:15.5px;line-height:1.3;border-top:2px solid var(--ink);padding:7px 0 5px}
-/* tear-off */
-.tear{color:var(--ink);background:var(--yellow) url(/zine/art/paper.webp);background-blend-mode:multiply;max-width:860px;margin:0 auto;padding:28px 0 0;transform:rotate(-.8deg)}
-.tear .in{padding:0 6vw 24px}@media(min-width:800px){.tear .in{padding:0 50px 28px}}
-.tabs{display:flex;border-top:2px dashed var(--ink)}
-.tabs a{flex:1;height:228px;writing-mode:vertical-rl;display:grid;place-content:center;font:400 18px/1.15 var(--type);text-decoration:none;border-left:2px dashed var(--ink);white-space:nowrap;transition:transform .2s;transform-origin:top}
-.tabs a:first-child{border-left:0}.tabs a:hover{transform:rotate(3deg) translateY(4px);background:var(--ink);color:var(--yellow)}
-.tabs .gone{flex:1;background:var(--ink) url(/zine/art/toner.webp);clip-path:polygon(0 8px,30% 3px,62% 11px,100% 5px,100% 100%,0 100%)}
-@media(max-width:520px){.tabs :nth-child(n+7){display:none}.tabs a{font-size:17px}}
-footer{padding:44px 5vw 60px;text-align:center;font-size:15px}
-</style>
+<link rel="stylesheet" href="/zine/zine.css">
 </head>
 <body>
 <main>
@@ -134,7 +16,7 @@ footer{padding:44px 5vw 60px;text-align:center;font-size:15px}
 <header class="cover"><div class="cv">
   <img class="abs palms" src="/zine/art/palms.webp" alt="" width="1200" height="1200">
   <p class="abs hand t1">Los Angeles, Calif.</p>
-  <p class="abs hand t2">All ages.<br>No cover letter.</p>
+  <p class="abs hand t2">All ages. <br>No cover.</p>
   <h1 class="vh">Michael Breeden</h1>
   <img class="abs mi" src="/zine/art/michael.webp" alt="" width="1500" height="398" fetchpriority="high">
   <img class="abs br" src="/zine/art/breeden.webp" alt="" width="1500" height="389" fetchpriority="high">
@@ -147,63 +29,95 @@ footer{padding:44px 5vw 60px;text-align:center;font-size:15px}
   <img class="crease p" src="/zine/art/crease-p.webp" alt=""><img class="crease l" src="/zine/art/crease-l.webp" alt="">
 </div></header>
 
-<section class="wall" id="flyers">
-  <h2 class="vh">Work</h2>
+<section id="flyers">
+<div class="intro">
+  <h2><span class="vh">The work</span><img src="/zine/art/thework.webp" alt="" style="width:min(84vw,680px);transform:rotate(-1.5deg)" width="1400" height="250"></h2>
+  <p class="big">Working software I built for enterprise teams. Every flyer comes with the problem they had, what I delivered and why it mattered.</p>
+  <ul class="tally"><li><b>6</b>recent builds for enterprise teams</li><li><b>3</b>went from first call to working demo the same day</li><li><b>1</b>shipped into a customer's own environment</li><li><b>1</b>used live at the F1 Las Vegas Grand Prix</li></ul>
+</div>
 
-  <article class="f a1" style="--h:177cqw"><i class="staple" style="left:14%;top:2%;transform:rotate(-8deg)"></i><i class="staple" style="right:12%;top:2.4%;transform:rotate(11deg)"></i><div class="sheet">
-    <h3 class="vh">One Button for Guest and Slack Connect Requests</h3>
+<article class="job-row">
+  <div class="f a1" style="--h:146cqw" aria-hidden="true"><i class="staple" style="left:14%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:12%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
     <p class="abs hand" style="left:5cqw;top:5cqw;font-size:7cqw;transform:rotate(-2deg)">Someone from outside needs in?</p>
     <img class="abs" src="/zine/art/burst.webp" alt="" style="width:70cqw;left:36cqw;top:11cqw" loading="lazy">
     <img class="abs" src="/zine/art/one.webp" alt="" style="width:48cqw;left:3cqw;top:13cqw;transform:rotate(-5deg)" loading="lazy">
     <img class="abs" src="/zine/art/button.webp" alt="" style="width:82cqw;left:4cqw;top:36cqw;transform:rotate(-3deg)" loading="lazy">
-    <p class="abs slab s k" style="left:4cqw;top:62cqw;font-size:4.7cqw;transform:rotate(1.4deg)">For a Fortune 50<br>semiconductor company</p>
-    <div class="abs s b" style="left:4.5cqw;top:77cqw;width:90cqw;padding:3cqw 4cqw;border:.8cqw solid var(--ink);clip-path:none;transform:rotate(-1.4deg)">
-      <p class="cond" style="font-size:8cqw">Door list</p>
-      <p class="t" style="margin-top:1.4cqw">Enter an email. The app checks it against the org's admin dashboard, finds whether they are a guest or Slack Connect, and picks the next step.</p>
-      <p class="t" style="margin-top:1.6cqw">Not on the list? It asks which one you want, and tells you why you would use either.</p></div>
-    <p class="abs sten" style="right:4cqw;bottom:15cqw;font-size:10cqw;line-height:.9;border:1cqw solid;padding:1.8cqw 2cqw 1.2cqw;transform:rotate(-9deg)">Shipped</p>
-    <p class="abs slab" style="left:5cqw;bottom:4cqw"><a class="more" href="/work/enterprise-grid-guest-reactivation">Read the write-up</a></p>
-    <p class="abs hand" style="left:5cqw;bottom:15cqw;font-size:5.2cqw;transform:rotate(-1.5deg)">in the customer's own<br>environment now</p>
-  </div></article>
+    <div class="abs" style="left:4.5cqw;top:70cqw;width:76cqw;padding:3.4cqw 4.4cqw 2.6cqw;border:1cqw solid var(--ink);background:var(--paper);transform:rotate(-1.6deg)">
+      <p class="cond" style="font-size:9.4cqw">Door list</p>
+      <p class="hand" style="font-size:7cqw;line-height:1.24;margin-top:1.6cqw">Guest: found you<br>Slack Connect: found you<br>New: you pick, it explains</p></div>
+    <p class="abs sten" style="right:4cqw;bottom:9cqw;font-size:13cqw;line-height:.9;border:1.3cqw solid;padding:2.4cqw 2.6cqw 1.6cqw;transform:rotate(-7deg);background:#fff">Shipped</p>
+  </div></div>
+  <div class="facts">
+    <p class="for">for a Fortune 50 semiconductor company</p>
+    <h3>One button for outside access</h3>
+    <dl><dt>The problem</dt><dd>Bringing a guest back meant an Org Admin had to reactivate the account and join the private channel themselves. Then the ask grew to cover every outside request, guest or Slack Connect.</dd>
+    <dt>What I delivered</dt><dd>A Slack app with one button. Enter an email and it checks the org's admin dashboard, works out whether the person is a guest or a Slack Connect contact, and picks the next step. New email? It explains both options and asks.</dd></dl>
+    <dl class="win"><dt>Why it matters</dt><dd>Nobody has to know the difference between a guest and Slack Connect before they ask. And bringing a guest back no longer pulls an admin into a private channel.</dd></dl>
+    <div class="st"><span>Shipped to the customer's environment</span><a class="btn" href="/work/enterprise-grid-guest-reactivation">Read the write-up</a></div>
+  </div>
+</article>
 
-  <article class="f inv a2" style="--h:152cqw"><i class="staple" style="left:16%;top:2.2%;transform:rotate(6deg)"></i><i class="staple" style="right:13%;top:1.8%;transform:rotate(-9deg)"></i><div class="sheet">
-    <h3 class="vh">Slackbot and Codex Plugin via MCP</h3>
-    <img class="abs" src="/zine/art/record.webp" alt="" style="width:82cqw;left:29cqw;top:20cqw;transform:rotate(12deg)" loading="lazy">
-    <img class="abs" src="/zine/art/slackbot.webp" alt="" style="width:85cqw;left:3cqw;top:7cqw;transform:rotate(-3deg)" loading="lazy">
-    <p class="abs hand" style="left:11cqw;top:30cqw;font-size:9cqw;transform:rotate(-7deg)">and</p>
-    <img class="abs" src="/zine/art/codex.webp" alt="" style="width:58cqw;left:5cqw;top:40cqw;transform:rotate(3deg)" loading="lazy">
-    <p class="abs sten s" style="left:4cqw;top:66cqw;font-size:7.4cqw;transform:rotate(-2deg)">Split 7-inch, over MCP</p>
-    <p class="abs t s c" style="left:5cqw;top:79cqw;width:88cqw;padding:3.4cqw 4cqw 4.4cqw;line-height:1.4">A software company wanted its own Codex plugin usable from Slack. Slackbot asks, an MCP server queues it, and the plugin runs read-only and answers in Slack.</p>
-    <p class="abs cond" style="left:5cqw;bottom:14cqw;font-size:9.4cqw;line-height:1.08">No tunnel.<br>No open ports.</p>
-    <p class="abs hand" style="right:5cqw;bottom:16cqw;font-size:6cqw;text-align:right;transform:rotate(-3deg)">first call to<br>demo: same day</p><p class="abs slab" style="left:5cqw;bottom:4.4cqw"><a class="more" href="/work/slackbot-codex-plugin-mcp">Read the write-up</a></p>
-  </div></article>
+<article class="job-row flip">
+  <div class="f inv a2" style="--h:134cqw" aria-hidden="true"><i class="staple" style="left:16%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:13%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
+    <img class="abs" src="/zine/art/record.webp" alt="" style="width:88cqw;left:26cqw;top:20cqw;transform:rotate(12deg)" loading="lazy">
+    <img class="abs" src="/zine/art/slackbot.webp" alt="" style="width:88cqw;left:3cqw;top:7cqw;transform:rotate(-3deg)" loading="lazy">
+    <p class="abs hand" style="left:11cqw;top:30cqw;font-size:10cqw;transform:rotate(-7deg)">meets</p>
+    <img class="abs" src="/zine/art/codex.webp" alt="" style="width:60cqw;left:5cqw;top:42cqw;transform:rotate(3deg)" loading="lazy">
+    <p class="abs sten s" style="left:4cqw;top:73cqw;font-size:7.4cqw;transform:rotate(-2deg)">Split 7-inch, over MCP</p>
+    <p class="abs cond" style="left:5cqw;bottom:12cqw;font-size:13.4cqw;line-height:1.08">No tunnel.<br>No open ports.</p>
+  </div></div>
+  <div class="facts">
+    <p class="for">for a major enterprise software company</p>
+    <h3>Their AI tool, usable from Slack</h3>
+    <dl><dt>The problem</dt><dd>They had built their own Codex plugin and wanted people to be able to use it from Slack.</dd>
+    <dt>What I delivered</dt><dd>A connection between Slackbot and the plugin, built on MCP. You ask in Slack, the plugin runs read-only from a short approved list of actions, and the answer comes back in Slack.</dd></dl>
+    <dl class="win"><dt>Why it matters</dt><dd>It proved Slackbot can use a customer's own tool without opening a way into anyone's machine.</dd></dl>
+    <div class="st"><span>First call to demo: same day. Now in an active sales cycle</span><a class="btn" href="/work/slackbot-codex-plugin-mcp">Read the write-up</a></div>
+  </div>
+</article>
 
-  <article class="f yel a3"><i class="staple" style="left:12%;top:2%;transform:rotate(-5deg)"></i><i class="staple" style="right:15%;top:2.4%;transform:rotate(7deg)"></i><div class="sheet">
-    <h3 class="vh">F1 Las Vegas Grand Prix Live Trivia App</h3>
+<article class="job-row">
+  <div class="f yel a3" style="--h:134cqw" aria-hidden="true"><i class="staple" style="left:12%;top:2%;transform:rotate(-7deg)"></i><i class="staple" style="right:15%;top:2.3%;transform:rotate(9deg)"></i><div class="sheet">
     <img class="abs" src="/zine/art/flag.webp" alt="" style="width:118cqw;left:-9cqw;top:38cqw;transform:rotate(-7deg)" loading="lazy">
     <p class="abs slab s k" style="left:4cqw;top:5cqw;font-size:6cqw;transform:rotate(-1.6deg)">Live at the F1</p>
     <p class="abs slab s k b" style="left:7cqw;top:12.8cqw;font-size:5.6cqw;white-space:nowrap;transform:rotate(1deg)">Las Vegas Grand Prix</p>
     <img class="abs" src="/zine/art/trivia.webp" alt="" style="width:92cqw;left:4cqw;top:22cqw;transform:rotate(-2deg)" loading="lazy">
     <p class="abs s slab c" style="right:4cqw;top:83cqw;font-size:7cqw;transform:rotate(-3deg)"><span class="hand" style="font-weight:400;font-size:5.6cqw;text-transform:none">your host</span><br>Daniel Ricciardo</p>
-    <p class="abs t" style="left:5cqw;top:102cqw;width:90cqw">A live quiz inside Slack, built from one 30-minute call. People played on iPads and the app picked the winner. There was a paper backup, just in case.</p>
-    <p class="abs slab" style="left:5cqw;bottom:4.4cqw;display:flex;gap:6cqw"><a class="more" href="/work/live-event-trivia-slack-app">Write-up</a><a class="more" href="https://www.instagram.com/reel/DgK-0Fwok6i/">Watch it</a></p>
-    <p class="abs sten" style="right:4cqw;bottom:5cqw;font-size:7cqw;line-height:.95;text-align:center;border:1cqw solid;border-radius:50%;padding:5.4cqw 2.6cqw 4.6cqw;transform:rotate(10deg)">Used<br>live</p>
-  </div></article>
+    <p class="abs hand" style="left:6cqw;bottom:12cqw;font-size:8.4cqw;transform:rotate(-2deg)">played on iPads,<br>scored in Slack</p>
+    <p class="abs sten" style="right:4cqw;bottom:9cqw;font-size:7cqw;line-height:.95;text-align:center;border:1cqw solid;border-radius:50%;padding:5cqw 2.6cqw 4.2cqw;transform:rotate(10deg)">Used<br>live</p>
+  </div></div>
+  <div class="facts">
+    <p class="for">for a Salesforce event team</p>
+    <h3>A quiz app built to survive a live show</h3>
+    <dl><dt>The problem</dt><dd>The team needed live trivia at the F1 Las Vegas Grand Prix, hosted live, and wanted Slack involved. All I had to go on was one 30-minute call.</dd>
+    <dt>What I delivered</dt><dd>A real-time trivia app inside Slack, with fair scoring from one clock, controls for the operator, 15 automated failure drills and a paper backup.</dd></dl>
+    <dl class="win"><dt>Why it matters</dt><dd>Daniel Ricciardo hosted it live, people played on iPads, and the app decided the winner.</dd></dl>
+    <div class="st"><a href="https://www.instagram.com/reel/DgK-0Fwok6i/">See it in the event video</a><a class="btn" href="/work/live-event-trivia-slack-app">Read the write-up</a></div>
+  </div>
+</article>
 
-  <article class="f cal a4"><i class="staple" style="left:15%;top:1.6%;transform:rotate(8deg)"></i><i class="staple" style="right:12%;top:2%;transform:rotate(-6deg)"></i><div class="sheet" style="border:1.4cqw solid var(--ink)">
-    <div class="hd"><h3 class="slab" style="font-size:8.6cqw;line-height:1;white-space:nowrap">Also playing</h3></div>
-    <ul>
-      <li><a href="/work/slackbot-tableau-next-pre-call-brief"><p class="cond" style="font-size:8.8cqw">Slackbot + Tableau Next</p><p class="hand" style="font-size:6cqw;margin:1cqw 0">a pre-call brief for a sales team</p><p class="t">Confirms the account, queries the data, builds the canvas. In discovery.</p></a></li>
-      <li><a href="/work/conversational-slack-analytics-mcp"><p class="slab" style="font-size:7.6cqw;line-height:1">Ask your analytics</p><p class="hand" style="font-size:6cqw;margin:1cqw 0">a dashboard you can talk to</p><p class="t">Plain-language questions, no analytics role to hand out. Active sales cycle.</p></a></li>
-      <li style="border:0"><a href="/work/slack-salesforce-case-sync"><p class="sten" style="font-size:7.6cqw;line-height:1.02">Slack / Salesforce<br>case sync</p><p class="hand" style="font-size:6cqw;margin:1cqw 0">two-way, only the missing piece</p><p class="t">Customers work their cases from Slack Connect. Security and legal review.</p></a></li>
-    </ul>
-    <p class="slab s k" style="display:block;text-align:center;font-size:5.4cqw;padding:2.4cqw;clip-path:none"><a href="/work">See every write-up</a></p>
-  </div></article>
+<section class="also"><h2>Also playing <span>3 more builds</span></h2><div class="cols">
+  <article><h3 class="cond">Sales briefs before every meeting</h3>
+    <p class="t4"><b>The problem</b>A manufacturer's field reps had to dig through dashboards and records before each customer visit.</p>
+    <p class="t4"><b>What I delivered</b>A Slackbot skill that confirms the account, pulls the numbers from Tableau Next and writes a standard brief.</p>
+    <p class="t4 w"><b>Why it matters</b>Performance, product mix and open deals in one place, with the limits found before anyone commits to a build.</p>
+    <p class="sts">in discovery. <a href="/work/slackbot-tableau-next-pre-call-brief">write-up</a></p></article>
+  <article><h3 class="slab" style="font-size:25px">Analytics you can just ask for</h3>
+    <p class="t4"><b>The problem</b>People wanted channel numbers fast, but the company did not want to hand out analytics access to everyone.</p>
+    <p class="t4"><b>What I delivered</b>A dashboard in Slack, then the same data through Slackbot, so you can ask in plain language.</p>
+    <p class="t4 w"><b>Why it matters</b>Anyone can get an answer without an analytics role.</p>
+    <p class="sts">same-day demo, active sales cycle. <a href="/work/conversational-slack-analytics-mcp">write-up</a></p></article>
+  <article><h3 class="sten" style="font-size:28px">Support cases, worked from Slack</h3>
+    <p class="t4"><b>The problem</b>One of the most valuable tech companies in the world wanted its customers to work support cases in Slack. The standard integration could not do it.</p>
+    <p class="t4"><b>What I delivered</b>A two-way sync between Slack threads and Salesforce Cases, building only the missing piece.</p>
+    <p class="t4 w"><b>Why it matters</b>Customers get help where they already work.</p>
+    <p class="sts">in security and legal review. <a href="/work/slack-salesforce-case-sync">write-up</a></p></article>
+</div></section>
 </section>
 
 <section class="sec" id="tapes">
   <h2><span class="vh">Demo tapes</span><img src="/zine/art/demo.webp" alt="" style="width:min(52vw,380px);transform:rotate(-4deg)" loading="lazy"><img src="/zine/art/tapes.webp" alt="" style="width:min(62vw,450px);margin:-10px 0 0 min(14vw,110px);transform:rotate(1.5deg)" loading="lazy"></h2>
-  <p class="hand" style="font-size:27px;margin-top:20px">Home recordings. All of them live, all of them free.</p>
+  <p class="hand" style="font-size:27px;margin-top:20px">Apps I built on my own time. All live, all free to use.</p>
   <div class="tapes">
     <a class="tape" href="https://gf-beer.michaelbreeden.me"><div class="jc"><img src="/zine/art/x-gf-beer.webp" alt="Photocopied screenshot of the Gluten-Free Beer Index" width="900" height="563" loading="lazy"></div><div class="cs"><img src="/zine/art/cassette.webp" alt="" width="900" height="565" loading="lazy"><b>Gluten-Free Beer Index</b></div><p class="d">About 240 beers, sorted by real test results, with an AI sommelier that never calls a beer safe.</p></a>
     <a class="tape" href="https://tickets.michaelbreeden.me"><div class="jc"><img src="/zine/art/x-tickets.webp" alt="Photocopied screenshot of the MLB ticket maker" width="900" height="563" loading="lazy"></div><div class="cs"><img src="/zine/art/cassette.webp" alt="" width="900" height="565" loading="lazy"><b>MLB Ticket Generator</b></div><p class="d">Print-accurate ticket stubs from live MLB data, for people who miss paper tickets.</p></a>
@@ -214,19 +128,13 @@ footer{padding:44px 5vw 60px;text-align:center;font-size:15px}
 
 <section class="sec" id="road"><div class="road">
   <h2><span class="vh">On the road: experience</span><img src="/zine/art/ontheroad.webp" alt="" style="width:min(100%,620px);margin-bottom:20px" loading="lazy"></h2>
+  <p class="hand" style="font-size:27px;margin:-6px 0 16px">10+ years of enterprise delivery</p>
   <div class="r"><p class="y">2020 to now</p><p class="v">Slack, Los Angeles</p><p>Solution Design Architect since 2024. Leading Salesforce's own move off Chatter onto Slack, the largest and most complex Salesforce Channels rollout undertaken. Before that, Learning Architect: 25,000+ people trained.</p></div>
   <div class="r"><p class="y">2019 to 2020</p><p class="v">Shift4, Los Angeles</p><p>Director of Client Education. New learning system with all-new content in 90 days.</p></div>
   <div class="r"><p class="y">2017 to 2019</p><p class="v">Autodesk / PlanGrid, Los Angeles</p><p>Professional Services Manager of the Year. Built the certified trainer program for 300+ trainers.</p></div>
   <div class="r" style="border-bottom:3px solid"><p class="y">2016 to 2017</p><p class="v">Bluebeam, Pasadena</p><p>Software training, onsite and virtual, across the U.S. and Canada.</p></div>
   <p class="slab" style="font-size:19px;margin-top:20px"><a href="/Michael-Breeden-Resume.pdf">Full résumé (PDF)</a></p>
 </div></section>
-
-<section class="sec" id="shows">
-  <h2><span class="vh">Shows</span><img src="/zine/art/shows.webp" alt="" style="width:min(78vw,560px);transform:rotate(-2deg)" loading="lazy"></h2>
-  <p class="hand" style="font-size:27px;margin-top:20px">Placeholder. Photos and stubs from real shows go here.</p>
-  <div class="pics"><div class="ph" style="--x:34%"><span>photo: band, venue, year</span></div><div class="ph" style="--x:62%"><span>photo</span></div><div class="ph" style="--x:48%"><span>photo</span></div></div>
-  <div class="stubs"><div class="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div><div class="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div><div class="stub">Date<b>Band name</b>Venue, city<i>STUB</i></div></div>
-</section>
 
 <section class="sec duo">
   <div class="scene"><h2>ALStogether</h2><p>I co-founded this community for people living with ALS, their caregivers and supporters, and I run its Slack: setup, moderation, onboarding and help getting started.</p><p class="slab" style="font-size:18px;margin-top:14px"><a href="https://www.alstogether.org/">alstogether.org</a></p></div>
@@ -240,6 +148,6 @@ footer{padding:44px 5vw 60px;text-align:center;font-size:15px}
   <div class="tabs" id="tabs"><a href="mailto:michael@michaelbreeden.me">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><span class="gone"></span><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><span class="gone"></span><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a><a href="mailto:michael@michaelbreeden.me" tabindex="-1" aria-hidden="true">michael@<br>michaelbreeden.me</a></div>
 </div></section>
 </main>
-<footer>Draft. Not linked from the site. <a href="/">Back to the current one</a></footer>
+<footer><p class="hand" style="font-size:24px;margin-bottom:18px"><a href="/zine/shows/">Off the clock: shows I have been to</a></p>Draft. Not linked from the site. <a href="/">Back to the current one</a></footer>
 </body>
 </html>
