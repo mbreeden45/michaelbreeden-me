@@ -1,3 +1,4 @@
+import { baseball, music, total, year } from './data/shows'
 import { aiQa } from './data/ai'
 import { experience } from './data/experience'
 import { faq } from './data/faq'
@@ -141,10 +142,10 @@ export function getRoutes(): Route[] {
   const shows: Route = {
     path: '/shows',
     title: `Shows | ${SITE_NAME}`,
-    description: '52 events in 2026: 24 concerts, 19 baseball games, and the scores.',
+    description: `${total} events in ${year}: ${music.length} concerts, ${baseball.length} baseball games, and the scores.`,
     ogType: 'website',
     jsonLd: [],
-    image: { url: `${SITE_URL}/og-shows.png`, alt: `${SITE_NAME}: 52 events in 2026, one a week.` },
+    image: { url: `${SITE_URL}/og-shows.png`, alt: `${SITE_NAME}: ${total} events in ${year}, more than one a week.` },
   }
 
   return [home, work, ai, shows, ...projects]

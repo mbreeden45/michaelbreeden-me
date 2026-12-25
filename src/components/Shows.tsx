@@ -72,7 +72,7 @@ export default function Shows() {
               <img src="/zine/art/shows.webp" alt="" style={{ width: 'min(84vw,620px)', transform: 'rotate(-2deg)' }} />
             </h1>
             <p className="hand big">
-              {total} events in {year}. That is one a week.
+              {total} events in {year}. More than one a week.
             </p>
             <dl className="tally">
               <div><dt>concerts</dt><dd>{music.length}</dd></div>
