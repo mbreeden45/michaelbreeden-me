@@ -18,15 +18,15 @@
 <p style="left:58px;top:462px;font:400 44px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">Every band I saw in 2026.<br>I did not play.</p>
 <div class="sheet"></div>
 <div id="bands" style="left:44px;right:44px;top:624px;height:582px;display:flex;flex-direction:column;justify-content:space-between;color:#131214"></div>
-<div class="l" style="bottom:58px;left:44px;right:44px;background:#131214;color:#f2f1ed;padding:14px 0 11px;font:400 37px/1 Anton;letter-spacing:.01em;transform:rotate(-.5deg)">52 events<span class="x">*</span>24 concerts<span class="x">*</span>19 baseball games</div>
+<div class="l" style="bottom:58px;left:44px;right:44px;background:#131214;color:#f2f1ed;padding:14px 0 11px;font:400 37px/1 Anton;letter-spacing:.01em;transform:rotate(-.5deg)">57 events<span class="x">*</span>29 concerts<span class="x">*</span>19 baseball games</div>
 <p class="l" style="bottom:17px;font:400 24px/1.2 'Special Elite';text-transform:none;color:#131214">michaelbreeden.me/shows</p>
 </div>
 <div class="c" id="o">
 <img src="/zine/art/palms.webp" style="width:700px;left:560px;top:-20px;opacity:.5"><img src="/zine/art/me.webp" style="width:600px;left:612px;top:50px">
 <img src="/zine/art/shows.webp" style="width:560px;left:44px;top:52px;transform:rotate(-3deg)">
-<p class="s y" style="left:46px;top:270px;font:700 84px/1 'Stardos Stencil';text-transform:uppercase;padding:14px 24px 10px;transform:rotate(-2deg);white-space:nowrap">52 events</p>
-<p class="s" style="left:84px;top:372px;font:700 52px/1 'Stardos Stencil';text-transform:uppercase;padding:12px 22px 9px;transform:rotate(1deg);white-space:nowrap">one a week</p>
-<p style="left:50px;top:474px;font:400 48px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">24 concerts, 19 baseball games,<br>7 ballparks. All in 2026.</p>
+<p class="s y" style="left:46px;top:270px;font:700 84px/1 'Stardos Stencil';text-transform:uppercase;padding:14px 24px 10px;transform:rotate(-2deg);white-space:nowrap">57 events</p>
+<p class="s" style="left:84px;top:372px;font:700 40px/1 'Stardos Stencil';text-transform:uppercase;padding:13px 20px 9px;transform:rotate(1deg);white-space:nowrap">more than one a week</p>
+<p style="left:50px;top:474px;font:400 48px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">29 concerts, 19 baseball games,<br>7 ballparks. All in 2026.</p>
 </div>
 <script>
 if (location.hash === '#og') document.documentElement.className = 'og'
@@ -37,14 +37,15 @@ const rows = [
   ['slab', ['JAY-Z30', 'Phoebe Bridgers']],
   ['cond', ['RÜFÜS DU SOL', 'Jimmy Eat World']],
   ['sten', ['Gracie Abrams', 'Dashboard Confessional']],
-  ['cond', ['The Format', 'Circa Survive', 'Andrew McMahon']],
-  ['slab', ['Joyce Manor', 'PUP', 'Seahaven', 'Fiddlehead']],
-  ['cond', ['Free Throw', 'Microwave', 'Set Your Goals', 'As Cities Burn']],
-  ['sten', ['Medium Build', 'hey, nothing', 'Death Lens', 'Fireworks']],
+  ['cond', ['The Format', 'Phantom Planet', 'Andrew McMahon']],
+  ['slab', ['Joyce Manor', 'Citizen', 'Turnover', 'PUP']],
+  ['cond', ['Seahaven', 'Fiddlehead', 'Mat Kerekes', 'Set Your Goals']],
+  ['sten', ['Hit The Lights', 'Free Throw', 'Microwave', 'Fireworks']],
+  ['cond', ['As Cities Burn', 'Medium Build', 'hey, nothing', 'Death Lens']],
   ['cond', ['Bay Faction', 'NUFFER', 'GUV']],
 ]
 const font = { slab: "900 40px/1 Besley", cond: '400 40px/1 Anton', sten: "700 40px/1 'Stardos Stencil'" }
-const cap = [0, 92, 0, 0, 0, 0, 0, 0, 0, 38]
+const cap = [0, 82, 0, 62, 0, 44, 0, 0, 0, 0, 34]
 document.fonts.ready.then(async () => {
   await Promise.all(Object.values(font).map((f) => document.fonts.load(f)))
   const box = document.getElementById('bands')
@@ -53,7 +54,7 @@ document.fonts.ready.then(async () => {
     d.style.cssText = `font:${font[f]};text-transform:uppercase;white-space:nowrap;width:max-content;margin:0 auto`
     d.innerHTML = names.map((n) => `<span>${n}</span>`).join('<span style="padding:0 .3em">*</span>')
     // Room for the dots on the U.
-    if (names[0].includes('Ü')) d.style.marginTop = '16px'
+    if (names[0].includes('Ü')) d.style.marginTop = '12px'
     box.append(d)
     const size = Math.min((40 * box.clientWidth) / d.offsetWidth, cap[i] || 200)
     d.style.fontSize = size + 'px'
