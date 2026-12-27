@@ -1,4 +1,4 @@
-import { baseball, comedy, music, otherGames, parks, record, total, year, type Night } from '../data/shows'
+import { arenas, baseball, comedy, music, otherGames, parks, record, scene, total, year, type Night } from '../data/shows'
 import PageShell from './PageShell'
 
 const POSTER = '/zine/lineup-2026.png'
@@ -14,6 +14,24 @@ function Listings({ title, nights }: { title: string; nights: Night[] }) {
             <span>
               <b>{n.name}</b> {n.venue}
             </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Stubs({ title, nights }: { title: string; nights: Night[] }) {
+  return (
+    <div className="stub-set">
+      <h2 className="slab">{title}</h2>
+      <ul className="stubs">
+        {nights.map((n) => (
+          <li className="stub" key={n.date}>
+            <b>{n.name}</b>
+            {n.with && <span className="openers">with {n.with.join(', ')}</span>}
+            {n.venue}
+            <i>{n.date}</i>
           </li>
         ))}
       </ul>
@@ -74,6 +92,9 @@ export default function Shows() {
             <p className="hand big">
               {total} events in {year}. More than one a week.
             </p>
+            <p className="aside">
+              {scene.length} of the {music.length} concerts were emo, pop punk, hardcore and their friends. The other {arenas.length} were arenas.
+            </p>
             <dl className="tally">
               <div><dt>concerts</dt><dd>{music.length}</dd></div>
               <div><dt>baseball games</dt><dd>{baseball.length}</dd></div>
@@ -82,19 +103,12 @@ export default function Shows() {
             </dl>
           </div>
           <a className="bill" href={POSTER} download="michael-breeden-2026-lineup.png">
-            <img src="/zine/art/lineup-2026.webp" alt={`Poster: Michael Breeden, the ${year} lineup, with every band seen that year`} width={900} height={1125} />
+            <img src="/zine/art/lineup-2026.webp" alt={`Poster: Michael Breeden, the ${year} lineup, every bill from that year with the openers included`} width={900} height={1125} />
             <span className="hand">Take a poster</span>
           </a>
         </div>
-        <ul className="stubs">
-          {music.map((n) => (
-            <li className="stub" key={n.date}>
-              <b>{n.name}</b>
-              {n.venue}
-              <i>{n.date}</i>
-            </li>
-          ))}
-        </ul>
+        <Stubs title="Emo, pop punk, hardcore and friends" nights={scene} />
+        <Stubs title="Also, the arenas" nights={arenas} />
         <Scoreboard />
         <div className="also-nights">
           <Listings title="Football and soccer" nights={otherGames} />

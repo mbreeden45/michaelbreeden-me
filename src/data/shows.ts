@@ -4,45 +4,52 @@ export interface Night {
   date: string
   name: string
   venue: string
+  /** Support acts, as billed. */
+  with?: string[]
+  /** Arena and stadium nights, listed after the rest. */
+  arena?: true
 }
 
 export const year = 2026
 
 export const music: Night[] = [
-  { date: 'Jan 21', name: 'Seahaven', venue: 'The Observatory, Santa Ana' },
-  { date: 'Jan 24', name: 'Seahaven', venue: 'Teragram Ballroom' },
-  { date: 'Feb 4', name: 'Seahaven', venue: 'Racket, New York' },
-  { date: 'Feb 13', name: 'GUV', venue: 'Constellation Room' },
-  { date: 'Feb 20', name: 'Mat Kerekes', venue: 'The Roxy' },
-  { date: 'Mar 3', name: 'Emery + As Cities Burn', venue: 'The Glass House, Pomona' },
-  { date: 'Mar 21', name: 'The Wonder Years', venue: 'The Belasco' },
-  { date: 'Mar 29', name: 'Microwave', venue: 'The Wiltern' },
+  { date: 'Jan 21', name: 'Seahaven', venue: 'The Observatory, Santa Ana', with: ['Midrift', 'Death Lens', "Crossing i's Dotting t's"] },
+  { date: 'Jan 24', name: 'Seahaven', venue: 'Teragram Ballroom', with: ['Commoner', 'GARZI'] },
+  { date: 'Feb 4', name: 'Seahaven', venue: 'Racket, New York', with: ['Flycatcher', 'Spin'] },
+  { date: 'Feb 13', name: 'GUV', venue: 'Constellation Room', with: ['Heavenward'] },
+  { date: 'Feb 20', name: 'Mat Kerekes', venue: 'The Roxy', with: ['Shallow Alcove', 'Beeson'] },
+  { date: 'Mar 3', name: 'Emery + As Cities Burn', venue: 'The Glass House, Pomona', with: ['The Classic Crime'] },
+  { date: 'Mar 21', name: 'The Wonder Years', venue: 'The Belasco', with: ['Knuckle Puck', 'Initiate'] },
+  { date: 'Mar 29', name: 'Microwave', venue: 'The Wiltern', with: ['Anthony Green', 'HUNNY', 'Slow Joy'] },
   { date: 'Apr 8', name: 'Bay Faction / NUFFER', venue: 'Oblivion' },
-  { date: 'Apr 9', name: 'Bruce Springsteen & the E Street Band', venue: 'Kia Forum' },
-  { date: 'Apr 26', name: 'Death Lens', venue: 'Zebulon' },
+  { date: 'Apr 9', name: 'Bruce Springsteen & the E Street Band', venue: 'Kia Forum', arena: true },
+  { date: 'Apr 26', name: 'Death Lens', venue: 'Zebulon', with: ['Cosmic Joke'] },
   { date: 'Apr 27', name: 'Citizen', venue: 'Oblivion' },
   { date: 'Apr 28', name: 'hey, nothing', venue: 'Brain Dead Studios' },
-  { date: 'May 1', name: 'PUP', venue: 'Oblivion' },
-  { date: 'May 2', name: 'Basement', venue: "Milky's" },
-  { date: 'Aug 4', name: 'J. Cole', venue: 'Madison Square Garden, New York' },
-  { date: 'Aug 13', name: 'RÜFÜS DU SOL', venue: 'Kia Forum' },
+  { date: 'May 1', name: 'PUP', venue: 'Oblivion', with: ['New Misphoria'] },
+  { date: 'May 2', name: 'Basement', venue: "Milky's", with: ['16 Underground'] },
+  { date: 'Aug 4', name: 'J. Cole', venue: 'Madison Square Garden, New York', arena: true },
+  { date: 'Aug 13', name: 'RÜFÜS DU SOL', venue: 'Kia Forum', arena: true },
   { date: 'Aug 22', name: 'Andrew McMahon / Three Pianos', venue: 'Long Beach Amphitheater' },
-  { date: 'Sep 11', name: 'Fiddlehead', venue: 'Globe Theatre' },
+  { date: 'Sep 11', name: 'Fiddlehead', venue: 'Globe Theatre', with: ['Pity Sex', 'Febuary', 'Purest Form'] },
   { date: 'Sep 19', name: 'Phantom Planet + Arkells', venue: 'Pacific Electric' },
   { date: 'Oct 21', name: 'My Chemical Romance', venue: 'Hollywood Bowl' },
-  { date: 'Oct 22', name: 'Free Throw & Microwave', venue: 'The Glass House, Pomona' },
-  { date: 'Oct 24', name: 'JAY-Z30', venue: 'SoFi Stadium' },
-  { date: 'Nov 1', name: 'Phoebe Bridgers', venue: 'Intuit Dome' },
-  { date: 'Nov 5', name: 'Medium Build', venue: 'The Bellwether' },
-  { date: 'Nov 7', name: 'Jimmy Eat World + The Format', venue: 'Hollywood Bowl' },
-  { date: 'Nov 8', name: 'Hit The Lights', venue: 'Lodge Room' },
+  { date: 'Oct 22', name: 'Free Throw & Microwave', venue: 'The Glass House, Pomona', with: ['Carly Cosgrove', 'Flycatcher'] },
+  { date: 'Oct 24', name: 'JAY-Z30', venue: 'SoFi Stadium', arena: true },
+  { date: 'Nov 1', name: 'Phoebe Bridgers', venue: 'Intuit Dome', arena: true },
+  { date: 'Nov 5', name: 'Medium Build', venue: 'The Bellwether', with: ['The Scratch'] },
+  { date: 'Nov 7', name: 'Jimmy Eat World + The Format', venue: 'Hollywood Bowl', with: ['The Linda Lindas'] },
+  { date: 'Nov 8', name: 'Hit The Lights', venue: 'Lodge Room', with: ['Forever Came Calling', 'Fox Royale'] },
   { date: 'Nov 9', name: 'Dashboard Confessional', venue: 'Troubadour' },
-  { date: 'Nov 11', name: 'Turnover', venue: 'The Regent Theater' },
+  { date: 'Nov 11', name: 'Turnover', venue: 'The Regent Theater', with: ['Nothing', 'Trauma Ray'] },
   { date: 'Nov 22', name: 'Joyce Manor', venue: 'Neon City Festival, Las Vegas' },
-  { date: 'Dec 5', name: 'Fireworks', venue: 'Echoplex' },
-  { date: 'Dec 14', name: 'Gracie Abrams', venue: 'Kia Forum' },
-  { date: 'Dec 17', name: 'Set Your Goals', venue: 'The Regent Theater' },
+  { date: 'Dec 5', name: 'Fireworks', venue: 'Echoplex', with: ['Stateside', 'Holy Blade'] },
+  { date: 'Dec 14', name: 'Gracie Abrams', venue: 'Kia Forum', arena: true },
+  { date: 'Dec 17', name: 'Set Your Goals', venue: 'The Regent Theater', with: ['I Am The Avalanche', 'Doomsday', 'Bad World', 'Giveaway'] },
 ]
+
+export const scene = music.filter((n) => !n.arena)
+export const arenas = music.filter((n) => n.arena)
 
 export const comedy: Night[] = [
   { date: 'Jan 30', name: 'Fred Armisen', venue: 'Playlist, Live at Permanent Records Roadhouse' },
