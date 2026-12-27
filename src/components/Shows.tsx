@@ -103,7 +103,7 @@ export default function Shows() {
             </dl>
           </div>
           <a className="bill" href={POSTER} download="michael-breeden-2026-lineup.png">
-            <img src="/zine/art/lineup-2026.webp" alt={`Poster: Michael Breeden, the ${year} lineup, every bill from that year with the openers included`} width={900} height={1125} />
+            <img src="/zine/art/lineup-2026.webp" alt={`Poster: Michael Breeden, the ${year} lineup, every bill from that year with the openers included`} width={900} height={1533} />
             <span className="hand">Take a poster</span>
           </a>
         </div>
