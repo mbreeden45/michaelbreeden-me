@@ -15,7 +15,7 @@ export const year = 2026
 export const music: Night[] = [
   { date: 'Jan 21', name: 'Seahaven', venue: 'The Observatory, Santa Ana', with: ['Midrift', 'Death Lens', "Crossing i's Dotting t's"] },
   { date: 'Jan 24', name: 'Seahaven', venue: 'Teragram Ballroom', with: ['Commoner', 'GARZI'] },
-  { date: 'Feb 4', name: 'Seahaven', venue: 'Racket, New York', with: ['Flycatcher', 'Spin'] },
+  { date: 'Feb 4', name: 'Seahaven', venue: 'Racket, New York', with: ['Flycatcher', 'SPIN'] },
   { date: 'Feb 13', name: 'GUV', venue: 'Constellation Room', with: ['Heavenward'] },
   { date: 'Feb 20', name: 'Mat Kerekes', venue: 'The Roxy', with: ['Shallow Alcove', 'Beeson'] },
   { date: 'Mar 3', name: 'Emery + As Cities Burn', venue: 'The Glass House, Pomona', with: ['The Classic Crime'] },
@@ -30,7 +30,7 @@ export const music: Night[] = [
   { date: 'May 2', name: 'Basement', venue: "Milky's", with: ['16 Underground'] },
   { date: 'Aug 4', name: 'J. Cole', venue: 'Madison Square Garden, New York', arena: true },
   { date: 'Aug 13', name: 'RÜFÜS DU SOL', venue: 'Kia Forum', arena: true },
-  { date: 'Aug 22', name: 'Andrew McMahon / Three Pianos', venue: 'Long Beach Amphitheater' },
+  { date: 'Aug 22', name: 'Andrew McMahon / Three Pianos', venue: 'Long Beach Amphitheater', with: ['Something Corporate', "Jack's Mannequin"] },
   { date: 'Sep 11', name: 'Fiddlehead', venue: 'Globe Theatre', with: ['Pity Sex', 'Febuary', 'Purest Form'] },
   { date: 'Sep 19', name: 'Phantom Planet + Arkells', venue: 'Pacific Electric' },
   { date: 'Oct 21', name: 'My Chemical Romance', venue: 'Hollywood Bowl' },

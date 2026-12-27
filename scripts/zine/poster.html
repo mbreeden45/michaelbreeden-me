@@ -31,23 +31,23 @@
 <script>
 if (location.hash === '#og') document.documentElement.className = 'og'
 // Each row is scaled to fill the sheet, like a festival bill.
-// Ranked by what Michael plays, follows and makes playlists of. Other openers run small, arenas get the last line.
+// Ranked by Michael's top 100 songs of 2026, then by who he follows. Other openers run small, arenas get the last line.
 const rows = [
-  ['cond', ['Seahaven', 'Turnover', 'Citizen']],
-  ['slab', ['Microwave', 'Joyce Manor']],
-  ['cond', ['Mat Kerekes', 'The Wonder Years', 'GUV']],
-  ['sten', ['As Cities Burn', 'Bay Faction', 'Flycatcher']],
-  ['cond', ['My Chemical Romance', 'Fiddlehead', 'Basement']],
-  ['slab', ['Set Your Goals', 'Knuckle Puck', 'PUP']],
-  ['cond', ['Dashboard Confessional', 'Death Lens', 'Free Throw', 'Fireworks']],
-  ['sten', ['Hit The Lights', 'Emery', 'The Format', 'Medium Build']],
-  ['cond', ['Jimmy Eat World', 'Andrew McMahon', 'Phantom Planet', 'Arkells', 'hey, nothing', 'NUFFER']],
+  ['cond', ['Joyce Manor', 'GUV', 'Turnover']],
+  ['slab', ['Seahaven', 'SPIN', 'Flycatcher']],
+  ['cond', ['Mat Kerekes', "Jack's Mannequin", 'Fiddlehead']],
+  ['sten', ['Gracie Abrams', 'Carly Cosgrove', 'Citizen']],
+  ['cond', ['Microwave', 'Arkells', 'Medium Build', 'Basement']],
+  ['slab', ['The Wonder Years', 'Bay Faction', 'PUP']],
+  ['cond', ['My Chemical Romance', 'As Cities Burn', 'Set Your Goals', 'Knuckle Puck']],
+  ['sten', ['Dashboard Confessional', 'Death Lens', 'Free Throw', 'Fireworks']],
+  ['cond', ['Hit The Lights', 'Emery', 'The Format', 'Jimmy Eat World', 'Phantom Planet', 'hey, nothing', 'NUFFER']],
   ['cond', ['Anthony Green', 'Pity Sex', 'I Am The Avalanche', 'Nothing', 'Trauma Ray', 'HUNNY', 'Initiate']],
-  ['cond', ['The Linda Lindas', 'The Classic Crime', 'Carly Cosgrove', 'Forever Came Calling', 'Stateside', 'Spin']],
+  ['cond', ['Something Corporate', 'Andrew McMahon', 'The Linda Lindas', 'The Classic Crime', 'Forever Came Calling']],
   ['cond', ['Slow Joy', 'Febuary', 'Purest Form', 'Midrift', 'Commoner', 'Heavenward', 'Doomsday', 'Bad World', 'Giveaway']],
   ['cond', ['Cosmic Joke', 'New Misphoria', '16 Underground', 'Shallow Alcove', 'Beeson', 'Fox Royale', 'Holy Blade']],
-  ['cond', ["Crossing i's Dotting t's", 'GARZI', 'The Scratch']],
-  ['arena', ['Springsteen', 'JAY-Z30', 'J. Cole', 'Phoebe Bridgers', 'Gracie Abrams', 'RÜFÜS DU SOL']],
+  ['cond', ['Stateside', "Crossing i's Dotting t's", 'GARZI', 'The Scratch']],
+  ['arena', ['Bruce Springsteen', 'JAY-Z30', 'J. Cole', 'Phoebe Bridgers', 'RÜFÜS DU SOL']],
 ]
 const font = { slab: "900 40px/1 Besley", cond: '400 40px/1 Anton', sten: "700 40px/1 'Stardos Stencil'", arena: "900 40px/1 Besley" }
 const cap = [92, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 24]
