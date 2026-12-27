@@ -15,7 +15,7 @@
 <img src="/zine/art/me.webp" style="width:690px;left:440px;top:26px">
 <img src="/zine/art/michael.webp" style="width:560px;left:26px;top:40px;transform:rotate(-4deg)"><img src="/zine/art/breeden.webp" style="width:590px;left:44px;top:180px;transform:rotate(-2.5deg)">
 <p class="s" style="left:46px;top:362px;font:700 54px/1 'Stardos Stencil';text-transform:uppercase;padding:12px 22px 9px;transform:rotate(-2deg)">went to all of it</p>
-<p style="left:58px;top:462px;font:400 44px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">Every band I saw in 2026.<br>I did not play.</p>
+<p style="left:58px;top:462px;font:400 44px/1.02 'Covered By Your Grace';transform:rotate(-2deg)">Every bill I caught in 2026.<br>I did not play.</p>
 <div class="sheet"></div>
 <div id="bands" style="left:44px;right:44px;top:624px;height:582px;display:flex;flex-direction:column;justify-content:space-between;color:#131214"></div>
 <div class="l" style="bottom:58px;left:44px;right:44px;background:#131214;color:#f2f1ed;padding:14px 0 11px;font:400 37px/1 Anton;letter-spacing:.01em;transform:rotate(-.5deg)">62 events<span class="x">*</span>33 concerts<span class="x">*</span>19 baseball games</div>
@@ -31,22 +31,26 @@
 <script>
 if (location.hash === '#og') document.documentElement.className = 'og'
 // Each row is scaled to fill the sheet, like a festival bill.
+// Bands Michael would drive for come first. Openers run small, arenas get the last line.
 const rows = [
-  ['slab', ['Bruce Springsteen']],
-  ['cond', ['My Chemical Romance']],
-  ['slab', ['JAY-Z30', 'J. Cole', 'Phoebe Bridgers']],
-  ['cond', ['RÜFÜS DU SOL', 'Jimmy Eat World']],
-  ['sten', ['Gracie Abrams', 'Dashboard Confessional']],
-  ['cond', ['The Wonder Years', 'The Format', 'Phantom Planet']],
-  ['slab', ['Andrew McMahon', 'Joyce Manor', 'Citizen']],
-  ['cond', ['Turnover', 'Basement', 'PUP', 'Seahaven', 'Fiddlehead']],
-  ['sten', ['Arkells', 'Emery', 'Mat Kerekes', 'Set Your Goals']],
-  ['cond', ['Hit The Lights', 'Free Throw', 'Microwave', 'Fireworks']],
-  ['slab', ['As Cities Burn', 'Medium Build', 'Death Lens']],
-  ['cond', ['hey, nothing', 'Bay Faction', 'NUFFER', 'GUV']],
+  ['cond', ['Seahaven', 'Citizen']],
+  ['slab', ['The Wonder Years', 'Microwave']],
+  ['cond', ['My Chemical Romance', 'Jimmy Eat World']],
+  ['sten', ['Fiddlehead', 'Joyce Manor', 'Basement']],
+  ['cond', ['Dashboard Confessional', 'Turnover', 'PUP']],
+  ['slab', ['Set Your Goals', 'Free Throw', 'Fireworks']],
+  ['cond', ['Hit The Lights', 'Emery', 'As Cities Burn', 'Mat Kerekes', 'Death Lens']],
+  ['sten', ['The Format', 'Phantom Planet', 'Andrew McMahon', 'Arkells']],
+  ['cond', ['hey, nothing', 'Bay Faction', 'Medium Build', 'NUFFER', 'GUV', 'Knuckle Puck']],
+  ['cond', ['Anthony Green', 'Pity Sex', 'I Am The Avalanche', 'Nothing', 'Trauma Ray', 'HUNNY', 'Initiate']],
+  ['cond', ['The Linda Lindas', 'The Classic Crime', 'Carly Cosgrove', 'Forever Came Calling', 'Flycatcher', 'Stateside']],
+  ['cond', ['Slow Joy', 'Febuary', 'Purest Form', 'Midrift', 'Commoner', 'Heavenward', 'Doomsday', 'Bad World', 'Giveaway']],
+  ['cond', ['Cosmic Joke', 'New Misphoria', '16 Underground', 'Shallow Alcove', 'Beeson', 'Fox Royale', 'Holy Blade']],
+  ['cond', ["Crossing i's Dotting t's", 'GARZI', 'Spin', 'The Scratch']],
+  ['arena', ['Springsteen', 'JAY-Z30', 'J. Cole', 'Phoebe Bridgers', 'Gracie Abrams', 'RÜFÜS DU SOL']],
 ]
-const font = { slab: "900 40px/1 Besley", cond: '400 40px/1 Anton', sten: "700 40px/1 'Stardos Stencil'" }
-const cap = [0, 82, 0, 60, 0, 44, 0, 0, 0, 38, 0, 32]
+const font = { slab: "900 40px/1 Besley", cond: '400 40px/1 Anton', sten: "700 40px/1 'Stardos Stencil'", arena: "900 40px/1 Besley" }
+const cap = [92, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 24]
 document.fonts.ready.then(async () => {
   await Promise.all(Object.values(font).map((f) => document.fonts.load(f)))
   const box = document.getElementById('bands')
@@ -55,7 +59,7 @@ document.fonts.ready.then(async () => {
     d.style.cssText = `font:${font[f]};text-transform:uppercase;white-space:nowrap;width:max-content;margin:0 auto`
     d.innerHTML = names.map((n) => `<span>${n}</span>`).join('<span style="padding:0 .3em">*</span>')
     // Room for the dots on the U.
-    if (names[0].includes('Ü')) d.style.marginTop = '12px'
+    if (names.join().includes('Ü')) d.style.marginTop = '12px'
     box.append(d)
     const size = Math.min((40 * box.clientWidth) / d.offsetWidth, cap[i] || 200)
     d.style.fontSize = size + 'px'
